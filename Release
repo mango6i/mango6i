@@ -6,3 +6,7 @@ Codename: mango6i
 Architectures: iphoneos-arm iphoneos-arm64
 Components: main
 Description: 你会遇到一个人，她迟到的爱全部都补偿给你，她会更爱你而且只爱你
+SHA256:
+ 71282961ec1f76118373c3083338469b067ea0f24761f36fc9da84c8e4918b8f 64615 Packages
+ 5a9d16c9bc35005333481250462691e83820a95f810e655eaf37ad699618616f 16301 Packages.bz2
+ a1c214b0b3863aeb67d46afa296a3daea1e765452ad37ae19cd9fd383277772d 16108 Packages.xz
