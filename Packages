@@ -305,7 +305,7 @@ SHA256: 5874d57813970fa941068aca1cf07a2d47c0761df9ef015da11d4977d06099d1
 Section: 常用
 Description: 显示原生电池百分比，并调整电池边框及充电状态配色。原名：BatteryPercentX。
 Author: Netskao
-Name: BatteryPercentX-Rootless
+Name: BatteryPercentX 电量百分比-Rootless
 
 Package: netskao.bdwphooks
 Version: 1.1-7
@@ -417,7 +417,7 @@ SHA256: e3e2cce7c2363354366945b756b50877c3cea17aff28989de51496127c1990ce
 Section: 常用
 Description: 在控制中心添加关机、重启和重新载入界面等快捷操作。原名：CCPower。
 Author: Netskao
-Name: CCPower-Rootless
+Name: CCPower 控制中心增强-Rootless
 
 Package: netskao.ccsim-rootless
 Version: 1.1-9
@@ -1619,7 +1619,7 @@ Author: Netskao
 Name: 小红书 NoAds-Rootless
 
 Package: com.ps.cconandoff
-Name: CC On & Off
+Name: CC On & Off 关闭蓝牙|WiFi-Rootless
 Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 11.0)
 Conflicts: com.jakeashacks.realcc
 Architecture: iphoneos-arm64
@@ -1673,7 +1673,7 @@ SHA1: e76d2e02eb489d12848c8d60a01d05b2e6daaf46
 MD5sum: 35fe7eaff483a95c51bf074378b229f6
 
 Package: com.82flex.noredirect
-Name: No Redirect
+Name: NoRedirect 禁止跳转
 Description: 限制指定应用自动跳转。原名：NoRedirect。Lessica 官方无根版。安装或卸载会重新载入相关系统服务，请勿与第三方同名改版叠装。
 Maintainer: Lessica <82flex@gmail.com>
 Author: Lessica <82flex@gmail.com>
