@@ -1652,3 +1652,23 @@ MD5sum: 1874e0da98f00417adab6dee7134f77c
 SHA1: 78b40438355e042de1ef082fcd9add718f7e1ec4
 SHA256: 5835a6b0eacd5d99d272b3f74a744b28b1c4c16ada03aade36d0a636bca5e1f0
 
+Package: com.opa334.ccsupport
+Name: 控制中心模块支持（非官方测试版）
+Depends: mobilesubstrate, firmware (>=11.0)
+Provides: com.ioscreatix.silo
+Replaces: com.ioscreatix.silo
+Conflicts: com.ioscreatix.silo
+Description: 让第三方模块在控制中心显示。原名：CCSupport。本包为 ichitaso 的非官方测试版。包名和正式版相同，安装将替换已有的正式版。
+Maintainer: ichitaso <willfeeltips@gmail.com>
+Author: opa334
+Section: 常用
+Architecture: iphoneos-arm64
+Version: 1.3.13.1
+Installed-Size: 560
+Homepage: https://github.com/ichitaso/CCSupport/releases/tag/v1.3.13.1-test
+Filename: debs/rootless/com.opa334.ccsupport_1.3.13.1_iphoneos-arm64.deb
+Size: 62062
+SHA256: 0eeb1054419cd7363a8d333e5584806f0213ba34de35e6c4c9c7a5f1b07257fe
+SHA1: e76d2e02eb489d12848c8d60a01d05b2e6daaf46
+MD5sum: 35fe7eaff483a95c51bf074378b229f6
+
