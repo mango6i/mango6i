@@ -1689,3 +1689,20 @@ SHA256: 548fbd68234f198a29ddebb2f3b0a81bbbe3d6d4e89bd2b19b2c1fb628accc87
 SHA1: 7798d6ece12d6601d549921a78c7570b459b5f68
 MD5sum: 9e4f0145f39dac41f6650554cb8fc778
 
+Package: openssh
+Version: 1:0
+Architecture: iphoneos-arm64
+Maintainer: Procursus Team <support@procurs.us>
+Depends: openssh-client, openssh-server, openssh-sftp-server
+Section: 常用
+Priority: important
+Description: OpenSSH 元包，用来选择安装 SSH 客户端、服务端和 SFTP 组件。本包不包含服务端程序；各组件由 Procursus 源提供，不固定版本。安装服务端组件后，设备可能接受远程 SSH 登录。
+Installed-Size: 8
+Name: openssh
+Homepage: https://github.com/ProcursusTeam/Procursus/blob/main/build_info/openssh.control
+Filename: debs/rootless/openssh_9.7p1-1_iphoneos-arm64.deb
+Size: 3420
+SHA256: 705bc12d97ebcc0317ea604596509319ce6a6d88d754a0c2b6489e0803d51890
+SHA1: 02e3851e3774d61fbcfecd79a4cde360e3335981
+MD5sum: a859a6b36fe71142de3fad15ecfbd0c6
+
