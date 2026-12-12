@@ -307,10 +307,10 @@ Size: 5936
 MD5sum: c80ad5d3cbde99ae284d0127099ea9a7
 SHA1: 8fc779635de3f240e42f771e7795fc0cb209f300
 SHA256: 5874d57813970fa941068aca1cf07a2d47c0761df9ef015da11d4977d06099d1
-Section: Netskao-Tweaks
-Description: BatteryPercentX启用系统原生电池百分比，加深边框颜色，加深充电时电池颜色
+Section: 常用
+Description: 显示原生电池百分比，并调整电池边框及充电状态配色。原名：BatteryPercentX。
 Author: Netskao
-Name: BatteryPercentX-Rootless
+Name: 电池电量百分比
 
 Package: netskao.bdwphooks
 Version: 1.1-7
@@ -419,10 +419,10 @@ Size: 957496
 MD5sum: 7db69ec8af2e3553ab3bdf161c7d71d0
 SHA1: 1ac5989d144a078b8e54aa9a769a7884f0cbcf5d
 SHA256: e3e2cce7c2363354366945b756b50877c3cea17aff28989de51496127c1990ce
-Section: Netskao-Tweaks
-Description: Control Center Quick Power Tool, Supports iOS11-iOS15
+Section: 常用
+Description: 在控制中心添加关机、重启和重新载入界面等快捷操作。原名：CCPower。
 Author: Netskao
-Name: CCPower-Rootless
+Name: 控制中心电源菜单
 
 Package: netskao.ccsim-rootless
 Version: 1.1-9
@@ -515,10 +515,10 @@ Size: 17120
 MD5sum: 2462a16668bce692cae56d8272835cc5
 SHA1: e39efa4b086b75aaabd3d87d717a83177cf13d6e
 SHA256: f9a95af91aa14281e2b4b6ef76e7e4bdee2a88994b8d5f96ea7192f4d12031ed
-Section: Netskao-Tweaks
-Description: 为相册添加彻底删除照片选项
+Section: 常用
+Description: 在相册中添加彻底删除选项。请在操作前确认，删除后可能无法恢复。原名：DeletePhotosCompletely。
 Author: Netskao
-Name: DeletePhotosCompletely-Rootless
+Name: 彻底删除照片
 
 Package: netskao.disablectnotifyui-rootless
 Version: 1.1-1
@@ -1622,4 +1622,21 @@ Section: Netskao-NoAds
 Description: 小红书去除启动广告, 去除信息流视频流广告, 修改原始按钮保存无水印视频和图片和live图和评论区图片, 解除部分视频无法下载, 添加长按文案快捷复制作者名或文案, 仅支持8.5及以上版本
 Author: Netskao
 Name: 小红书 NoAds-Rootless
+
+Package: com.ps.cconandoff
+Name: 控制中心无线开关
+Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 11.0)
+Conflicts: com.jakeashacks.realcc
+Architecture: iphoneos-arm64
+Description: 在控制中心彻底开启或关闭 Wi-Fi 和蓝牙。原名：CC On & Off。此为 PoomSmart 官方 Rootless 版，勿与其他源的同名改版叠装。
+Maintainer: PoomSmart
+Author: PoomSmart
+Section: 常用
+Version: 1.1.0
+Installed-Size: 152
+Filename: debs/rootless/com.ps.cconandoff_1.1.0_iphoneos-arm64.deb
+Size: 5500
+MD5sum: b1d5be9fa2742fa0c572899a54900d56
+SHA1: 1651167dfa33a7bf9818307ffad4b0befa239aee
+SHA256: 9bdcc2d78cfb71045dc3b24ab4079a20e3c5897f990377f6e657edf785ab26c2
 
