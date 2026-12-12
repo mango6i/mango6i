@@ -1672,3 +1672,20 @@ SHA256: 0eeb1054419cd7363a8d333e5584806f0213ba34de35e6c4c9c7a5f1b07257fe
 SHA1: e76d2e02eb489d12848c8d60a01d05b2e6daaf46
 MD5sum: 35fe7eaff483a95c51bf074378b229f6
 
+Package: com.82flex.noredirect
+Name: 禁字诀（无根版）
+Description: 限制指定应用自动跳转。原名：NoRedirect。Lessica 官方无根版。安装或卸载会重新载入相关系统服务，请勿与第三方同名改版叠装。
+Maintainer: Lessica <82flex@gmail.com>
+Author: Lessica <82flex@gmail.com>
+Section: 常用
+Depends: firmware (>= 14.0), mobilesubstrate, preferenceloader, com.opa334.altlist, com.opa334.libsandy
+Architecture: iphoneos-arm64
+Version: 2.1
+Installed-Size: 832
+Homepage: https://github.com/owngoal-dev/NoRedirect/releases/tag/v2.1
+Filename: debs/rootless/com.82flex.noredirect_2.1_iphoneos-arm64.deb
+Size: 90400
+SHA256: 548fbd68234f198a29ddebb2f3b0a81bbbe3d6d4e89bd2b19b2c1fb628accc87
+SHA1: 7798d6ece12d6601d549921a78c7570b459b5f68
+MD5sum: 9e4f0145f39dac41f6650554cb8fc778
+
