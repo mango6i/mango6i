@@ -1,0 +1,41 @@
+{
+  "class": "DepictionTabView",
+  "minVersion": "0.1",
+  "tabs": [
+    {
+      "class": "DepictionStackView",
+      "tabname": "详情",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "插件截图"
+        },
+        {
+          "class": "DepictionScreenshotsView",
+          "itemSize": "{160, 346}",
+          "itemCornerRadius": 12,
+          "screenshots": [
+            {
+              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/wechatnotiavatar-1.jpg",
+              "accessibilityText": "WeChatNotiAvatar 截图 1"
+            }
+          ]
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "插件说明"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "在微信通知中显示头像，仅适用于 iOS 15 系列。原名：WeChatNotiAvatar。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "查看网页版",
+          "action": "https://mango6i.github.io/mango6i/depictions/netskao.wechatnotiavatar.html"
+        }
+      ]
+    }
+  ]
+}

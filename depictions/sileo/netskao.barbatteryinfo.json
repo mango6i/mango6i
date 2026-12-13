@@ -1,0 +1,41 @@
+{
+  "class": "DepictionTabView",
+  "minVersion": "0.1",
+  "tabs": [
+    {
+      "class": "DepictionStackView",
+      "tabname": "详情",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "插件截图"
+        },
+        {
+          "class": "DepictionScreenshotsView",
+          "itemSize": "{288, 220}",
+          "itemCornerRadius": 12,
+          "screenshots": [
+            {
+              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/barbatteryinfo-1.jpg",
+              "accessibilityText": "BarBatteryInfo 截图 1"
+            }
+          ]
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "插件说明"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "轻点状态栏电池图标查看电池参数。轻点信息窗口刷新，长按复制。原名：BarBatteryInfo。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "查看网页版",
+          "action": "https://mango6i.github.io/mango6i/depictions/netskao.barbatteryinfo.html"
+        }
+      ]
+    }
+  ]
+}

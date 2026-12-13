@@ -1,0 +1,41 @@
+{
+  "class": "DepictionTabView",
+  "minVersion": "0.1",
+  "tabs": [
+    {
+      "class": "DepictionStackView",
+      "tabname": "详情",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "插件截图"
+        },
+        {
+          "class": "DepictionScreenshotsView",
+          "itemSize": "{288, 220}",
+          "itemCornerRadius": 12,
+          "screenshots": [
+            {
+              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/ccsim-1.jpg",
+              "accessibilityText": "CCSIM-Rootless 截图 1"
+            }
+          ]
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "插件说明"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "在控制中心启用或停用双卡设备上的某一张 SIM 卡。原名：CCSIM。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "查看网页版",
+          "action": "https://mango6i.github.io/mango6i/depictions/netskao.ccsim-rootless.html"
+        }
+      ]
+    }
+  ]
+}

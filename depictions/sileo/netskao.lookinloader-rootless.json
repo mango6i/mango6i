@@ -1,0 +1,41 @@
+{
+  "class": "DepictionTabView",
+  "minVersion": "0.1",
+  "tabs": [
+    {
+      "class": "DepictionStackView",
+      "tabname": "详情",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "插件截图"
+        },
+        {
+          "class": "DepictionScreenshotsView",
+          "itemSize": "{288, 220}",
+          "itemCornerRadius": 12,
+          "screenshots": [
+            {
+              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/lookinloader-1.jpg",
+              "accessibilityText": "LookinLoader-Rootless 截图 1"
+            }
+          ]
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "插件说明"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "在主屏幕长按应用图标，可从菜单中加载 LookinServer 进行界面调试。原名：LookinLoader。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "查看网页版",
+          "action": "https://mango6i.github.io/mango6i/depictions/netskao.lookinloader-rootless.html"
+        }
+      ]
+    }
+  ]
+}

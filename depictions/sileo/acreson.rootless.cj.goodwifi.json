@@ -1,0 +1,45 @@
+{
+  "class": "DepictionTabView",
+  "minVersion": "0.1",
+  "tabs": [
+    {
+      "class": "DepictionStackView",
+      "tabname": "详情",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "插件截图"
+        },
+        {
+          "class": "DepictionScreenshotsView",
+          "itemSize": "{160, 346}",
+          "itemCornerRadius": 12,
+          "screenshots": [
+            {
+              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/goodwifi-1.jpg",
+              "accessibilityText": "GoodWiFi 截图 1"
+            },
+            {
+              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/goodwifi-2.jpg",
+              "accessibilityText": "GoodWiFi 截图 2"
+            }
+          ]
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "插件说明"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "显示已保存 Wi-Fi 密码并提供增强的 Wi-Fi 配置界面，已添加简体中文。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "查看网页版",
+          "action": "https://mango6i.github.io/mango6i/depictions/acreson.rootless.cj.goodwifi.html"
+        }
+      ]
+    }
+  ]
+}

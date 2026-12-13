@@ -226,13 +226,19 @@ def card(slug):
     marker = ' reference' if readonly else ''
     status = '仅记录' if category == 'archive' else '暂无网页详情'
     summary = record_note(p) if readonly else item['summary']
+    # Keep distinct architectures visible when two cards share a display name.
+    variant = ''
+    if item['title'] in MULTI_ARCH_TITLES:
+        arch = p['Architecture']
+        label = {'iphoneos-arm64': '无根版', 'iphoneos-arm': '有根版'}.get(arch, arch)
+        variant = f'<span>{esc(label)}</span>'
     arrow = '' if readonly else icon('ChevronRight')
     picture = {'color': 'slate', 'icon': 'Archive'} if readonly else item
     return f'''        <{tag} class="card{marker}" data-item data-cat="{category}" data-search="{esc(p['Name'])} {slug}"{href}>
           {tile(picture)}
           <div class="card-title">
             <h3>{esc(item['title'])}</h3>
-            <div class="version"><span>{esc(p['Version'])}</span><span>{CATEGORIES[category][0]}</span>{f'<span>{status}</span>' if readonly else ''}</div>
+            <div class="version"><span>{esc(p['Version'])}</span>{variant}<span>{CATEGORIES[category][0]}</span>{f'<span>{status}</span>' if readonly else ''}</div>
           </div>
           <p>{esc(summary)}</p>
           {arrow}
@@ -314,6 +320,12 @@ def catalog_icon(slug, key):
     return {'color': color, 'icon': symbol}
 
 
+_architectures = {}
+for _slug, _p in PACKAGES.items():
+    _architectures.setdefault(metadata(_slug)['title'], set()).add(_p['Architecture'])
+MULTI_ARCH_TITLES = {title for title, archs in _architectures.items() if len(archs) > 1}
+
+
 def catalog_entry(p):
     slug = p['Package']
     section = p['Section']
@@ -382,6 +394,47 @@ def gallery(slug, item):
           </dialog>'''
 
 
+def native_gallery(slug):
+    """Publish the same gallery and Chinese description inside Sileo."""
+    item, p = metadata(slug), PACKAGES[slug]
+    gallery_info = SCREENSHOTS.get(slug, item)
+    images = gallery_info.get('images', [])
+    if not images:
+        return
+    root = ROOT / 'depictions'
+    target = root / 'sileo' / (slug + '.json')
+    if p.get('SileoDepiction') != SOURCE + target.relative_to(ROOT).as_posix():
+        raise ValueError(f'Check SileoDepiction in Packages: {slug}')
+    shots = []
+    for n, filename in enumerate(images, 1):
+        # Reuse original JPEGs. Serve a JPEG preview for WebP on older clients.
+        path = root / 'img' / filename
+        if path.suffix == '.webp':
+            path = (root / 'sileo/img' / filename).with_suffix('.jpg')
+        if not path.is_file():
+            raise ValueError(f'Missing Sileo screenshot: {path}')
+        shots.append({'url': SOURCE + path.relative_to(ROOT).as_posix(),
+                      'accessibilityText': f'{item["title"]} 截图 {n}'})
+    description = item.get('overview', p['Description'])
+    if item.get('note'):
+        description += '\n\n' + item['note']
+    views = [
+        {'class': 'DepictionHeaderView', 'title': gallery_info.get('heading', '插件截图')},
+        {'class': 'DepictionScreenshotsView',
+         'itemSize': '{288, 220}' if gallery_info.get('wide') else '{160, 346}',
+         'itemCornerRadius': 12, 'screenshots': shots},
+        {'class': 'DepictionHeaderView', 'title': '插件说明'},
+        {'class': 'DepictionMarkdownView', 'markdown': description, 'useSpacing': True},
+        {'class': 'DepictionTableButtonView', 'title': '查看网页版',
+         'action': SOURCE + 'depictions/' + slug + '.html'},
+    ]
+    native = {'class': 'DepictionTabView', 'minVersion': '0.1',
+              'tabs': [{'class': 'DepictionStackView', 'tabname': '详情', 'views': views}]}
+    target.parent.mkdir(exist_ok=True)
+    target.write_text(json.dumps(native, ensure_ascii=False, indent=2) + '\n',
+                      encoding='utf-8', newline='\n')
+
+
 def detail(slug, path=None):
     item, p = metadata(slug), PACKAGES[slug]
     # An editorial overview describes the indexed record without a package CTA.
@@ -435,6 +488,7 @@ if __name__ == '__main__':
     for slug in ORDER:
         if slug in FEATURES or not metadata(slug).get("reference"):
             detail(slug)
+            native_gallery(slug)
     # Keep a bookmarked URL that predates the current package identifier.
     legacy = 'netskao.deletephotoscompletely-rootless'
     if legacy in FEATURED:

@@ -1,0 +1,45 @@
+{
+  "class": "DepictionTabView",
+  "minVersion": "0.1",
+  "tabs": [
+    {
+      "class": "DepictionStackView",
+      "tabname": "详情",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "插件截图"
+        },
+        {
+          "class": "DepictionScreenshotsView",
+          "itemSize": "{160, 346}",
+          "itemCornerRadius": 12,
+          "screenshots": [
+            {
+              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/mterminal-1.jpg",
+              "accessibilityText": "MTerminal-Rootless 截图 1"
+            },
+            {
+              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/mterminal-2.jpg",
+              "accessibilityText": "MTerminal-Rootless 截图 2"
+            }
+          ]
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "插件说明"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "基于 MobileTerminal 的终端应用，支持全屏显示。原名：MTerminal。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "查看网页版",
+          "action": "https://mango6i.github.io/mango6i/depictions/com.officialscheduler.mterminal-rootless.html"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "class": "DepictionTabView",
+  "minVersion": "0.1",
+  "tabs": [
+    {
+      "class": "DepictionStackView",
+      "tabname": "详情",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "插件截图"
+        },
+        {
+          "class": "DepictionScreenshotsView",
+          "itemSize": "{288, 220}",
+          "itemCornerRadius": 12,
+          "screenshots": [
+            {
+              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/lstimeseconds-1.jpg",
+              "accessibilityText": "LSTimeSeconds 截图 1"
+            }
+          ]
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "插件说明"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "在锁屏时间中显示秒数，已汉化。\n\n这里调整的是锁屏上时间的显示精度，并非状态栏时钟，也不会改变系统时间或闹钟设置。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "查看网页版",
+          "action": "https://mango6i.github.io/mango6i/depictions/byg.iosios.net.lstimeseconds16.html"
+        }
+      ]
+    }
+  ]
+}

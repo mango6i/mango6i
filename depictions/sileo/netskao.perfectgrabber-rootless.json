@@ -1,0 +1,45 @@
+{
+  "class": "DepictionTabView",
+  "minVersion": "0.1",
+  "tabs": [
+    {
+      "class": "DepictionStackView",
+      "tabname": "详情",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "插件截图"
+        },
+        {
+          "class": "DepictionScreenshotsView",
+          "itemSize": "{288, 220}",
+          "itemCornerRadius": 12,
+          "screenshots": [
+            {
+              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/perfectgrabber-1.jpg",
+              "accessibilityText": "PerfectGrabber-Rootless 截图 1"
+            },
+            {
+              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/perfectgrabber-2.jpg",
+              "accessibilityText": "PerfectGrabber-Rootless 截图 2"
+            }
+          ]
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "插件说明"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "在横屏游戏中下拉查看时间和电量，可自定义字体、配色与振动反馈。部分游戏可能无法唤出。原名：PerfectGrabber。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "查看网页版",
+          "action": "https://mango6i.github.io/mango6i/depictions/netskao.perfectgrabber-rootless.html"
+        }
+      ]
+    }
+  ]
+}

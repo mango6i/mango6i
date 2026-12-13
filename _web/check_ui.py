@@ -13,9 +13,10 @@ ORIGIN = 'https://fruit.invalid'
 HOME = ORIGIN + '/mango6i/'
 ROWS = [dict(line.split(': ', 1) for line in row.splitlines() if ': ' in line and not line.startswith(' '))
         for row in (ROOT / 'Packages').read_text().strip().split('\n\n')]
-PICKS = list(json.loads((ROOT / '_web/details.json').read_text()))
+PICKS = [key for key in json.loads((ROOT / '_web/details.json').read_text())
+         if key in {row['Package'] for row in ROWS if row['Section'] != '旧版归档'}]
 EXPECTED = {
-    'all': 79, 'display': 15, 'control': 12, 'clean': 3, 'apps': 20,
+    'all': 78, 'display': 15, 'control': 12, 'clean': 3, 'apps': 19,
     'network': 3, 'backup': 1, 'tools': 11, 'archive': 14,
 }
 SITE = {'index.html', 'catalog.html'}
@@ -45,10 +46,11 @@ def check_overviews(page):
             expect(main.locator('h1')).to_be_visible()
             for warning in warnings:
                 expect(main).to_contain_text(warning)
-            expect(main.locator('a, button, img')).to_have_count(0)
+            expect(main.locator('.strip img')).to_have_count(4)
+            expect(main.locator('a:not(.strip a), button:not(dialog button)')).to_have_count(0)
             page.locator('#back').click()
             expect(listing).to_be_visible()
-        linked = page.locator('a.card[data-item]:not([data-cat=archive])')
+        linked = page.locator('a[data-item]:not([data-cat=archive])')
         assert linked.count() > 0
         assert not page.locator('article[data-item]:not([data-cat=archive])').count()
         expect(linked.first).to_have_attribute('href', __import__('re').compile(r'\.\/depictions/'))
@@ -72,6 +74,11 @@ def audit(browser, width, height):
     ids = cards.evaluate_all("items => items.map(el => el.dataset.search.split(' ').pop())")
     assert ids[:len(PICKS)] == PICKS
     assert sorted(ids) == sorted(row['Package'] for row in ROWS)
+    for title in ('CCPower', 'BatteryPercentX'):
+        variants = cards.filter(has=page.get_by_role('heading', name=title, exact=True))
+        expect(variants).to_have_count(2)
+        for label in ('无根版', '有根版'):
+            expect(variants.filter(has_text=label)).to_have_count(1)
     archives = [row['Package'] for row in ROWS if row['Section'] == '旧版归档']
     assert set(ids[-len(archives):]) == set(archives)
     assert buttons.evaluate_all("items => items.map(el => el.dataset.category)") == list(EXPECTED)
@@ -108,11 +115,12 @@ def audit(browser, width, height):
     page.wait_for_function('y => Math.abs(y - scrollY) <= 2', arg=saved_y)
     assert page.evaluate('document.activeElement.matches("a.card")')
     query.fill('AppData')
-    expect(shown).to_have_count(2)
+    expect(shown).to_have_count(1)
+    expect(shown).to_contain_text('1.4.7')
     page.locator('a.card:visible').first.click()
     expect(page.locator('article.product h1')).to_be_visible()
     page.go_back()
-    expect(shown).to_have_count(2)
+    expect(shown).to_have_count(1)
     expect(query).to_have_value('AppData')
     expect(page.locator('[data-category="apps"]')).to_have_attribute('aria-pressed','true')
     page.locator('[data-category="tools"]').click()

@@ -1,0 +1,65 @@
+{
+  "class": "DepictionTabView",
+  "minVersion": "0.1",
+  "tabs": [
+    {
+      "class": "DepictionStackView",
+      "tabname": "详情",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "插件截图"
+        },
+        {
+          "class": "DepictionScreenshotsView",
+          "itemSize": "{160, 346}",
+          "itemCornerRadius": 12,
+          "screenshots": [
+            {
+              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/crane-containers.jpg",
+              "accessibilityText": "Crane 截图 1"
+            },
+            {
+              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/crane-shortcuts.jpg",
+              "accessibilityText": "Crane 截图 2"
+            },
+            {
+              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/crane-1.jpg",
+              "accessibilityText": "Crane 截图 3"
+            },
+            {
+              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/crane-2.jpg",
+              "accessibilityText": "Crane 截图 4"
+            },
+            {
+              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/crane-3.jpg",
+              "accessibilityText": "Crane 截图 5"
+            },
+            {
+              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/crane-4.jpg",
+              "accessibilityText": "Crane 截图 6"
+            },
+            {
+              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/crane-notification.jpg",
+              "accessibilityText": "Crane 截图 7"
+            }
+          ]
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "插件说明"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "为同一应用创建多个数据容器以实现多开；切换或删除容器会丢失容器内数据，请先备份。正版授权版。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "查看网页版",
+          "action": "https://mango6i.github.io/mango6i/depictions/byg.iosios.net.crane-rootless.html"
+        }
+      ]
+    }
+  ]
+}

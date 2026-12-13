@@ -1,0 +1,45 @@
+{
+  "class": "DepictionTabView",
+  "minVersion": "0.1",
+  "tabs": [
+    {
+      "class": "DepictionStackView",
+      "tabname": "详情",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "插件截图"
+        },
+        {
+          "class": "DepictionScreenshotsView",
+          "itemSize": "{160, 346}",
+          "itemCornerRadius": 12,
+          "screenshots": [
+            {
+              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/noredirect-1.jpg",
+              "accessibilityText": "NoRedirect 截图 1"
+            },
+            {
+              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/noredirect-2.jpg",
+              "accessibilityText": "NoRedirect 截图 2"
+            }
+          ]
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "插件说明"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "阻止指定应用跳转到 App Store、Safari 或其他应用；请勿与其他源的同名改版叠装，安装会替换现有版本。\n\n按来源应用管理跳转。需要在浏览器登录、打开地图或切换到其他应用完成操作时，请先确认对应跳转未被拦截。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "查看网页版",
+          "action": "https://mango6i.github.io/mango6i/depictions/byg.iosios.net.noredirects.html"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "class": "DepictionTabView",
+  "minVersion": "0.1",
+  "tabs": [
+    {
+      "class": "DepictionStackView",
+      "tabname": "详情",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "插件截图"
+        },
+        {
+          "class": "DepictionScreenshotsView",
+          "itemSize": "{160, 346}",
+          "itemCornerRadius": 12,
+          "screenshots": [
+            {
+              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/icleaner-1.jpg",
+              "accessibilityText": "iCleaner Pro 截图 1"
+            },
+            {
+              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/icleaner-2.jpg",
+              "accessibilityText": "iCleaner Pro 截图 2"
+            },
+            {
+              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/icleaner-dark.jpg",
+              "accessibilityText": "iCleaner Pro 截图 3"
+            },
+            {
+              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/icleaner-progress.jpg",
+              "accessibilityText": "iCleaner Pro 截图 4"
+            }
+          ]
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "插件说明"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "iCleaner Pro 用于清理 iOS 系统和应用缓存。此条目对应第三方修改版，未核实为作者发布的原包，可能替换设备上的现有版本。\n\n清理缓存和删除应用数据是两回事。请先备份重要文件，再逐项核对清理范围。清除本地数据后，未同步的内容可能无法恢复。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "查看网页版",
+          "action": "https://mango6i.github.io/mango6i/depictions/byg.iosios.net.icleanerpro.html"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "class": "DepictionTabView",
+  "minVersion": "0.1",
+  "tabs": [
+    {
+      "class": "DepictionStackView",
+      "tabname": "详情",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "插件截图"
+        },
+        {
+          "class": "DepictionScreenshotsView",
+          "itemSize": "{160, 346}",
+          "itemCornerRadius": 12,
+          "screenshots": [
+            {
+              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/appdata-menu.jpg",
+              "accessibilityText": "AppData 截图 1"
+            },
+            {
+              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/appdata-settings.jpg",
+              "accessibilityText": "AppData 截图 2"
+            },
+            {
+              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/appdata-1.jpg",
+              "accessibilityText": "AppData 截图 3"
+            },
+            {
+              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/appdata-2.jpg",
+              "accessibilityText": "AppData 截图 4"
+            }
+          ]
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "插件说明"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "从主屏幕图标快捷菜单查看和管理应用数据，已汉化；重置数据或卸载应用会清除对应数据，请先备份。\n\n查看占用空间、清理缓存和重置数据是不同操作。只想腾出空间时，请先确认选项和目标应用，保留需要的本地文件。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "查看网页版",
+          "action": "https://mango6i.github.io/mango6i/depictions/com.cydiabc.appdata-rootless.html"
+        }
+      ]
+    }
+  ]
+}

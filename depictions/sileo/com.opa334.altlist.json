@@ -1,0 +1,57 @@
+{
+  "class": "DepictionTabView",
+  "minVersion": "0.1",
+  "tabs": [
+    {
+      "class": "DepictionStackView",
+      "tabname": "详情",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "插件截图"
+        },
+        {
+          "class": "DepictionScreenshotsView",
+          "itemSize": "{160, 346}",
+          "itemCornerRadius": 12,
+          "screenshots": [
+            {
+              "url": "https://mango6i.github.io/mango6i/depictions/img/altlist1.jpg",
+              "accessibilityText": "AltList 截图 1"
+            },
+            {
+              "url": "https://mango6i.github.io/mango6i/depictions/img/altlist2.jpg",
+              "accessibilityText": "AltList 截图 2"
+            },
+            {
+              "url": "https://mango6i.github.io/mango6i/depictions/img/altlist3.jpg",
+              "accessibilityText": "AltList 截图 3"
+            },
+            {
+              "url": "https://mango6i.github.io/mango6i/depictions/img/altlist4.jpg",
+              "accessibilityText": "AltList 截图 4"
+            },
+            {
+              "url": "https://mango6i.github.io/mango6i/depictions/img/altlist5.jpg",
+              "accessibilityText": "AltList 截图 5"
+            }
+          ]
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "插件说明"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "为其他插件的设置页提供应用列表与选择器。\n\n在支持它的插件设置中，可以按应用选择哪些规则生效。实际有哪些选项、是否支持多选，由调用它的插件决定。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "查看网页版",
+          "action": "https://mango6i.github.io/mango6i/depictions/com.opa334.altlist.html"
+        }
+      ]
+    }
+  ]
+}

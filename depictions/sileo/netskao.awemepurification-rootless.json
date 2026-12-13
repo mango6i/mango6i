@@ -1,0 +1,57 @@
+{
+  "class": "DepictionTabView",
+  "minVersion": "0.1",
+  "tabs": [
+    {
+      "class": "DepictionStackView",
+      "tabname": "详情",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "插件截图"
+        },
+        {
+          "class": "DepictionScreenshotsView",
+          "itemSize": "{160, 346}",
+          "itemCornerRadius": 12,
+          "screenshots": [
+            {
+              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/awemepurification-1.jpg",
+              "accessibilityText": "抖音净化-Rootless 截图 1"
+            },
+            {
+              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/awemepurification-2.jpg",
+              "accessibilityText": "抖音净化-Rootless 截图 2"
+            },
+            {
+              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/awemepurification-3.jpg",
+              "accessibilityText": "抖音净化-Rootless 截图 3"
+            },
+            {
+              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/awemepurification-4.jpg",
+              "accessibilityText": "抖音净化-Rootless 截图 4"
+            },
+            {
+              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/awemepurification-5.jpg",
+              "accessibilityText": "抖音净化-Rootless 截图 5"
+            }
+          ]
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "插件说明"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "在抖音的设置中调整界面精简选项。仅支持抖音 25.8.0 及以上版本。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "查看网页版",
+          "action": "https://mango6i.github.io/mango6i/depictions/netskao.awemepurification-rootless.html"
+        }
+      ]
+    }
+  ]
+}
