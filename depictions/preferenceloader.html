@@ -1,22 +1,77 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PreferenceLoader · 果果源详情</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f2f5fa;color:#16203a;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
-main{max-width:760px;margin:0 auto;padding:18px 16px 40px}h1{font-size:26px;margin:8px 0 4px}h2{font-size:17px;margin:24px 0 8px;border-left:4px solid #2b7fff;padding-left:8px}
-.card{background:#fff;border:1px solid #d9e2f0;border-radius:14px;padding:16px 18px;margin-top:14px;box-shadow:0 2px 10px rgba(30,60,110,.05)}
-.badge{display:inline-block;background:#d8f3e4;color:#11643c;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600}
-.meta{color:#54627a;font-size:13px;margin:6px 0}p{margin:.45em 0}.upstream{color:#40506a}
-.shots{display:grid;gap:12px}.shots img{width:100%;border-radius:10px;border:1px solid #d9e2f0;background:#fff}
-.source{font-size:13px;color:#5a6780;word-break:break-all}a{color:#1f65c9}
-code{background:#eef2f8;border-radius:5px;padding:1px 5px;font-size:13px}
-.back{display:flex;gap:12px;margin-bottom:14px;flex-wrap:wrap}.back a{display:inline-block;background:#eef3fb;color:#2457a8;border-radius:999px;padding:6px 14px;font-size:13px;text-decoration:none}
-</style></head><body><main>
-<div class="back"><a href="../">← 返回源首页</a><a href="javascript:history.back()">← 返回上一页</a></div>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>PreferenceLoader · 果果源</title>
+  <meta name="description" content="在系统「设置」中加载其他插件的设置页。">
+  <link rel="icon" href="../assets/fruit.svg" type="image/svg+xml">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('guoguo-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body class="detail">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="../#plugins" id="back" class="header-back"><svg class="icon" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#ChevronLeft"/></svg>返回</a><a href="../" class="brand" aria-label="果果源首页"><img alt="" src="../assets/fruit.svg" width="36" height="36">果果源</a>
+      <nav id="links" aria-label="主导航"><a href="../">首页</a><a href="../catalog.html">插件目录</a><a href="#guide" data-guide>加源指南</a></nav>
+      <div class="utilities">
+        <a class="github" href="https://github.com/mango6i/mango6i" aria-label="GitHub 仓库" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#Github"/></svg><span>GitHub</span></a>
+        <button class="round" id="theme" aria-label="切换深色模式" title="切换深色模式"><svg class="icon" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#Moon"/></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#Sun"/></svg></button>
+        <button class="round" id="menu" aria-label="导航菜单" aria-expanded="false" aria-controls="links"><svg class="icon" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#Menu"/></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#X"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <article class="product">
+      <div class="product-header">
+        <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#Settings"/></svg></span>
+        <div>
+          <h1>PreferenceLoader</h1>
+          <div class="version"><span>2.2.8</span><span>调试与依赖</span></div>
+        </div>
+        <a class="button primary" href="sileo://source/https://mango6i.github.io/mango6i/" data-add><svg class="icon" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#Plus"/></svg>添加到 Sileo</a>
+      </div>
+      <div class="product-content">
+        <div class="reading">
+          <section>
+            <h2>插件说明</h2>
+            <p>在系统「设置」中加载其他插件的设置页。</p>
+          </section>
 
-<div class="card"><span class="badge">本源可安装</span><h1>PreferenceLoader</h1>
-<div class="meta">版本 2.2.8 · iphoneos-arm64 · 分类 常用</div>
-<div class="meta">包名 <code>preferenceloader</code></div>
-<div class="meta">依赖 mobilesubstrate, firmware (&gt;= 15.0)</div></div>
-<div class="card"><h2>中文说明</h2><p>在系统「设置」中加载其他插件的设置页。</p><h2>上游原文</h2><div class="upstream"><p>load preferences in style</p></div><p class="source">上游来源：<a href="https://dhinakg.github.io/repo/">https://dhinakg.github.io/repo/</a></p></div>
-</main></body></html>
+          <section class="upstream">
+            <h2>上游原文</h2>
+            <p lang="zh-CN">load preferences in style</p>
+            <a href="https://dhinakg.github.io/repo/" target="_blank" rel="noopener noreferrer">dhinakg.github.io<svg class="icon" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#ArrowUpRight"/></svg></a>
+          </section>
+        </div>
+        <aside>
+          <h2>软件包信息</h2>
+
+          <dl><div><dt>包名</dt><dd><code>preferenceloader</code><button type="button" class="round" data-copy="preferenceloader" aria-label="复制包名" title="复制包名"><svg class="icon" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#Copy"/></svg></button></dd></div><div><dt>作者</dt><dd>Dhinak G</dd></div><div><dt>架构</dt><dd>iphoneos-arm64</dd></div><div><dt>文件大小</dt><dd>18.8 KB</dd></div><div><dt>分类</dt><dd>常用</dd></div><div><dt>依赖</dt><dd><ul class="dependencies"><li>mobilesubstrate</li><li>firmware (&gt;= 15.0)</li></ul></dd></div></dl>
+        </aside>
+      </div>
+    </article>
+  </main>
+  <footer class="wrap footer">
+    <p>你会遇到一个人，她迟到的爱全部都补偿给你，她会更爱你而且只爱你</p>
+    <a href="https://mango6i.github.io/mango6i/">https://mango6i.github.io/mango6i/</a>
+  </footer>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="guide-body">
+      <button class="round close" aria-label="关闭加源指南" data-close><svg class="icon" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#X"/></svg></button>
+      <img src="../assets/fruit.svg" alt="" width="50" height="50">
+      <h2 id="guide-title">添加果果源</h2>
+      <figure class="qr"><img src="../assets/source.png" width="164" height="164" alt="果果源首页二维码"><figcaption>用 iPhone 扫码打开果果源首页</figcaption></figure>
+      <p>在 iPhone 上轻点「添加到 Sileo」，然后在 Sileo 中确认。</p>
+      <p>手动添加时，先复制下方地址。打开 Sileo 的「软件源」，轻点右上角的「＋」，粘贴地址并确认。</p>
+      <div class="address"><code>https://mango6i.github.io/mango6i/</code></div>
+      <div class="actions"><a class="button primary" href="sileo://source/https://mango6i.github.io/mango6i/"><svg class="icon" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#Plus"/></svg>添加到 Sileo</a><button type="button" class="button secondary" data-copy="https://mango6i.github.io/mango6i/" aria-label="复制源地址" title="复制源地址"><svg class="icon" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#Copy"/></svg>复制源地址</button></div>
+    </div>
+  </dialog>
+  <button class="round to-top" aria-label="回到顶部" title="回到顶部" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#ArrowUp"/></svg></button>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

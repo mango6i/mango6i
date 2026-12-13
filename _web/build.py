@@ -1,0 +1,386 @@
+"""Build the public pages from the APT index. Python 3.10+, no dependencies."""
+from html import escape as esc
+from pathlib import Path
+import json
+import re
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parent.parent
+SOURCE = 'https://mango6i.github.io/mango6i/'
+REPO = 'https://github.com/mango6i/mango6i'
+FEATURES = json.loads((ROOT / '_web/details.json').read_text('utf-8'))
+CATEGORIES = {
+    'all': ('全部', 'Squares'), 'display': ('锁屏与状态栏', 'LockKeyhole'),
+    'control': ('控制中心', 'SlidersHorizontal'), 'clean': ('相册与清理', 'Images'),
+    'apps': ('应用与数据', 'Layers'), 'network': ('网络与连接', 'Wifi'),
+    'backup': ('备份与恢复', 'DatabaseBackup'), 'tools': ('调试与依赖', 'Wrench')
+}
+SECTIONS = {
+    'all': ('全部', 'Squares'), 'common': ('常用', 'Package'),
+    'utilities': ('插件工具', 'Wrench'), 'ui': ('界面精简', 'PanelsTopLeft'),
+    'archive': ('旧版归档', 'Archive')
+}
+SECTION_IDS = {label: key for key, (label, _) in SECTIONS.items()}
+
+
+def packages():
+    result = {}
+    for entry in re.split(r'\n\s*\n', (ROOT / 'Packages').read_text('utf-8').strip()):
+        fields = {}
+        for line in entry.splitlines():
+            if line.startswith((' ', '\t')):
+                fields[key] += '\n' + line[1:]
+            else:
+                key, value = line.split(':', 1)
+                fields[key] = value.strip()
+        slug = fields['Package']
+        if not re.fullmatch(r'[a-z0-9][a-z0-9+.-]+', slug) or slug in result:
+            raise ValueError(f'Check package identifier or duplicate versions: {slug}')
+        fields.setdefault('Name', slug)
+        fields.setdefault('Section', '插件工具')
+        if fields['Section'] not in SECTION_IDS:
+            raise ValueError(f"Add section to SECTIONS: {fields['Section']}")
+        result[slug] = fields
+    return result
+
+
+PACKAGES = packages()
+FEATURED = [p for p in FEATURES if p in PACKAGES and PACKAGES[p]['Section'] != '旧版归档']
+ARCHIVED = sum(p['Section'] == '旧版归档' for p in PACKAGES.values())
+
+
+def icon(name, root='./'):
+    return f'<svg class="icon" aria-hidden="true" focusable="false"><use href="{root}assets/icons.svg#{name}"/></svg>'
+
+
+def tile(item, root='./'):
+    return f'<span class="tile {item["color"]}" aria-hidden="true">{icon(item["icon"], root)}</span>'
+
+
+def copy_button(root, value=SOURCE, label='复制源地址', compact=False):
+    content = '' if compact else esc(label)
+    css = 'round' if compact else 'button secondary'
+    return f'<button type="button" class="{css}" data-copy="{esc(value)}" aria-label="{label}" title="{label}">{icon("Copy", root)}{content}</button>'
+
+
+def add_button(root, direct=False):
+    action = '' if direct else ' data-add'
+    return f'<a class="button primary" href="sileo://source/{SOURCE}"{action}>{icon("Plus", root)}添加到 Sileo</a>'
+
+
+def page(path, section, title, description, body):
+    root = '../' if '/' in path else './'
+    i = lambda name: icon(name, root)
+    def nav_link(href, name, key):
+        current = ' aria-current="page"' if section == key else ''
+        return f'<a href="{root}{href}"{current}>{name}</a>'
+    nav = nav_link('', '首页', 'home') + nav_link('catalog.html', '插件目录', 'catalog')
+    fallback = '../#plugins' if section == 'detail' else './'
+    back = '' if section == 'home' else f'<a href="{fallback}" id="back" class="header-back">{i("ChevronLeft")}返回</a>'
+    footer_line = '你会遇到一个人，她迟到的爱全部都补偿给你，她会更爱你而且只爱你'
+    content = f'''<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>{esc(title)}</title>
+  <meta name="description" content="{esc(description)}">
+  <link rel="icon" href="{root}assets/fruit.svg" type="image/svg+xml">
+  <script>try{{document.documentElement.dataset.theme=localStorage.getItem('guoguo-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}}catch{{}}</script>
+  <link rel="stylesheet" href="{root}assets/site.css">
+  <script src="{root}assets/site.js" defer></script>
+</head>
+<body class="{section}">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      {back}<a href="{root}" class="brand" aria-label="果果源首页"><img alt="" src="{root}assets/fruit.svg" width="36" height="36">果果源</a>
+      <nav id="links" aria-label="主导航">{nav}<a href="#guide" data-guide>加源指南</a></nav>
+      <div class="utilities">
+        <a class="github" href="{REPO}" aria-label="GitHub 仓库" target="_blank" rel="noopener noreferrer">{i('Github')}<span>GitHub</span></a>
+        <button class="round" id="theme" aria-label="切换深色模式" title="切换深色模式">{i('Moon')}{i('Sun')}</button>
+        <button class="round" id="menu" aria-label="导航菜单" aria-expanded="false" aria-controls="links">{i('Menu')}{i('X')}</button>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+{body}
+  </main>
+  <footer class="wrap footer">
+    <p>{footer_line}</p>
+    <a href="{SOURCE}">{SOURCE}</a>
+  </footer>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="guide-body">
+      <button class="round close" aria-label="关闭加源指南" data-close>{i('X')}</button>
+      <img src="{root}assets/fruit.svg" alt="" width="50" height="50">
+      <h2 id="guide-title">添加果果源</h2>
+      <figure class="qr"><img src="{root}assets/source.png" width="164" height="164" alt="果果源首页二维码"><figcaption>用 iPhone 扫码打开果果源首页</figcaption></figure>
+      <p>在 iPhone 上轻点「添加到 Sileo」，然后在 Sileo 中确认。</p>
+      <p>手动添加时，先复制下方地址。打开 Sileo 的「软件源」，轻点右上角的「＋」，粘贴地址并确认。</p>
+      <div class="address"><code>{SOURCE}</code></div>
+      <div class="actions">{add_button(root, True)}{copy_button(root)}</div>
+    </div>
+  </dialog>
+  <button class="round to-top" aria-label="回到顶部" title="回到顶部" hidden>{i('ArrowUp')}</button>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
+'''
+    content = '\n'.join(line.rstrip() for line in content.split('\n'))
+    (ROOT / path).write_text(content, encoding='utf-8', newline='\n')
+
+
+def hero():
+    return f'''    <section class="hero">
+      <div class="hero-copy">
+        <h1>果果源</h1>
+        <p><span class="wide-copy">适用于 iOS 15+ 的 Rootless 插件源</span><span class="small-copy">iOS 15+ · Rootless</span></p>
+        <div class="actions">{add_button('./')}{copy_button('./')}</div>
+      </div>
+      <div class="sky" aria-hidden="true">
+        <div class="orbit"></div>
+        <img src="./assets/mango.webp" alt="" fetchpriority="high" width="1320" height="660">
+      </div>
+    </section>'''
+
+
+def library(catalog=False):
+    categories = SECTIONS if catalog else CATEGORIES
+    total = len(PACKAGES) if catalog else len(FEATURED)
+    title = '插件目录' if catalog else '常用插件'
+    tag = 'h1' if catalog else 'h2'
+    filters = []
+    for key, (text, symbol) in categories.items():
+        count = sum(p['Section'] == text for p in PACKAGES.values())
+        suffix = f'<small>{count}</small>' if catalog and key != 'all' else ''
+        active = str(key == 'all').lower()
+        filters.append(f'<button type="button" data-category="{key}" aria-pressed="{active}">{icon(symbol)}{text}{suffix}</button>')
+    view = '' if catalog else f'''<div class="switcher" role="group" aria-label="显示方式">
+            <button aria-label="卡片视图" title="卡片视图" aria-pressed="true" data-view="grid">{icon('Squares')}</button>
+            <button aria-label="列表视图" title="列表视图" aria-pressed="false" data-view="list">{icon('List')}</button>
+          </div>'''
+    return f'''      <div class="tools">
+        <{tag} id="library-title">{title}<span id="count" aria-live="polite">{total}</span></{tag}>
+        <div class="controls">
+          <label class="search">
+            {icon('Search')}<input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="搜索插件名或包名" placeholder="搜索插件名或包名" maxlength="120"><kbd>/</kbd>
+          </label>
+          {view}
+        </div>
+      </div>
+      <div class="filters" role="group" aria-label="筛选分类">
+        {''.join(filters)}
+      </div>'''
+
+
+def card(slug):
+    p, item = PACKAGES[slug], FEATURES[slug]
+    category = item['category']
+    return f'''        <a class="card" data-item data-cat="{category}" data-search="{esc(p['Name'])} {slug}" href="./depictions/{slug}.html">
+          {tile(item)}
+          <div class="card-title">
+            <h3>{esc(item['title'])}</h3>
+            <div class="version"><span>{esc(p['Version'])}</span><span>{CATEGORIES[category][0]}</span></div>
+          </div>
+          <p>{esc(item['summary'])}</p>
+          {icon('ChevronRight')}
+        </a>'''
+
+
+def empty():
+    return f'''      <div id="empty" hidden>
+        {icon('SearchX')}<h3>没有找到匹配的插件</h3>
+        <button class="button secondary" id="reset">清除搜索和筛选</button>
+      </div>'''
+
+
+def home():
+    cards = '\n'.join(map(card, FEATURED))
+    body = f'''{hero()}
+    <section id="plugins" aria-labelledby="library-title">
+{library()}
+      <div class="grid" id="grid">
+{cards}
+      </div>
+{empty()}
+      <a class="more" id="all-link" href="./catalog.html"><span>查看全部 {len(PACKAGES)} 个插件</span>{icon('ArrowRight')}</a>
+    </section>'''
+    page('index.html', 'home', '果果源 · Rootless 插件源',
+         '适用于 iOS 15+ 的 Rootless 插件源。搜索常用插件，查看中文说明、版本、依赖和截图，或添加到 Sileo。', body)
+
+
+def info(p, root):
+    size = int(p['Size'])
+    size = f'{size / 1048576:.2f} MB' if size >= 1048576 else f'{size / 1024:.1f} KB'
+    by = p.get('Author', '').split('<')[0].strip()
+    rows = [('包名', f'<code>{p["Package"]}</code>{copy_button(root, p["Package"], "复制包名", True)}')]
+    if by:
+        rows.append(('作者', esc(by)))
+    rows.extend([('架构', esc(p['Architecture'])), ('文件大小', size), ('分类', esc(p['Section']))])
+    deps = []
+    for part in p.get('Depends', '').split(','):
+        part = part.strip()
+        if part:
+            deps.append(f'<li>{esc(part)}</li>')
+    if deps:
+        rows.append(('依赖', '<ul class="dependencies">' + ''.join(deps) + '</ul>'))
+    else:
+        rows.append(('依赖', '未列出'))
+    return '<dl>' + ''.join(f'<div><dt>{title}</dt><dd>{content}</dd></div>' for title, content in rows) + '</dl>'
+
+
+def catalog_icon(slug, key):
+    if key == 'archive':
+        return {'color': 'slate', 'icon': 'Archive'}
+    token = slug.split('.')[-1].removesuffix('-rootless')
+    styles = {
+        '3dnetworkfixer': 'blue Wifi', 'actionbarreborn': 'indigo Keyboard',
+        'alipayscan': 'blue ScanLine', 'appdata': 'violet AppData',
+        'autoclosefolder': 'orange FolderClosed', 'autofaceunlock': 'teal ScanFace',
+        'awemepurification': 'slate Sparkles', 'barbatteryinfo': 'teal Battery',
+        'batterypercentx': 'green BatteryCharging', 'bdwphooks': 'blue CloudDownload',
+        'blblnoads': 'pink Play', 'ccbadgeclear': 'coral BellOff',
+        'cccellularrate': 'green Radio', 'ccpower': 'coral Power',
+        'ccsim': 'indigo Smartphone', 'ccswitchdata': 'green ArrowUpDown',
+        'classickeyboardxs': 'slate Keyboard', 'disablectnotifyui': 'green Phone',
+        'disablepastetips': 'orange Clipboard', 'disableshuttersound': 'slate CameraOff',
+        'dndbannerpypass': 'indigo Moon', 'flexlist': 'teal ListChecks',
+        'hideallbar': 'blue Smartphone', 'hidescreenshotpreview': 'violet Images',
+        'killapps': 'coral AppWindow', 'lookinloader': 'indigo Layers',
+        'mgtvnoads': 'orange Play', 'mterminal': 'slate SquareTerminal',
+        'noteswordcount': 'orange NotebookText', 'openssh': 'slate SquareTerminal',
+        'perfectgrabber': 'blue Clock', 'perfectstatusbar': 'teal Ellipsis',
+        'perfectxtime': 'indigo Clock', 'pullclearnc': 'blue BellOff',
+        'pulloverpro': 'violet PictureInPicture', 'qqnotiavatar': 'blue MessageCircle',
+        'quantumultxlauncher': 'indigo Network', 'showtouch': 'violet MousePointerClick',
+        'smallbanners': 'orange Bell', 'storeswitchaccounts': 'blue CircleUserRound',
+        'tinyccmodules': 'coral SlidersHorizontal', 'wcpureextension': 'green Sparkles',
+        'wechatnotiavatar': 'teal MessageCircle', 'wechatscan': 'green ScanLine',
+        'weibonoads': 'coral Radio'
+    }
+    color, symbol = styles.get(token, 'blue Package').split()
+    return {'color': color, 'icon': symbol}
+
+
+def catalog_entry(p):
+    slug = p['Package']
+    is_main = slug in FEATURED
+    section = p['Section']
+    key = SECTION_IDS[section]
+    item = FEATURES[slug] if is_main else catalog_icon(slug, key)
+    name = esc(p['Name'])
+    content = (f'{tile(item)}<span class="record-name"><strong>{name}</strong><code>{slug}</code></span>'
+               f'<span class="section-name">{section}</span><span class="record-version">{esc(p["Version"])}</span>')
+    attrs = f'class="record" data-item data-cat="{key}" data-search="{slug} {name}"'
+    if is_main:
+        return f'        <a {attrs} href="./depictions/{slug}.html">{content}{icon("ChevronRight")}</a>'
+    return f'''        <details {attrs}>
+          <summary>{content}{icon('ChevronDown')}</summary>
+          <div class="record-body"><p>{esc(p['Description'])}</p>{info(p, './')}</div>
+        </details>'''
+
+
+def catalog():
+    items = sorted(PACKAGES.values(), key=lambda p: p['Name'].casefold())
+    active = '\n'.join(catalog_entry(p) for p in items if p['Section'] != '旧版归档')
+    archive = '\n'.join(catalog_entry(p) for p in items if p['Section'] == '旧版归档')
+    body = f'''    <section id="plugins" aria-labelledby="library-title">
+{library(True)}
+      <div class="records">
+{active}
+      </div>
+      <section class="archive">
+        <h2>{icon('Archive')}旧版归档</h2>
+        <p>以下记录仅供查阅，安全性和兼容性未经重新核验，不建议安装。</p>
+        <div class="records">
+{archive}
+        </div>
+      </section>
+{empty()}
+    </section>
+    <p class="note">版本信息取自本源索引。安装前，请在 Sileo 中核对设备架构、系统版本和依赖。</p>'''
+    page('catalog.html', 'catalog', '插件目录 · 果果源',
+         f'浏览果果源的 {len(PACKAGES)} 条软件包记录，含 {ARCHIVED} 条旧版归档。', body)
+
+
+def gallery(item):
+    pics = item.get('images', [])
+    if not pics:
+        return ''
+    links = []
+    for n, filename in enumerate(pics, 1):
+        if not re.fullmatch(r'[\w.-]+\.(jpg|png|webp)', filename) or not (ROOT / 'depictions/img' / filename).is_file():
+            raise ValueError(f'Missing screenshot: {filename}')
+        label = f'{esc(item["title"])} 截图 {n}'
+        links.append(f'<a href="img/{filename}"><img loading="lazy" src="img/{filename}" alt="{label}"></a>')
+    i = lambda name: icon(name, '../')
+    return f'''          <section class="shots">
+            <h2>插件截图<span>{len(pics)}</span></h2>
+            <div class="strip">{''.join(links)}</div>
+          </section>
+          <dialog id="viewer" aria-label="查看插件截图">
+            <button class="round close" data-close aria-label="关闭截图">{i('X')}</button>
+            <button class="round prev" aria-label="上一张">{i('ChevronLeft')}</button>
+            <img alt="">
+            <button class="round next" aria-label="下一张">{i('ChevronRight')}</button>
+            <div class="position" aria-live="polite"></div>
+          </dialog>'''
+
+
+def detail(slug, path=None):
+    item, p = FEATURES[slug], PACKAGES[slug]
+    desc, name, version = map(esc, (p['Description'], p['Name'], p['Version']))
+    title = esc(item['title'])
+    category = CATEGORIES[item['category']][0]
+    i = lambda name: icon(name, '../')
+    upstream = ''
+    if 'upstream' in item:
+        url = urlsplit(item['source'])
+        if url.scheme != 'https' or not url.hostname:
+            raise ValueError(item['source'])
+        upstream = f'''          <section class="upstream">
+            <h2>上游原文</h2>
+            <p lang="zh-CN">{esc(item["upstream"])}</p>
+            <a href="{esc(item["source"])}" target="_blank" rel="noopener noreferrer">{esc(url.hostname)}{i('ArrowUpRight')}</a>
+          </section>'''
+    full_name = f'<p class="full-name">{name}</p>' if title != name else ''
+    body = f'''    <article class="product">
+      <div class="product-header">
+        {tile(item, '../')}
+        <div>
+          <h1>{title}</h1>
+          <div class="version"><span>{version}</span><span>{category}</span></div>
+        </div>
+        {add_button('../')}
+      </div>
+      <div class="product-content">
+        <div class="reading">
+          <section>
+            <h2>插件说明</h2>
+            <p>{desc}</p>
+          </section>
+{gallery(item)}
+{upstream}
+        </div>
+        <aside>
+          <h2>软件包信息</h2>
+          {full_name}
+          {info(p, '../')}
+        </aside>
+      </div>
+    </article>'''
+    page('depictions/' + (path or slug + '.html'), 'detail', p['Name'] + ' · 果果源', p['Description'], body)
+
+
+if __name__ == '__main__':
+    home()
+    catalog()
+    for slug in FEATURED:
+        detail(slug)
+    # Keep a bookmarked URL that predates the current package identifier.
+    legacy = 'netskao.deletephotoscompletely-rootless'
+    if legacy in FEATURED:
+        detail(legacy, 'deletephotoscompletely-rootless.html')
+    print(f'{len(FEATURED)} depictions, {len(PACKAGES)} packages, {ARCHIVED} archived')
