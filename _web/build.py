@@ -8,6 +8,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SOURCE = 'https://mango6i.github.io/mango6i/'
 REPO = 'https://github.com/mango6i/mango6i'
 FEATURES = json.loads((ROOT / '_web/details.json').read_text('utf-8'))
+# Keep gallery additions independent of the featured cards and their order.
+SCREENSHOTS = json.loads((ROOT / '_web/screenshots.json').read_text('utf-8'))
 CATEGORIES = {
     'all': ('全部', 'Squares'), 'display': ('锁屏与状态栏', 'LockKeyhole'),
     'control': ('控制中心', 'SlidersHorizontal'), 'clean': ('相册与清理', 'Images'),
@@ -352,27 +354,31 @@ def catalog():
          f'浏览果果源的 {len(PACKAGES)} 条软件包记录，含 {ARCHIVED} 条旧版归档。', body)
 
 
-def gallery(item):
-    pics = item.get('images', [])
+def gallery(slug, item):
+    gallery_info = SCREENSHOTS.get(slug, item)
+    pics = gallery_info.get('images', [])
     if not pics:
         return ''
+    heading = esc(gallery_info.get('heading', '插件截图'))
+    size = ' style="flex-basis:min(100%,520px)"' if gallery_info.get('wide') else ''
+    single = ' hidden' if len(pics) == 1 else ''
     links = []
     for n, filename in enumerate(pics, 1):
         if not re.fullmatch(r'[\w.-]+\.(jpg|png|webp)', filename) or not (ROOT / 'depictions/img' / filename).is_file():
             raise ValueError(f'Missing screenshot: {filename}')
         label = f'{esc(item["title"])} 截图 {n}'
-        links.append(f'<a href="img/{filename}"><img loading="lazy" src="img/{filename}" alt="{label}"></a>')
+        links.append(f'<a{size} href="img/{filename}"><img loading="lazy" src="img/{filename}" alt="{label}"></a>')
     i = lambda name: icon(name, '../')
     return f'''          <section class="shots">
-            <h2>插件截图<span>{len(pics)}</span></h2>
+            <h2>{heading}<span>{len(pics)}</span></h2>
             <div class="strip">{''.join(links)}</div>
           </section>
           <dialog id="viewer" aria-label="查看插件截图">
             <button class="round close" data-close aria-label="关闭截图">{i('X')}</button>
-            <button class="round prev" aria-label="上一张">{i('ChevronLeft')}</button>
+            <button class="round prev" aria-label="上一张"{single}>{i('ChevronLeft')}</button>
             <img alt="">
-            <button class="round next" aria-label="下一张">{i('ChevronRight')}</button>
-            <div class="position" aria-live="polite"></div>
+            <button class="round next" aria-label="下一张"{single}>{i('ChevronRight')}</button>
+            <div class="position" aria-live="polite"{single}></div>
           </dialog>'''
 
 
@@ -411,7 +417,7 @@ def detail(slug, path=None):
             <p>{desc}</p>
             {note}
           </section>
-{gallery(item)}
+{gallery(slug, item)}
         </div>
         <aside>
           <h2>软件包信息</h2>

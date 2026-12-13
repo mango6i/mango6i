@@ -1,0 +1,270 @@
+{
+  "acreson.rootless.cj.goodwifi": {
+    "images": [
+      "goodwifi-1.webp",
+      "goodwifi-2.webp"
+    ]
+  },
+  "byg.iosios.net.crane-rootless": {
+    "images": [
+      "crane-containers.webp",
+      "crane-shortcuts.webp",
+      "crane-1.webp",
+      "crane-2.webp",
+      "crane-3.webp",
+      "crane-4.webp",
+      "crane-notification.webp"
+    ]
+  },
+  "byg.iosios.net.icleanerpro": {
+    "images": [
+      "icleaner-1.webp",
+      "icleaner-2.webp",
+      "icleaner-dark.webp",
+      "icleaner-progress.webp"
+    ]
+  },
+  "byg.iosios.net.lstimeseconds16": {
+    "images": [
+      "lstimeseconds-1.webp"
+    ],
+    "wide": true
+  },
+  "byg.iosios.net.noredirects": {
+    "images": [
+      "noredirect-1.webp",
+      "noredirect-2.webp"
+    ]
+  },
+  "byg.iosios.net.tweaktool": {
+    "images": [
+      "tweaktool-1.webp"
+    ],
+    "heading": "软件包截图"
+  },
+  "com.cydiabc.appdata-rootless": {
+    "images": [
+      "appdata-menu.webp",
+      "appdata-settings.webp",
+      "appdata-1.webp",
+      "appdata-2.webp"
+    ]
+  },
+  "com.cydiabc.ccpower-rootless": {
+    "images": [
+      "ccpower-1.webp"
+    ],
+    "wide": true
+  },
+  "com.dao.satella": {
+    "images": [
+      "satella-1.webp"
+    ]
+  },
+  "com.officialscheduler.mterminal-rootless": {
+    "images": [
+      "mterminal-1.webp",
+      "mterminal-2.webp"
+    ]
+  },
+  "netskao.3dnetworkfixer-rootless": {
+    "images": [
+      "3dnetworkfixer-1.webp"
+    ]
+  },
+  "netskao.actionbarreborn": {
+    "images": [
+      "actionbarreborn-1.webp"
+    ]
+  },
+  "netskao.alipayscan-rootless": {
+    "images": [
+      "cc-shortcuts-1.webp"
+    ]
+  },
+  "netskao.appdata-rootless": {
+    "images": [
+      "appdata-menu.webp",
+      "appdata-settings.webp",
+      "appdata-1.webp",
+      "appdata-2.webp"
+    ]
+  },
+  "netskao.autofaceunlock-rootless": {
+    "images": [
+      "autofaceunlock-1.webp"
+    ]
+  },
+  "netskao.awemepurification-rootless": {
+    "images": [
+      "awemepurification-1.webp",
+      "awemepurification-2.webp",
+      "awemepurification-3.webp",
+      "awemepurification-4.webp",
+      "awemepurification-5.webp"
+    ]
+  },
+  "netskao.barbatteryinfo": {
+    "images": [
+      "barbatteryinfo-1.webp"
+    ],
+    "wide": true
+  },
+  "netskao.ccbadgeclear-rootless": {
+    "images": [
+      "cc-shortcuts-1.webp"
+    ]
+  },
+  "netskao.ccpower": {
+    "images": [
+      "ccpower-1.webp"
+    ],
+    "wide": true
+  },
+  "netskao.ccsim-rootless": {
+    "images": [
+      "ccsim-1.webp"
+    ],
+    "wide": true
+  },
+  "netskao.ccswitchdata-rootless": {
+    "images": [
+      "ccswitchdata-1.webp"
+    ],
+    "wide": true
+  },
+  "netskao.classickeyboardxs-rootless": {
+    "images": [
+      "classickeyboardxs-1.webp"
+    ]
+  },
+  "netskao.deletephotoscompletely-rootless": {
+    "images": [
+      "deletephotoscompletely-1.webp"
+    ]
+  },
+  "netskao.disablepastetips-rootless": {
+    "images": [
+      "disablepastetips-1.webp"
+    ]
+  },
+  "netskao.flexlist-rootless": {
+    "images": [
+      "flexlist-1.webp"
+    ],
+    "wide": true
+  },
+  "netskao.hideallbar-rootless": {
+    "images": [
+      "hideallbar-1.webp",
+      "hideallbar-2.webp"
+    ]
+  },
+  "netskao.hidescreenshotpreview-rootless": {
+    "images": [
+      "hidescreenshotpreview-1.webp"
+    ]
+  },
+  "netskao.killapps-rootless": {
+    "images": [
+      "killapps-1.webp"
+    ]
+  },
+  "netskao.lookinloader-rootless": {
+    "images": [
+      "lookinloader-1.webp"
+    ],
+    "wide": true
+  },
+  "netskao.noteswordcount": {
+    "images": [
+      "noteswordcount-1.webp"
+    ]
+  },
+  "netskao.perfectgrabber-rootless": {
+    "images": [
+      "perfectgrabber-1.webp",
+      "perfectgrabber-2.webp"
+    ],
+    "wide": true
+  },
+  "netskao.perfectstatusbar": {
+    "images": [
+      "perfectstatusbar-1.webp"
+    ],
+    "wide": true
+  },
+  "netskao.perfectxtime-rootless": {
+    "images": [
+      "perfectxtime-1.webp"
+    ],
+    "wide": true
+  },
+  "netskao.ppxnoads-rootless": {
+    "images": [
+      "ppxnoads-1.webp"
+    ]
+  },
+  "netskao.pullclearnc-rootless": {
+    "images": [
+      "pullclearnc-1.webp"
+    ]
+  },
+  "netskao.pulloverpro": {
+    "images": [
+      "pulloverpro-1.webp"
+    ],
+    "wide": true
+  },
+  "netskao.qqnotiavatar": {
+    "images": [
+      "qqnotiavatar-1.webp"
+    ]
+  },
+  "netskao.showtouch-rootless": {
+    "images": [
+      "showtouch-1.webp"
+    ]
+  },
+  "netskao.smallbanners-rootless": {
+    "images": [
+      "smallbanners-1.webp"
+    ]
+  },
+  "netskao.storeswitchaccounts-rootless": {
+    "images": [
+      "storeswitchaccounts-1.webp"
+    ]
+  },
+  "netskao.tinyccmodules-rootless": {
+    "images": [
+      "tinyccmodules-1.webp"
+    ]
+  },
+  "netskao.wcpureextension-rootless": {
+    "images": [
+      "wcpureextension-1.webp"
+    ],
+    "wide": true
+  },
+  "netskao.wechatnotiavatar": {
+    "images": [
+      "wechatnotiavatar-1.webp"
+    ]
+  },
+  "netskao.wechatscan-rootless": {
+    "images": [
+      "cc-shortcuts-1.webp"
+    ]
+  },
+  "netskao.xhsnoads-rootless": {
+    "images": [
+      "xhsnoads-1.webp"
+    ]
+  },
+  "preferenceloader": {
+    "images": [
+      "preferenceloader-1.webp"
+    ]
+  }
+}
