@@ -5,33 +5,29 @@
     "icon": "AltList",
     "color": "blue",
     "category": "tools",
-    "upstream": "A modern AppList alternative",
-    "source": "https://moreinfo.thebigboss.org/moreinfo/depiction.php?file=altlistDp",
     "images": [
       "altlist1.jpg",
       "altlist2.jpg",
       "altlist3.jpg",
       "altlist4.jpg",
       "altlist5.jpg"
-    ]
+    ],
+    "note": "在支持它的插件设置中，可以按应用选择哪些规则生效。实际有哪些选项、是否支持多选，由调用它的插件决定。"
   },
   "com.cydiabc.appdata-rootless": {
     "title": "AppData",
-    "summary": "长按主屏幕图标，查看和管理应用数据。",
+    "summary": "从主屏幕查看和管理应用数据。重置数据或卸载前请先备份。",
     "icon": "AppData",
     "color": "violet",
     "category": "apps",
-    "upstream": "桌面图标上滑或下滑或3D长按菜单选择即可唤出图标应用数据快捷工具，此版本由站长完整汉化并修改优化。\n\n修改优化:增加简单版降级应用，增加可选向下滑动唤出，增加查看应用加密状态，增加面板可选去除面板分割线，\n\n修改原版卸载应用为真实卸载不保留数据，修改原版清除缓存后未同步刷新总数据显示问题，修复原版更多信息页面长按复制的信息错误问题，\n\n修改原版重置数据为包括重置程序组内文件夹数据，修改原版重置数据栏数据大小显示为包括程序组内文件夹数据，修改原版重置数据后未同步刷新缓存数据显示和权限个数显示问题，\n\n修改原版在非AppStore中下载的应用唤出时无法使用重置数据/重置权限/卸载应用(修改后仅在系统应用上禁止)",
-    "source": "https://apt.cydiabc.top/index.php?pid=12155"
+    "note": "查看占用空间、清理缓存和重置数据是不同操作。只想腾出空间时，请先确认选项和目标应用，保留需要的本地文件。"
   },
   "com.cydiabc.appsyncunified-rootless": {
     "title": "AppSync Unified",
-    "summary": "关闭应用签名校验，安装前请确认应用来源。",
     "icon": "Sync",
     "color": "teal",
     "category": "apps",
-    "upstream": "关闭iOSApp签名检查 装和谐软件必备",
-    "source": "https://apt.cydiabc.top/view/11841"
+    "reference": true
   },
   "byg.iosios.net.batterypercent.rootless": {
     "title": "BatteryPercentX",
@@ -39,8 +35,7 @@
     "icon": "BatteryCharging",
     "color": "green",
     "category": "display",
-    "upstream": "BatteryPercentX启用系统原生电池百分比，加深边框颜色，加深充电时电池颜色！",
-    "source": "https://byg.iosios.net/view/1263"
+    "note": "百分比显示在状态栏的电池图标里。它改变的是电量的显示方式，不会增加电池容量或延长续航。"
   },
   "com.cydiabc.cconandoff-rootless": {
     "title": "CC On & Off",
@@ -48,8 +43,7 @@
     "icon": "OnOff",
     "color": "blue",
     "category": "control",
-    "upstream": "CC On&Off 可以在控制中心真正的关闭 WiFi 和蓝牙，安装注销生效，无设置",
-    "source": "https://apt.cydiabc.top/view/10867"
+    "note": "与暂时断开当前连接不同，关闭开关会停用相应的无线功能。依赖蓝牙的耳机和手表也可能断开连接。"
   },
   "com.cydiabc.ccpower-rootless": {
     "title": "CCPower",
@@ -57,64 +51,55 @@
     "icon": "Power",
     "color": "coral",
     "category": "control",
-    "upstream": "控制中心快捷关机，重启，注销，软重启，安全模式，重建桌面图标，查询UDID等",
-    "source": "https://apt.cydiabc.top/index.php?pid=10134"
+    "note": "关机、重启和重新加载系统界面的影响范围不同。执行电源操作之前，请先保存当前工作。"
   },
   "com.opa334.ccsupport": {
     "title": "CCSupport",
-    "summary": "为控制中心的扩展模块提供支持。",
+    "summary": "控制中心扩展模块依赖。非官方测试版，会替换同名正式版。",
     "icon": "Squares",
     "color": "indigo",
     "category": "control",
-    "upstream": "Support tweak for CC modules!",
-    "source": "https://cydia.ichitaso.com/depiction/ccsupport.html",
     "images": [
       "ccsupport1.jpg",
       "ccsupport2.jpg"
-    ]
+    ],
+    "note": "它负责让其他扩展模块在控制中心工作，并不代表已经装有某个具体的快捷开关。当前版本与正式版使用相同的软件包标识，不能作为两份独立组件共存。"
   },
   "byg.iosios.net.crane-rootless": {
     "title": "Crane",
-    "summary": "为同一应用创建独立的数据容器，实现多开。",
     "icon": "Layers",
     "color": "orange",
     "category": "apps",
-    "upstream": "Crane allows you to create multiple containers per application! Multiple containers for your applications! \n\n本插件为正版授权，下载即可使用！\n\n功能：为应用程序提供多个容器，软件及账号多开神器。已修复，并且支持消息推送，一切正常！\n\n如果有问题不能使用，并且经济条件好的，可以购买正版支持作者！有问题进群反馈，搬运工源全网首发！",
-    "source": "https://byg.iosios.net/view/1673"
+    "reference": true
   },
   "netskao.deletephotoscompletely-rootless": {
     "title": "DeletePhotosCompletely",
-    "summary": "从相册直接永久删除照片，删除后无法恢复。",
+    "summary": "为相册添加彻底删除选项，删除后无法从「最近删除」恢复。",
     "icon": "Trash2",
     "color": "pink",
     "category": "clean",
-    "upstream": "为相册添加彻底删除照片选项",
-    "source": "https://apt.cydiabc.top/index.php?pid=10537"
+    "note": "如果只是想暂时移走照片，请使用系统的普通删除选项。彻底删除之前，先确认所选内容已另行备份。"
   },
   "com.codex.fishingguest": {
     "title": "Fishing Guest",
-    "summary": "管理八方游戏的访客菜单和客户端广告。",
     "icon": "Fish",
     "color": "teal",
-    "category": "tools"
+    "category": "tools",
+    "reference": true
   },
   "re.frida.server": {
     "title": "Frida",
-    "summary": "在自己的设备上观察和调试应用的运行行为。",
     "icon": "Bug",
     "color": "coral",
     "category": "tools",
-    "upstream": "Observe and reprogram running programs.",
-    "source": "https://build.frida.re/"
+    "reference": true
   },
   "acreson.rootless.cj.goodwifi": {
     "title": "GoodWiFi",
-    "summary": "管理已保存的 Wi-Fi 网络和连接设置。",
     "icon": "Wifi",
     "color": "blue",
     "category": "network",
-    "upstream": "提供已知WiFi密码，更好的WiFi配置，在原有的基础上，1.1版本添加简体中文！更新増强好看的页面和图标，详情看截图",
-    "source": "https://byg.iosios.net/view/444"
+    "reference": true
   },
   "byg.iosios.net.lstimeseconds16": {
     "title": "LSTimeSeconds",
@@ -122,8 +107,7 @@
     "icon": "Clock",
     "color": "indigo",
     "category": "display",
-    "upstream": "Adds seconds to lockscreen time.这是一款让锁屏时间显示秒数的插件，还不错，效果看截图介绍，搬运工源已汉化！",
-    "source": "https://byg.iosios.net/view/1895"
+    "note": "这里调整的是锁屏上时间的显示精度，并非状态栏时钟，也不会改变系统时间或闹钟设置。"
   },
   "byg.iosios.net.noredirects": {
     "title": "NoRedirect",
@@ -131,8 +115,7 @@
     "icon": "Ban",
     "color": "coral",
     "category": "apps",
-    "upstream": "阻止指定的应用重定向到 App Store、Safari 或其他应用。意思就是防止打开这个软件弹出了广告突然让你去下载另一个应用，或者打开浏览器链接，一款还不错的小插件，需要的用户可以试试！",
-    "source": "https://byg.iosios.net/view/2966"
+    "note": "按来源应用管理跳转。需要在浏览器登录、打开地图或切换到其他应用完成操作时，请先确认对应跳转未被拦截。"
   },
   "preferenceloader": {
     "title": "PreferenceLoader",
@@ -140,52 +123,41 @@
     "icon": "Settings",
     "color": "slate",
     "category": "tools",
-    "upstream": "load preferences in style",
-    "source": "https://dhinakg.github.io/repo/"
+    "note": "提供设置入口的是各个插件本身。有些插件无需配置，因此即使安装了这个组件，也不一定会在系统「设置」中出现对应项目。"
   },
   "com.dao.satella": {
     "title": "Satella",
-    "summary": "内购相关工具，使用可能违反应用服务条款。",
     "icon": "Orbit",
     "color": "violet",
     "category": "apps",
-    "upstream": "牛X的应用内购买破解器，已包含简体中文包。",
-    "source": "https://xiangfeidexiaohuo.github.io/"
+    "reference": true
   },
   "byg.iosios.net.tweaktool": {
     "title": "TweakTool",
-    "summary": "备份和恢复插件及配置，当前收录测试版。",
     "icon": "DatabaseBackup",
     "color": "teal",
     "category": "backup",
-    "upstream": "适合xina和多巴胺越狱的插件及其配置的一键备份恢复工具，非常的不错，感谢预言小猫。本插件使用方法：Filza进入/var/mobile/Documents/tweak_tool/目录，运行“一键备份和恢复工具.sh”文件即可，非常的简单，傻瓜式操作！插件也会保存在这个目录里！",
-    "source": "https://byg.iosios.net/view/1706"
+    "reference": true
   },
   "byg.iosios.net.icleanerpro": {
     "title": "iCleaner Pro",
-    "summary": "清理系统和应用数据，操作前请先备份。",
     "icon": "Sparkles",
     "color": "blue",
     "category": "clean",
-    "upstream": "The first real iOS system cleanup and management utility iOS最强的垃圾清理工具，此为官方破解版，全功能破解！有经济能力的，请支持一下大神！有问题群里反馈！",
-    "source": "https://byg.iosios.net/view/1498"
+    "reference": true
   },
   "com.opa334.libsandy": {
     "title": "libSandy",
-    "summary": "管理系统进程和应用的沙盒扩展。",
     "icon": "Box",
     "color": "orange",
     "category": "tools",
-    "upstream": "Securely extend the sandbox of system processes and user applications",
-    "source": "https://moreinfo.thebigboss.org/moreinfo/depiction.php?file=libsandyDp"
+    "reference": true
   },
   "com.opa334.libundirect": {
     "title": "libundirect",
-    "summary": "为 objc_direct 方法提供查找和重绑定支持。",
     "icon": "CodeXml",
     "color": "slate",
     "category": "tools",
-    "upstream": "Patchfinder and rebinder for objc_direct methods",
-    "source": "https://opa334.github.io/"
+    "reference": true
   }
 }

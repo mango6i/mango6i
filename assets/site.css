@@ -138,8 +138,9 @@ code { font: .94em/1.55 ui-monospace,"SFMono-Regular",Consolas,monospace; overfl
 #menu,#menu .icon:last-child,#menu[aria-expanded=true] .icon:first-child,
 #theme .icon:last-child,[data-theme=dark] #theme .icon:first-child { display: none }
 #menu[aria-expanded=true] .icon:last-child,[data-theme=dark] #theme .icon:last-child { display: block }
-.footer { border-top: 1px solid var(--line); text-align: center; margin-top: 48px; padding: 28px 0 max(40px,env(safe-area-inset-bottom)); color: var(--sub); font-size: 13px; line-height: 1.9 }
-.footer a { display: inline-block; color: var(--sub); font-size: 13px }
+.footer { border-top: 1px solid var(--line); text-align: center; margin-top: 48px; padding: 28px 0 max(40px,env(safe-area-inset-bottom)); color: var(--sub); font-size: 18px; line-height: 1.8 }
+.footer p { color: var(--text); font-weight: 550; text-wrap: balance }
+.footer a { display: inline-block; color: var(--sub); font-size: 15px; margin-top: 6px; overflow-wrap: anywhere }
 .footer a:hover { text-decoration: underline }
 
 /* Cover */
@@ -195,7 +196,7 @@ code { font: .94em/1.55 ui-monospace,"SFMono-Regular",Consolas,monospace; overfl
 .sky:after { left: -9%; top: 55%; background: var(--glow); width: 24px; height: 28px }
 
 /* Search and filters */
-.tools,.controls,.search,.switcher,#library-title,.filters,.filters button,.more,.version,.shots h2 { display: flex; align-items: center }
+.tools,.controls,.search,.switcher,#library-title,.filters,.filters button,.version,.shots h2 { display: flex; align-items: center }
 .tools { justify-content: space-between; gap: 16px; margin-bottom: 20px }
 #library-title { font-size: 26px; font-weight: 750; letter-spacing: -.6px; gap: 10px }
 #count,.shots h2 span { background: var(--honey); color: var(--brown); padding: 0 9px; line-height: 24px; font-size: 14px; border-radius: 9px; font-weight: 650; letter-spacing: 0 }
@@ -253,8 +254,11 @@ code { font: .94em/1.55 ui-monospace,"SFMono-Regular",Consolas,monospace; overfl
   box-shadow: var(--shade);
   transition: transform .2s, box-shadow .2s,border-color .2s;
 }
+.reference { background: var(--faint); box-shadow: none }
+.reference .tile { opacity: .75 }
+.card-title,.version { min-width: 0; overflow-wrap: anywhere }
 .card h3 { font-size: 18px; letter-spacing: -.4px; font-weight: 680; overflow-wrap: anywhere }
-.card>.icon,.record>.icon,.record summary>.icon { color: var(--fine); opacity: .76; width: 18px; transition: transform .18s }
+.card>.icon,.record>.icon,.record-heading>.icon { color: var(--fine); opacity: .76; width: 18px; transition: transform .18s }
 .card>.icon { grid-column: -2/-1; grid-row: 1 }
 .card p { grid-column: 1/-1; color: var(--text); font-size: 14px; line-height: 1.7 }
 .version { flex-wrap: wrap; color: var(--sub); font-size: 13px; margin-top: 5px; font-variant-numeric: tabular-nums }
@@ -284,15 +288,13 @@ code { font: .94em/1.55 ui-monospace,"SFMono-Regular",Consolas,monospace; overfl
 .grid.list { grid-template-columns: minmax(0,1fr); gap: 9px }
 .list .card { grid-template-columns: auto minmax(220px,30%) 1fr auto; padding: 15px 20px; border-radius: 16px }
 .list .card .tile { --size: 46px }
-.list .card p { grid-column: auto }
+.list .card p { grid-column: auto; overflow-wrap: anywhere }
 .list .card h3 { font-size: 17px }
 .list .version { margin-top: 2px }
 #empty { text-align: center; color: var(--sub); padding: 52px 0 24px }
 #empty>.icon { width: 40px; height: 40px; color: var(--fine); margin-bottom: 12px; stroke-width: 1.5 }
 #empty h3 { font-size: 17px; margin-bottom: 18px }
 #empty .button { font-size: 14px; min-height: 40px }
-.more { width: fit-content; gap: 8px; color: var(--ink); margin: 28px auto 0; font-size: 15px; font-weight: 600; padding: 10px 16px; border-radius: 12px }
-.more .icon { width: 17px; height: 17px }
 .to-top {
   position: fixed;
   z-index: 5;
@@ -316,7 +318,7 @@ code { font: .94em/1.55 ui-monospace,"SFMono-Regular",Consolas,monospace; overfl
 .records:empty { display: none }
 .record { border-bottom: 1px solid var(--line); margin: 0 22px }
 .record:last-child { border-bottom: 0 }
-a.record,.record summary {
+a.record,.record-heading {
   display: grid;
   grid-template-columns: auto minmax(0,1fr) 105px 112px auto;
   align-items: center;
@@ -325,8 +327,7 @@ a.record,.record summary {
   cursor: pointer;
   padding: 15px 0;
 }
-.record summary::-webkit-details-marker { display: none }
-.record[open] summary>.icon { transform: rotate(180deg) }
+article.record .record-heading { cursor: default }
 .record .tile { --size: 44px }
 .record-name { display: grid; gap: 1px; overflow-wrap: anywhere }
 .record-name strong { font-size: 16px; line-height: 1.45 }
@@ -351,9 +352,8 @@ a.record,.record summary {
 .reading { padding: 28px 30px }
 .reading section~section { margin-top: 25px; border-top: 1px solid var(--line); padding-top: 24px }
 .reading p,.record-body p { line-height: 1.9; color: var(--text); white-space: pre-line }
+.reading p + p { margin-top: 12px }
 .reading h2 { font-size: 19px; margin-bottom: 11px }
-.upstream a { display: inline-flex; align-items: center; gap: 3px; margin-top: 14px; color: var(--sub); font-size: 14px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px }
-.upstream a .icon { width: 16px; height: 16px }
 .shots h2 { gap: 8px }
 .shots h2 span { font-size: 12px; line-height: 20px; padding: 0 7px }
 .strip { display: flex; gap: 13px; overflow-x: auto; margin: 0 -4px; padding: 5px 4px 12px; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--line) transparent }
@@ -436,14 +436,14 @@ body:not(.apple-device) .guide-body .secondary { color: var(--on-solid); backgro
 }
 #toast.visible { opacity: 1; transform: translate(-50%,0) }
 @media (hover: hover) {
-  .round:hover,.more:hover { background: var(--faint) }
+  .round:hover { background: var(--faint) }
   .button:hover { transform: translateY(-2px); box-shadow: 0 5px 16px #4a36121c }
   .button:active { transform: none }
-  .github:hover,#links a:hover,.upstream a:hover { color: var(--brown) }
+  .github:hover,#links a:hover { color: var(--brown) }
   .filters button:not([aria-pressed=true]):hover { border-color: var(--sun); color: var(--ink) }
-  .card:hover { transform: translateY(-3px); border-color: #d9ac474d; box-shadow: 0 9px 23px #473f2b0d }
-  .card:hover>.icon { transform: translateX(2px); color: var(--ink); opacity: 1 }
-  .record:hover strong { color: var(--brown) }
+  a.card:hover { transform: translateY(-3px); border-color: #d9ac474d; box-shadow: 0 9px 23px #473f2b0d }
+  a.card:hover>.icon { transform: translateX(2px); color: var(--ink); opacity: 1 }
+  a.record:hover strong { color: var(--brown) }
   #viewer button:hover { background: #57585d }
 }
 
@@ -510,7 +510,7 @@ body:not(.apple-device) .guide-body .secondary { color: var(--on-solid); backgro
   .product-header h1 { font-size: 24px }
   .product-header .version { font-size: 14px }
   .record .section-name { display: none }
-  a.record,.record summary { grid-template-columns: auto minmax(0,1fr) 90px auto; gap: 10px }
+  a.record,.record-heading { grid-template-columns: auto minmax(0,1fr) 90px auto; gap: 10px }
   .footer { margin-top: 32px }
 }
 @media (max-width: 700px) {
@@ -576,6 +576,7 @@ body:not(.apple-device) .guide-body .secondary { color: var(--on-solid); backgro
   .grid.list { gap: 0; background: var(--sheet); border: 1px solid var(--line); border-radius: 16px }
   .list .card { grid-template-columns: auto minmax(0,1fr) auto; padding: 14px 0; margin: 0 15px; border-radius: 0; box-shadow: none; border: none; border-bottom: 1px solid var(--line) }
   .list .card:last-child { border: none }
+  .list .reference { background: transparent }
   .list .card p { display: none }
   .list .card h3 { font-size: 16px }
   .list .card .tile { --size: 42px }
@@ -591,11 +592,11 @@ body:not(.apple-device) .guide-body .secondary { color: var(--on-solid); backgro
   .record-name { gap: 5px }
   .record-name strong { font-size: 14px }
   .record code,.record-version { font-size: 12px }
-  a.record,.record summary { grid-template-columns: auto minmax(0,1fr) auto; gap: 3px 11px; padding: 14px 0 }
+  a.record,.record-heading { grid-template-columns: auto minmax(0,1fr) auto; gap: 3px 11px; padding: 14px 0 }
   .record .section-name { display: none }
   .record .record-version { grid-column: 2; text-align: left }
-  .record .tile,.record>.icon,.record summary>.icon { grid-row: 1/3 }
-  .record>.icon,.record summary>.icon { grid-column: 3 }
+  .record .tile,.record>.icon,.record-heading>.icon { grid-row: 1/3 }
+  .record>.icon,.record-heading>.icon { grid-column: 3 }
   .record-body { padding: 0 0 12px }
   .record-body p { margin-top: 6px }
   .record-body dl { font-size: 13px }
@@ -619,7 +620,7 @@ body:not(.apple-device) .guide-body .secondary { color: var(--on-solid); backgro
   .prev { left: 23% }
   .next { right: 23% }
   .position { bottom: calc(max(env(safe-area-inset-bottom),12px) + 12px) }
-  .footer { padding: 23px 12px 32px; font-size: 12px }
+  .footer { padding: 26px 12px max(32px,env(safe-area-inset-bottom)); font-size: 16px }
 }
 @media (min-width: 701px) {
   .small-copy { display: none }

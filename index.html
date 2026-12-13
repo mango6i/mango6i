@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <title>果果源 · Rootless 插件源</title>
-  <meta name="description" content="适用于 iOS 15+ 的 Rootless 插件源。搜索常用插件，查看中文说明、版本、依赖和截图，或添加到 Sileo。">
+  <meta name="description" content="适用于 iOS 15+ 的 Rootless 插件源。浏览全部插件，查看中文说明、版本、依赖和截图，或添加到 Sileo。">
   <link rel="icon" href="./assets/fruit.svg" type="image/svg+xml">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('guoguo-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
   <link rel="stylesheet" href="./assets/site.css">
@@ -38,7 +38,7 @@
     </section>
     <section id="plugins" aria-labelledby="library-title">
       <div class="tools">
-        <h2 id="library-title">常用插件<span id="count" aria-live="polite">20</span></h2>
+        <h2 id="library-title">全部插件<span id="count" aria-live="polite">79</span></h2>
         <div class="controls">
           <label class="search">
             <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Search"/></svg><input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="搜索插件名或包名" placeholder="搜索插件名或包名" maxlength="120"><kbd>/</kbd>
@@ -50,7 +50,7 @@
         </div>
       </div>
       <div class="filters" role="group" aria-label="筛选分类">
-        <button type="button" data-category="all" aria-pressed="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Squares"/></svg>全部</button><button type="button" data-category="display" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#LockKeyhole"/></svg>锁屏与状态栏</button><button type="button" data-category="control" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#SlidersHorizontal"/></svg>控制中心</button><button type="button" data-category="clean" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Images"/></svg>相册与清理</button><button type="button" data-category="apps" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Layers"/></svg>应用与数据</button><button type="button" data-category="network" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Wifi"/></svg>网络与连接</button><button type="button" data-category="backup" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#DatabaseBackup"/></svg>备份与恢复</button><button type="button" data-category="tools" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Wrench"/></svg>调试与依赖</button>
+        <button type="button" data-category="all" aria-pressed="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Squares"/></svg>全部</button><button type="button" data-category="display" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#LockKeyhole"/></svg>锁屏与状态栏</button><button type="button" data-category="control" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#SlidersHorizontal"/></svg>控制中心</button><button type="button" data-category="clean" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Images"/></svg>相册与清理</button><button type="button" data-category="apps" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Layers"/></svg>应用与数据</button><button type="button" data-category="network" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Wifi"/></svg>网络与连接</button><button type="button" data-category="backup" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#DatabaseBackup"/></svg>备份与恢复</button><button type="button" data-category="tools" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Wrench"/></svg>调试与依赖</button><button type="button" data-category="archive" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Archive"/></svg>旧版归档</button>
       </div>
       <div class="grid" id="grid">
         <a class="card" data-item data-cat="tools" data-search="AltList com.opa334.altlist" href="./depictions/com.opa334.altlist.html">
@@ -68,18 +68,18 @@
             <h3>AppData</h3>
             <div class="version"><span>1.4.7</span><span>应用与数据</span></div>
           </div>
-          <p>长按主屏幕图标，查看和管理应用数据。</p>
+          <p>从主屏幕查看和管理应用数据。重置数据或卸载前请先备份。</p>
           <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
         </a>
-        <a class="card" data-item data-cat="apps" data-search="AppSync Unified关闭签名 com.cydiabc.appsyncunified-rootless" href="./depictions/com.cydiabc.appsyncunified-rootless.html">
-          <span class="tile teal" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Sync"/></svg></span>
+        <article class="card reference" data-item data-cat="apps" data-search="AppSync Unified关闭签名 com.cydiabc.appsyncunified-rootless">
+          <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Archive"/></svg></span>
           <div class="card-title">
             <h3>AppSync Unified</h3>
-            <div class="version"><span>116.0</span><span>应用与数据</span></div>
+            <div class="version"><span>116.0</span><span>应用与数据</span><span>仅记录</span></div>
           </div>
-          <p>关闭应用签名校验，安装前请确认应用来源。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
+          <p>仅供查阅。此条目暂不提供详情或下载。</p>
+
+        </article>
         <a class="card" data-item data-cat="display" data-search="BatteryPercentX电量百分比 byg.iosios.net.batterypercent.rootless" href="./depictions/byg.iosios.net.batterypercent.rootless.html">
           <span class="tile green" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#BatteryCharging"/></svg></span>
           <div class="card-title">
@@ -113,54 +113,54 @@
             <h3>CCSupport</h3>
             <div class="version"><span>1.3.13.1</span><span>控制中心</span></div>
           </div>
-          <p>为控制中心的扩展模块提供支持。</p>
+          <p>控制中心扩展模块依赖。非官方测试版，会替换同名正式版。</p>
           <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
         </a>
-        <a class="card" data-item data-cat="apps" data-search="Crane软件多开神器正版 byg.iosios.net.crane-rootless" href="./depictions/byg.iosios.net.crane-rootless.html">
-          <span class="tile orange" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Layers"/></svg></span>
+        <article class="card reference" data-item data-cat="apps" data-search="Crane软件多开神器正版 byg.iosios.net.crane-rootless">
+          <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Archive"/></svg></span>
           <div class="card-title">
             <h3>Crane</h3>
-            <div class="version"><span>1.3.14-6</span><span>应用与数据</span></div>
+            <div class="version"><span>1.3.14-6</span><span>应用与数据</span><span>仅记录</span></div>
           </div>
-          <p>为同一应用创建独立的数据容器，实现多开。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
+          <p>仅供查阅。此条目暂不提供详情或下载。</p>
+
+        </article>
         <a class="card" data-item data-cat="clean" data-search="DeletePhotosCompletely netskao.deletephotoscompletely-rootless" href="./depictions/netskao.deletephotoscompletely-rootless.html">
           <span class="tile pink" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Trash2"/></svg></span>
           <div class="card-title">
             <h3>DeletePhotosCompletely</h3>
             <div class="version"><span>1.2-2</span><span>相册与清理</span></div>
           </div>
-          <p>从相册直接永久删除照片，删除后无法恢复。</p>
+          <p>为相册添加彻底删除选项，删除后无法从「最近删除」恢复。</p>
           <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
         </a>
-        <a class="card" data-item data-cat="tools" data-search="Fishing Guest Client Controls (Personal) com.codex.fishingguest" href="./depictions/com.codex.fishingguest.html">
-          <span class="tile teal" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Fish"/></svg></span>
+        <article class="card reference" data-item data-cat="tools" data-search="Fishing Guest Client Controls (Personal) com.codex.fishingguest">
+          <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Archive"/></svg></span>
           <div class="card-title">
             <h3>Fishing Guest</h3>
-            <div class="version"><span>1.2.0</span><span>调试与依赖</span></div>
+            <div class="version"><span>1.2.0</span><span>调试与依赖</span><span>仅记录</span></div>
           </div>
-          <p>管理八方游戏的访客菜单和客户端广告。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="tools" data-search="Frida re.frida.server" href="./depictions/re.frida.server.html">
-          <span class="tile coral" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Bug"/></svg></span>
+          <p>仅供查阅。此条目暂不提供详情或下载。</p>
+
+        </article>
+        <article class="card reference" data-item data-cat="tools" data-search="Frida re.frida.server">
+          <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Archive"/></svg></span>
           <div class="card-title">
             <h3>Frida</h3>
-            <div class="version"><span>17.31.1</span><span>调试与依赖</span></div>
+            <div class="version"><span>17.31.1</span><span>调试与依赖</span><span>仅记录</span></div>
           </div>
-          <p>在自己的设备上观察和调试应用的运行行为。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="network" data-search="GoodWiFi acreson.rootless.cj.goodwifi" href="./depictions/acreson.rootless.cj.goodwifi.html">
-          <span class="tile blue" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Wifi"/></svg></span>
+          <p>仅供查阅。此条目暂不提供详情或下载。</p>
+
+        </article>
+        <article class="card reference" data-item data-cat="network" data-search="GoodWiFi acreson.rootless.cj.goodwifi">
+          <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Archive"/></svg></span>
           <div class="card-title">
             <h3>GoodWiFi</h3>
-            <div class="version"><span>1.2</span><span>网络与连接</span></div>
+            <div class="version"><span>1.2</span><span>网络与连接</span><span>仅记录</span></div>
           </div>
-          <p>管理已保存的 Wi-Fi 网络和连接设置。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
+          <p>仅供查阅。此条目暂不提供详情或下载。</p>
+
+        </article>
         <a class="card" data-item data-cat="display" data-search="LSTimeSeconds时间显秒 byg.iosios.net.lstimeseconds16" href="./depictions/byg.iosios.net.lstimeseconds16.html">
           <span class="tile indigo" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Clock"/></svg></span>
           <div class="card-title">
@@ -188,57 +188,587 @@
           <p>在系统「设置」中加载插件设置页。</p>
           <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
         </a>
-        <a class="card" data-item data-cat="apps" data-search="Satella 中文版(rootless) com.dao.satella" href="./depictions/com.dao.satella.html">
-          <span class="tile violet" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Orbit"/></svg></span>
+        <article class="card reference" data-item data-cat="apps" data-search="Satella 中文版(rootless) com.dao.satella">
+          <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Archive"/></svg></span>
           <div class="card-title">
             <h3>Satella</h3>
-            <div class="version"><span>1.9.0-1</span><span>应用与数据</span></div>
+            <div class="version"><span>1.9.0-1</span><span>应用与数据</span><span>仅记录</span></div>
           </div>
-          <p>内购相关工具，使用可能违反应用服务条款。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="backup" data-search="TweakTool插件备份 byg.iosios.net.tweaktool" href="./depictions/byg.iosios.net.tweaktool.html">
-          <span class="tile teal" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#DatabaseBackup"/></svg></span>
+          <p>仅供查阅。此条目暂不提供详情或下载。</p>
+
+        </article>
+        <article class="card reference" data-item data-cat="backup" data-search="TweakTool插件备份 byg.iosios.net.tweaktool">
+          <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Archive"/></svg></span>
           <div class="card-title">
             <h3>TweakTool</h3>
-            <div class="version"><span>2.0.0-beta</span><span>备份与恢复</span></div>
+            <div class="version"><span>2.0.0-beta</span><span>备份与恢复</span><span>仅记录</span></div>
           </div>
-          <p>备份和恢复插件及配置，当前收录测试版。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="clean" data-search="iCleaner Pro小扫把清理垃圾工具 byg.iosios.net.icleanerpro" href="./depictions/byg.iosios.net.icleanerpro.html">
-          <span class="tile blue" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Sparkles"/></svg></span>
+          <p>仅供查阅。此条目暂不提供详情或下载。</p>
+
+        </article>
+        <article class="card reference" data-item data-cat="clean" data-search="iCleaner Pro小扫把清理垃圾工具 byg.iosios.net.icleanerpro">
+          <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Archive"/></svg></span>
           <div class="card-title">
             <h3>iCleaner Pro</h3>
-            <div class="version"><span>7.10.0</span><span>相册与清理</span></div>
+            <div class="version"><span>7.10.0</span><span>相册与清理</span><span>仅记录</span></div>
           </div>
-          <p>清理系统和应用数据，操作前请先备份。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="tools" data-search="libSandy com.opa334.libsandy" href="./depictions/com.opa334.libsandy.html">
-          <span class="tile orange" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Box"/></svg></span>
+          <p>仅供查阅。此条目暂不提供详情或下载。</p>
+
+        </article>
+        <article class="card reference" data-item data-cat="tools" data-search="libSandy com.opa334.libsandy">
+          <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Archive"/></svg></span>
           <div class="card-title">
             <h3>libSandy</h3>
-            <div class="version"><span>1.1.6-4</span><span>调试与依赖</span></div>
+            <div class="version"><span>1.1.6-4</span><span>调试与依赖</span><span>仅记录</span></div>
           </div>
-          <p>管理系统进程和应用的沙盒扩展。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="tools" data-search="libundirect com.opa334.libundirect" href="./depictions/com.opa334.libundirect.html">
-          <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#CodeXml"/></svg></span>
+          <p>仅供查阅。此条目暂不提供详情或下载。</p>
+
+        </article>
+        <article class="card reference" data-item data-cat="tools" data-search="libundirect com.opa334.libundirect">
+          <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Archive"/></svg></span>
           <div class="card-title">
             <h3>libundirect</h3>
-            <div class="version"><span>1.1.6</span><span>调试与依赖</span></div>
+            <div class="version"><span>1.1.6</span><span>调试与依赖</span><span>仅记录</span></div>
           </div>
-          <p>为 objc_direct 方法提供查找和重绑定支持。</p>
+          <p>仅供查阅。此条目暂不提供详情或下载。</p>
+
+        </article>
+        <a class="card" data-item data-cat="network" data-search="3DNetworkFixer-Rootless netskao.3dnetworkfixer-rootless" href="./depictions/netskao.3dnetworkfixer-rootless.html">
+          <span class="tile blue" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Wifi"/></svg></span>
+          <div class="card-title">
+            <h3>3DNetworkFixer-Rootless</h3>
+            <div class="version"><span>1.1-8</span><span>网络与连接</span></div>
+          </div>
+          <p>从主屏幕图标的快捷菜单修复应用联网权限。原包仅标注适用 iOS 15 的无根环境。</p>
           <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
         </a>
+        <a class="card" data-item data-cat="apps" data-search="ActionBar Reborn netskao.actionbarreborn" href="./depictions/netskao.actionbarreborn.html">
+          <span class="tile indigo" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Keyboard"/></svg></span>
+          <div class="card-title">
+            <h3>ActionBar Reborn</h3>
+            <div class="version"><span>1.1-2</span><span>应用与数据</span></div>
+          </div>
+          <p>在键盘底部添加撤销、重做、全选、复制、剪切和粘贴按钮。</p>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
+        </a>
+        <a class="card" data-item data-cat="control" data-search="AlipayScan-Rootless netskao.alipayscan-rootless" href="./depictions/netskao.alipayscan-rootless.html">
+          <span class="tile blue" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ScanLine"/></svg></span>
+          <div class="card-title">
+            <h3>AlipayScan-Rootless</h3>
+            <div class="version"><span>1.2-2</span><span>控制中心</span></div>
+          </div>
+          <p>在「设置」的「控制中心」里添加此开关，即可从控制中心打开支付宝扫一扫。</p>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
+        </a>
+        <a class="card" data-item data-cat="apps" data-search="AppData-Rootless netskao.appdata-rootless" href="./depictions/netskao.appdata-rootless.html">
+          <span class="tile violet" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#AppData"/></svg></span>
+          <div class="card-title">
+            <h3>AppData-Rootless</h3>
+            <div class="version"><span>1.4.1</span><span>应用与数据</span></div>
+          </div>
+          <p>在主屏幕应用图标上滑动或长按，查看应用信息、清理缓存或重置权限。重置数据包括共享容器，卸载不保留数据。</p>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
+        </a>
+        <a class="card" data-item data-cat="apps" data-search="AutoCloseFolder netskao.autoclosefolder" href="./depictions/netskao.autoclosefolder.html">
+          <span class="tile orange" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#FolderClosed"/></svg></span>
+          <div class="card-title">
+            <h3>AutoCloseFolder</h3>
+            <div class="version"><span>1.1-2</span><span>应用与数据</span></div>
+          </div>
+          <p>从主屏幕文件夹打开应用后，自动收起文件夹。</p>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
+        </a>
+        <a class="card" data-item data-cat="display" data-search="AutoFaceUnlock-Rootless netskao.autofaceunlock-rootless" href="./depictions/netskao.autofaceunlock-rootless.html">
+          <span class="tile teal" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ScanFace"/></svg></span>
+          <div class="card-title">
+            <h3>AutoFaceUnlock-Rootless</h3>
+            <div class="version"><span>1.1-7</span><span>锁屏与状态栏</span></div>
+          </div>
+          <p>面容识别成功后无需上滑即可解锁。可延迟解锁，或在有通知、播放音乐、打开手电筒时暂停。请勿与同类插件共用。</p>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
+        </a>
+        <a class="card" data-item data-cat="display" data-search="BarBatteryInfo netskao.barbatteryinfo" href="./depictions/netskao.barbatteryinfo.html">
+          <span class="tile teal" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Battery"/></svg></span>
+          <div class="card-title">
+            <h3>BarBatteryInfo</h3>
+            <div class="version"><span>1.2-3</span><span>锁屏与状态栏</span></div>
+          </div>
+          <p>轻点状态栏电池图标查看电池参数。轻点信息窗口刷新，长按复制。</p>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
+        </a>
+        <a class="card" data-item data-cat="display" data-search="BatteryPercentX netskao.batterypercentx" href="./depictions/netskao.batterypercentx.html">
+          <span class="tile green" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#BatteryCharging"/></svg></span>
+          <div class="card-title">
+            <h3>BatteryPercentX</h3>
+            <div class="version"><span>1.1-1</span><span>锁屏与状态栏</span></div>
+          </div>
+          <p>显示原生电池百分比，并加深电池边框和充电时的颜色。</p>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
+        </a>
+        <a class="card" data-item data-cat="control" data-search="CCBadgeClear-Rootless netskao.ccbadgeclear-rootless" href="./depictions/netskao.ccbadgeclear-rootless.html">
+          <span class="tile coral" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#BellOff"/></svg></span>
+          <div class="card-title">
+            <h3>CCBadgeClear-Rootless</h3>
+            <div class="version"><span>1.2-5</span><span>控制中心</span></div>
+          </div>
+          <p>在控制中心一次清除主屏幕应用的红色角标。原包仅标注适用 iOS 15 的无根环境。</p>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
+        </a>
+        <a class="card" data-item data-cat="control" data-search="CCCellularRate-Rootless netskao.cccellularrate-rootless" href="./depictions/netskao.cccellularrate-rootless.html">
+          <span class="tile green" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Radio"/></svg></span>
+          <div class="card-title">
+            <h3>CCCellularRate-Rootless</h3>
+            <div class="version"><span>1.1-1</span><span>控制中心</span></div>
+          </div>
+          <p>在控制中心切换 2G、3G、4G 或 5G。仅显示设备设置中可用的网络制式。</p>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
+        </a>
+        <a class="card" data-item data-cat="control" data-search="CCPower netskao.ccpower" href="./depictions/netskao.ccpower.html">
+          <span class="tile coral" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Power"/></svg></span>
+          <div class="card-title">
+            <h3>CCPower</h3>
+            <div class="version"><span>1.9-3</span><span>控制中心</span></div>
+          </div>
+          <p>在控制中心添加电源操作快捷入口。适用于 iOS 11 至 15。</p>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
+        </a>
+        <a class="card" data-item data-cat="control" data-search="CCSIM-Rootless netskao.ccsim-rootless" href="./depictions/netskao.ccsim-rootless.html">
+          <span class="tile indigo" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Smartphone"/></svg></span>
+          <div class="card-title">
+            <h3>CCSIM-Rootless</h3>
+            <div class="version"><span>1.1-9</span><span>控制中心</span></div>
+          </div>
+          <p>在控制中心启用或停用双卡设备上的某一张 SIM 卡。</p>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
+        </a>
+        <a class="card" data-item data-cat="control" data-search="CCSwitchData-Rootless netskao.ccswitchdata-rootless" href="./depictions/netskao.ccswitchdata-rootless.html">
+          <span class="tile green" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ArrowUpDown"/></svg></span>
+          <div class="card-title">
+            <h3>CCSwitchData-Rootless</h3>
+            <div class="version"><span>1.1-4</span><span>控制中心</span></div>
+          </div>
+          <p>在控制中心切换双卡设备用于蜂窝数据的号码。</p>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
+        </a>
+        <a class="card" data-item data-cat="apps" data-search="ClassicKeyboardXS-Rootless netskao.classickeyboardxs-rootless" href="./depictions/netskao.classickeyboardxs-rootless.html">
+          <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Keyboard"/></svg></span>
+          <div class="card-title">
+            <h3>ClassicKeyboardXS-Rootless</h3>
+            <div class="version"><span>1.1-7</span><span>应用与数据</span></div>
+          </div>
+          <p>调整全面屏键盘底部留白及地球仪按键的位置。</p>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
+        </a>
+        <a class="card" data-item data-cat="network" data-search="DisableCTNotifyUI-Rootless netskao.disablectnotifyui-rootless" href="./depictions/netskao.disablectnotifyui-rootless.html">
+          <span class="tile green" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Phone"/></svg></span>
+          <div class="card-title">
+            <h3>DisableCTNotifyUI-Rootless</h3>
+            <div class="version"><span>1.1-1</span><span>网络与连接</span></div>
+          </div>
+          <p>关闭运营商发来的欢迎提示。</p>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
+        </a>
+        <a class="card" data-item data-cat="apps" data-search="DisablePasteTips-Rootless netskao.disablepastetips-rootless" href="./depictions/netskao.disablepastetips-rootless.html">
+          <span class="tile orange" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Clipboard"/></svg></span>
+          <div class="card-title">
+            <h3>DisablePasteTips-Rootless</h3>
+            <div class="version"><span>1.1-5</span><span>应用与数据</span></div>
+          </div>
+          <p>隐藏系统粘贴提示。原包仅标注适用 iOS 15 的无根环境。</p>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
+        </a>
+        <a class="card" data-item data-cat="clean" data-search="DisableShutterSound netskao.disableshuttersound" href="./depictions/netskao.disableshuttersound.html">
+          <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#CameraOff"/></svg></span>
+          <div class="card-title">
+            <h3>DisableShutterSound</h3>
+            <div class="version"><span>1.1-2</span><span>相册与清理</span></div>
+          </div>
+          <p>关闭相机拍照时的快门声。</p>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
+        </a>
+        <a class="card" data-item data-cat="display" data-search="DNDBannerBypass netskao.dndbannerpypass" href="./depictions/netskao.dndbannerpypass.html">
+          <span class="tile indigo" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Moon"/></svg></span>
+          <div class="card-title">
+            <h3>DNDBannerBypass</h3>
+            <div class="version"><span>1.1-1</span><span>锁屏与状态栏</span></div>
+          </div>
+          <p>在设置中选择应用，允许其在勿扰模式开启时显示通知横幅。</p>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
+        </a>
+        <article class="card reference" data-item data-cat="tools" data-search="FLEXList-Rootless netskao.flexlist-rootless">
+          <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Archive"/></svg></span>
+          <div class="card-title">
+            <h3>FLEXList-Rootless</h3>
+            <div class="version"><span>1.4-1</span><span>调试与依赖</span><span>仅记录</span></div>
+          </div>
+          <p>仅供查阅。此条目暂不提供详情或下载。</p>
+
+        </article>
+        <a class="card" data-item data-cat="display" data-search="HideAllBar-Rootless netskao.hideallbar-rootless" href="./depictions/netskao.hideallbar-rootless.html">
+          <span class="tile blue" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Smartphone"/></svg></span>
+          <div class="card-title">
+            <h3>HideAllBar-Rootless</h3>
+            <div class="version"><span>2.1-1</span><span>锁屏与状态栏</span></div>
+          </div>
+          <p>隐藏屏幕底部的手势指示条，保留原有退出手势。</p>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
+        </a>
+        <a class="card" data-item data-cat="display" data-search="HideScreenshotPreview-Rootless netskao.hidescreenshotpreview-rootless" href="./depictions/netskao.hidescreenshotpreview-rootless.html">
+          <span class="tile violet" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Images"/></svg></span>
+          <div class="card-title">
+            <h3>HideScreenshotPreview-Rootless</h3>
+            <div class="version"><span>1.2-1</span><span>锁屏与状态栏</span></div>
+          </div>
+          <p>截屏后隐藏左下角的预览缩略图，保留闪屏效果。</p>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
+        </a>
+        <a class="card" data-item data-cat="apps" data-search="KillApps-Rootless netskao.killapps-rootless" href="./depictions/netskao.killapps-rootless.html">
+          <span class="tile coral" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#AppWindow"/></svg></span>
+          <div class="card-title">
+            <h3>KillApps-Rootless</h3>
+            <div class="version"><span>1.2-2</span><span>应用与数据</span></div>
+          </div>
+          <p>在应用切换器中一键清理后台应用，可设置保留名单和上滑清理名单。</p>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
+        </a>
+        <article class="card reference" data-item data-cat="tools" data-search="LookinLoader-Rootless netskao.lookinloader-rootless">
+          <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Archive"/></svg></span>
+          <div class="card-title">
+            <h3>LookinLoader-Rootless</h3>
+            <div class="version"><span>1.2-0</span><span>调试与依赖</span><span>仅记录</span></div>
+          </div>
+          <p>仅供查阅。此条目暂不提供详情或下载。</p>
+
+        </article>
+        <a class="card" data-item data-cat="tools" data-search="MTerminal-Rootless com.officialscheduler.mterminal-rootless" href="./depictions/com.officialscheduler.mterminal-rootless.html">
+          <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#SquareTerminal"/></svg></span>
+          <div class="card-title">
+            <h3>MTerminal-Rootless</h3>
+            <div class="version"><span>1.4-1</span><span>调试与依赖</span></div>
+          </div>
+          <p>基于 MobileTerminal 的终端应用，支持全屏显示。</p>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
+        </a>
+        <a class="card" data-item data-cat="apps" data-search="NotesWordCount netskao.noteswordcount" href="./depictions/netskao.noteswordcount.html">
+          <span class="tile orange" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#NotebookText"/></svg></span>
+          <div class="card-title">
+            <h3>NotesWordCount</h3>
+            <div class="version"><span>1.1-1</span><span>应用与数据</span></div>
+          </div>
+          <p>在备忘录正文上方显示当前笔记的总字数。</p>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
+        </a>
+        <a class="card" data-item data-cat="tools" data-search="openssh openssh" href="./depictions/openssh.html">
+          <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#SquareTerminal"/></svg></span>
+          <div class="card-title">
+            <h3>openssh</h3>
+            <div class="version"><span>1:0</span><span>调试与依赖</span></div>
+          </div>
+          <p>OpenSSH 元包，用来选择安装 SSH 客户端、服务端和 SFTP 组件。本包不包含服务端程序；各组件由 Procursus 源提供，不固定版本。安装服务端组件后，设备可能接受远程 SSH 登录。</p>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
+        </a>
+        <a class="card" data-item data-cat="display" data-search="PerfectGrabber-Rootless netskao.perfectgrabber-rootless" href="./depictions/netskao.perfectgrabber-rootless.html">
+          <span class="tile blue" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Clock"/></svg></span>
+          <div class="card-title">
+            <h3>PerfectGrabber-Rootless</h3>
+            <div class="version"><span>1.1-7</span><span>锁屏与状态栏</span></div>
+          </div>
+          <p>在横屏游戏中下拉查看时间和电量，可自定义字体、配色与振动反馈。部分游戏可能无法唤出。</p>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
+        </a>
+        <a class="card" data-item data-cat="display" data-search="PerfectStatusBar netskao.perfectstatusbar" href="./depictions/netskao.perfectstatusbar.html">
+          <span class="tile teal" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Ellipsis"/></svg></span>
+          <div class="card-title">
+            <h3>PerfectStatusBar</h3>
+            <div class="version"><span>1.1-1</span><span>锁屏与状态栏</span></div>
+          </div>
+          <p>缩小状态栏提示区域，以红点、绿点和蓝点分别表示录屏、通话和定位。</p>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
+        </a>
+        <a class="card" data-item data-cat="display" data-search="PerfectXTime-Rootless netskao.perfectxtime-rootless" href="./depictions/netskao.perfectxtime-rootless.html">
+          <span class="tile indigo" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Clock"/></svg></span>
+          <div class="card-title">
+            <h3>PerfectXTime-Rootless</h3>
+            <div class="version"><span>1.1-3</span><span>锁屏与状态栏</span></div>
+          </div>
+          <p>在状态栏同时显示时间与星期，录屏时恢复默认时间格式以免错位。无需设置。</p>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
+        </a>
+        <a class="card" data-item data-cat="display" data-search="PullClearNC-Rootless netskao.pullclearnc-rootless" href="./depictions/netskao.pullclearnc-rootless.html">
+          <span class="tile blue" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#BellOff"/></svg></span>
+          <div class="card-title">
+            <h3>PullClearNC-Rootless</h3>
+            <div class="version"><span>1.1-8</span><span>锁屏与状态栏</span></div>
+          </div>
+          <p>在通知中心下拉即可清除全部通知。</p>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
+        </a>
+        <a class="card" data-item data-cat="apps" data-search="PullOver Pro netskao.pulloverpro" href="./depictions/netskao.pulloverpro.html">
+          <span class="tile violet" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#PictureInPicture"/></svg></span>
+          <div class="card-title">
+            <h3>PullOver Pro</h3>
+            <div class="version"><span>2.1.4-1</span><span>应用与数据</span></div>
+          </div>
+          <p>改善多任务操作，修复了在 iOS 15 及以上系统的兼容性问题。</p>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
+        </a>
+        <a class="card" data-item data-cat="display" data-search="QQNotiAvatar netskao.qqnotiavatar" href="./depictions/netskao.qqnotiavatar.html">
+          <span class="tile blue" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#MessageCircle"/></svg></span>
+          <div class="card-title">
+            <h3>QQNotiAvatar</h3>
+            <div class="version"><span>1.1-7</span><span>锁屏与状态栏</span></div>
+          </div>
+          <p>在 QQ 通知中显示头像，仅适用于 iOS 15 系列。</p>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
+        </a>
+        <a class="card" data-item data-cat="control" data-search="QuantumultXLauncher-Rootless netskao.quantumultxlauncher-rootless" href="./depictions/netskao.quantumultxlauncher-rootless.html">
+          <span class="tile indigo" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Network"/></svg></span>
+          <div class="card-title">
+            <h3>QuantumultXLauncher-Rootless</h3>
+            <div class="version"><span>1.1-2</span><span>控制中心</span></div>
+          </div>
+          <p>从控制中心快速打开 Quantumult X。</p>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
+        </a>
+        <a class="card" data-item data-cat="tools" data-search="ShowTouch-Rootless netskao.showtouch-rootless" href="./depictions/netskao.showtouch-rootless.html">
+          <span class="tile violet" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#MousePointerClick"/></svg></span>
+          <div class="card-title">
+            <h3>ShowTouch-Rootless</h3>
+            <div class="version"><span>1.0.4-2</span><span>调试与依赖</span></div>
+          </div>
+          <p>在屏幕上标出手指触碰的位置。</p>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
+        </a>
+        <a class="card" data-item data-cat="display" data-search="SmallBanners-Rootless netskao.smallbanners-rootless" href="./depictions/netskao.smallbanners-rootless.html">
+          <span class="tile orange" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Bell"/></svg></span>
+          <div class="card-title">
+            <h3>SmallBanners-Rootless</h3>
+            <div class="version"><span>1.2-6</span><span>锁屏与状态栏</span></div>
+          </div>
+          <p>缩小通知横幅，减少对屏幕内容的遮挡。</p>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
+        </a>
+        <a class="card" data-item data-cat="apps" data-search="StoreSwitchAccounts-Rootless netskao.storeswitchaccounts-rootless" href="./depictions/netskao.storeswitchaccounts-rootless.html">
+          <span class="tile blue" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#CircleUserRound"/></svg></span>
+          <div class="card-title">
+            <h3>StoreSwitchAccounts-Rootless</h3>
+            <div class="version"><span>1.1-2</span><span>应用与数据</span></div>
+          </div>
+          <p>长按主屏幕上的 App Store 图标，在已登录的账号之间切换。</p>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
+        </a>
+        <a class="card" data-item data-cat="control" data-search="TinyCCModules-Rootless netskao.tinyccmodules-rootless" href="./depictions/netskao.tinyccmodules-rootless.html">
+          <span class="tile coral" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#SlidersHorizontal"/></svg></span>
+          <div class="card-title">
+            <h3>TinyCCModules-Rootless</h3>
+            <div class="version"><span>1.1-1</span><span>控制中心</span></div>
+          </div>
+          <p>为控制中心提供小尺寸的亮度和媒体音量模块。</p>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
+        </a>
+        <a class="card" data-item data-cat="display" data-search="WeChatNotiAvatar netskao.wechatnotiavatar" href="./depictions/netskao.wechatnotiavatar.html">
+          <span class="tile teal" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#MessageCircle"/></svg></span>
+          <div class="card-title">
+            <h3>WeChatNotiAvatar</h3>
+            <div class="version"><span>1.1-7</span><span>锁屏与状态栏</span></div>
+          </div>
+          <p>在微信通知中显示头像，仅适用于 iOS 15 系列。</p>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
+        </a>
+        <a class="card" data-item data-cat="control" data-search="WeChatScan-Rootless netskao.wechatscan-rootless" href="./depictions/netskao.wechatscan-rootless.html">
+          <span class="tile green" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ScanLine"/></svg></span>
+          <div class="card-title">
+            <h3>WeChatScan-Rootless</h3>
+            <div class="version"><span>1.2-2</span><span>控制中心</span></div>
+          </div>
+          <p>在系统设置的控制中心添加此模块，即可从控制中心打开微信扫一扫。</p>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
+        </a>
+        <article class="card reference" data-item data-cat="apps" data-search="哔哩哔哩 NoAds-Rootless netskao.blblnoads-rootless">
+          <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Archive"/></svg></span>
+          <div class="card-title">
+            <h3>哔哩哔哩 NoAds-Rootless</h3>
+            <div class="version"><span>1.1-2</span><span>应用与数据</span><span>仅记录</span></div>
+          </div>
+          <p>仅供查阅。此条目暂不提供详情或下载。</p>
+
+        </article>
+        <a class="card" data-item data-cat="apps" data-search="微信净化-Rootless netskao.wcpureextension-rootless" href="./depictions/netskao.wcpureextension-rootless.html">
+          <span class="tile green" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Sparkles"/></svg></span>
+          <div class="card-title">
+            <h3>微信净化-Rootless</h3>
+            <div class="version"><span>4.2-6</span><span>应用与数据</span></div>
+          </div>
+          <p>精简微信界面，可在微信设置中调整。仅支持微信 8.0.29 及以上版本。</p>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
+        </a>
+        <article class="card reference" data-item data-cat="apps" data-search="微博 NoAds-Rootless netskao.weibonoads-rootless">
+          <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Archive"/></svg></span>
+          <div class="card-title">
+            <h3>微博 NoAds-Rootless</h3>
+            <div class="version"><span>1.9-8</span><span>应用与数据</span><span>仅记录</span></div>
+          </div>
+          <p>仅供查阅。此条目暂不提供详情或下载。</p>
+
+        </article>
+        <a class="card" data-item data-cat="apps" data-search="抖音净化-Rootless netskao.awemepurification-rootless" href="./depictions/netskao.awemepurification-rootless.html">
+          <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Sparkles"/></svg></span>
+          <div class="card-title">
+            <h3>抖音净化-Rootless</h3>
+            <div class="version"><span>2.9-6</span><span>应用与数据</span></div>
+          </div>
+          <p>在抖音的设置中调整界面精简选项。仅支持抖音 25.8.0 及以上版本。</p>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
+        </a>
+        <article class="card reference" data-item data-cat="apps" data-search="百度网盘 Hooks netskao.bdwphooks">
+          <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Archive"/></svg></span>
+          <div class="card-title">
+            <h3>百度网盘 Hooks</h3>
+            <div class="version"><span>1.1-7</span><span>应用与数据</span><span>仅记录</span></div>
+          </div>
+          <p>仅供查阅。此条目暂不提供详情或下载。</p>
+
+        </article>
+        <article class="card reference" data-item data-cat="apps" data-search="芒果TV NoAds-Rootless netskao.mgtvnoads-rootless">
+          <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Archive"/></svg></span>
+          <div class="card-title">
+            <h3>芒果TV NoAds-Rootless</h3>
+            <div class="version"><span>1.1-2</span><span>应用与数据</span><span>仅记录</span></div>
+          </div>
+          <p>仅供查阅。此条目暂不提供详情或下载。</p>
+
+        </article>
+        <article class="card reference" data-item data-cat="archive" data-search="AltStorePatch netskao.altstorepatch">
+          <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Archive"/></svg></span>
+          <div class="card-title">
+            <h3>AltStorePatch</h3>
+            <div class="version"><span>1.1-1</span><span>旧版归档</span><span>仅记录</span></div>
+          </div>
+          <p>旧版归档，仅保留版本记录。兼容性未经核验。</p>
+
+        </article>
+        <article class="card reference" data-item data-cat="archive" data-search="DisableTestFlightBlock-Rootless netskao.disabletestflightblock-rootless">
+          <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Archive"/></svg></span>
+          <div class="card-title">
+            <h3>DisableTestFlightBlock-Rootless</h3>
+            <div class="version"><span>1.1-4</span><span>旧版归档</span><span>仅记录</span></div>
+          </div>
+          <p>旧版归档，仅保留版本记录。兼容性未经核验。</p>
+
+        </article>
+        <article class="card reference" data-item data-cat="archive" data-search="Filza Crack-Rootless netskao.filzacrack-rootless">
+          <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Archive"/></svg></span>
+          <div class="card-title">
+            <h3>Filza Crack-Rootless</h3>
+            <div class="version"><span>1.1-8</span><span>旧版归档</span><span>仅记录</span></div>
+          </div>
+          <p>旧版归档，仅保留版本记录。兼容性未经核验。</p>
+
+        </article>
+        <article class="card reference" data-item data-cat="archive" data-search="ImgPlay Crack-Rootless netskao.imgplaycrack-rootless">
+          <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Archive"/></svg></span>
+          <div class="card-title">
+            <h3>ImgPlay Crack-Rootless</h3>
+            <div class="version"><span>1.1-5</span><span>旧版归档</span><span>仅记录</span></div>
+          </div>
+          <p>旧版归档，仅保留版本记录。兼容性未经核验。</p>
+
+        </article>
+        <article class="card reference" data-item data-cat="archive" data-search="injectipa-Rootless netskao.injectipa-rootless">
+          <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Archive"/></svg></span>
+          <div class="card-title">
+            <h3>injectipa-Rootless</h3>
+            <div class="version"><span>1.4-4</span><span>旧版归档</span><span>仅记录</span></div>
+          </div>
+          <p>旧版归档，仅保留版本记录。兼容性未经核验。</p>
+
+        </article>
+        <article class="card reference" data-item data-cat="archive" data-search="Limneos Crack-Rootless netskao.limneoscrack-rootless">
+          <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Archive"/></svg></span>
+          <div class="card-title">
+            <h3>Limneos Crack-Rootless</h3>
+            <div class="version"><span>1.1-3</span><span>旧版归档</span><span>仅记录</span></div>
+          </div>
+          <p>旧版归档，仅保留版本记录。兼容性未经核验。</p>
+
+        </article>
+        <article class="card reference" data-item data-cat="archive" data-search="PicsArt Crack-Rootless netskao.picsartcrack-rootless">
+          <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Archive"/></svg></span>
+          <div class="card-title">
+            <h3>PicsArt Crack-Rootless</h3>
+            <div class="version"><span>1.1-5</span><span>旧版归档</span><span>仅记录</span></div>
+          </div>
+          <p>旧版归档，仅保留版本记录。兼容性未经核验。</p>
+
+        </article>
+        <article class="card reference" data-item data-cat="archive" data-search="Twitter NoAds-Rootless netskao.twitternoads-rootless">
+          <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Archive"/></svg></span>
+          <div class="card-title">
+            <h3>Twitter NoAds-Rootless</h3>
+            <div class="version"><span>1.4-5</span><span>旧版归档</span><span>仅记录</span></div>
+          </div>
+          <p>旧版归档，仅保留版本记录。兼容性未经核验。</p>
+
+        </article>
+        <article class="card reference" data-item data-cat="archive" data-search="VSCO Crack-Rootless netskao.vscocrack-rootless">
+          <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Archive"/></svg></span>
+          <div class="card-title">
+            <h3>VSCO Crack-Rootless</h3>
+            <div class="version"><span>1.1-3</span><span>旧版归档</span><span>仅记录</span></div>
+          </div>
+          <p>旧版归档，仅保留版本记录。兼容性未经核验。</p>
+
+        </article>
+        <article class="card reference" data-item data-cat="archive" data-search="小红书 NoAds-Rootless netskao.xhsnoads-rootless">
+          <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Archive"/></svg></span>
+          <div class="card-title">
+            <h3>小红书 NoAds-Rootless</h3>
+            <div class="version"><span>1.3-7</span><span>旧版归档</span><span>仅记录</span></div>
+          </div>
+          <p>旧版归档，仅保留版本记录。兼容性未经核验。</p>
+
+        </article>
+        <article class="card reference" data-item data-cat="archive" data-search="很皮语音包 Hooks-Rootless netskao.hpyybhooks-rootless">
+          <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Archive"/></svg></span>
+          <div class="card-title">
+            <h3>很皮语音包 Hooks-Rootless</h3>
+            <div class="version"><span>1.1-2</span><span>旧版归档</span><span>仅记录</span></div>
+          </div>
+          <p>旧版归档，仅保留版本记录。兼容性未经核验。</p>
+
+        </article>
+        <article class="card reference" data-item data-cat="archive" data-search="支付宝 Hooks-Rootless netskao.alipayhooks-rootless">
+          <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Archive"/></svg></span>
+          <div class="card-title">
+            <h3>支付宝 Hooks-Rootless</h3>
+            <div class="version"><span>1.1-3</span><span>旧版归档</span><span>仅记录</span></div>
+          </div>
+          <p>旧版归档，仅保留版本记录。兼容性未经核验。</p>
+
+        </article>
+        <article class="card reference" data-item data-cat="archive" data-search="无染二次元 NoAds-Rootless netskao.wrecycrack-rootless">
+          <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Archive"/></svg></span>
+          <div class="card-title">
+            <h3>无染二次元 NoAds-Rootless</h3>
+            <div class="version"><span>1.1-1</span><span>旧版归档</span><span>仅记录</span></div>
+          </div>
+          <p>旧版归档，仅保留版本记录。兼容性未经核验。</p>
+
+        </article>
+        <article class="card reference" data-item data-cat="archive" data-search="皮皮虾 NoAds-Rootless netskao.ppxnoads-rootless">
+          <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Archive"/></svg></span>
+          <div class="card-title">
+            <h3>皮皮虾 NoAds-Rootless</h3>
+            <div class="version"><span>1.5-5</span><span>旧版归档</span><span>仅记录</span></div>
+          </div>
+          <p>旧版归档，仅保留版本记录。兼容性未经核验。</p>
+
+        </article>
       </div>
       <div id="empty" hidden>
         <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#SearchX"/></svg><h3>没有找到匹配的插件</h3>
         <button class="button secondary" id="reset">清除搜索和筛选</button>
       </div>
-      <a class="more" id="all-link" href="./catalog.html"><span>查看全部 79 个插件</span><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ArrowRight"/></svg></a>
     </section>
   </main>
   <footer class="wrap footer">
