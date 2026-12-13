@@ -71,7 +71,8 @@ h2 { font-size: 21px }
 img { vertical-align: middle; max-width: 100%; height: auto }
 code { font: .94em/1.55 ui-monospace,"SFMono-Regular",Consolas,monospace; overflow-wrap: anywhere }
 [hidden], dialog:not([open]) { display: none !important }
-:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px }
+a.card:focus-visible, .record:focus-visible { outline: none; box-shadow: none }
 ::selection { background: #ffdc72; color: #28241a }
 .icon {
   display: inline-block;
