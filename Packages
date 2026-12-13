@@ -1706,3 +1706,35 @@ SHA256: 705bc12d97ebcc0317ea604596509319ce6a6d88d754a0c2b6489e0803d51890
 SHA1: 02e3851e3774d61fbcfecd79a4cde360e3335981
 MD5sum: a859a6b36fe71142de3fad15ecfbd0c6
 
+Package: com.opa334.libsandy
+Name: libSandy
+Description: 部分插件依赖的运行库，提供在越狱环境中管理沙盒扩展的功能。
+Maintainer: opa334
+Author: opa334
+Section: 常用
+Tag: role::developer
+Architecture: iphoneos-arm64
+Version: 1.1.6-4
+Installed-Size: 420
+Filename: debs/rootless/com.opa334.libsandy_1.1.6-4_iphoneos-arm64.deb
+Size: 18154
+MD5sum: f0910991262882d4ffc0b60a5dcc191b
+SHA1: ce71d90d0165ee7325683d4465fb271fc98451c1
+SHA256: 568c98650d8b452d68a1f893ec87f02a4f7082848b1abeec80531c4c9d484065
+
+Package: com.opa334.libundirect
+Name: libundirect
+Description: 部分插件依赖的 Objective-C 运行库；单独安装不会添加用户界面。
+Maintainer: opa334
+Author: opa334
+Section: 常用
+Tag: role::developer
+Architecture: iphoneos-arm64
+Version: 1.1.6
+Installed-Size: 168
+Filename: debs/rootless/com.opa334.libundirect_1.1.6_iphoneos-arm64.deb
+Size: 7784
+MD5sum: 03ead59a9a00256e46db9deb82541baf
+SHA1: 0277416ba9951143e3189438d0998eb2fc4c7364
+SHA256: 13127fcea8e4e20202b18d63c521da7ac10b232186d7cc3e911d7539a8c8d0ce
+
