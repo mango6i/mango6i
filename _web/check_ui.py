@@ -48,10 +48,10 @@ def check_overviews(page):
             expect(main.locator('a, button, img')).to_have_count(0)
             page.locator('#back').click()
             expect(listing).to_be_visible()
-        held = page.locator('article[data-item]:not([data-cat=archive])')
-        assert held.count() > 0
-        assert all('软件源索引仍保留此条目' in message for message in held.all_text_contents())
-        expect(held.locator('a, button, img')).to_have_count(0)
+        linked = page.locator('a.card[data-item]:not([data-cat=archive])')
+        assert linked.count() > 0
+        assert not page.locator('article[data-item]:not([data-cat=archive])').count()
+        expect(linked.first).to_have_attribute('href', __import__('re').compile(r'\.\/depictions/'))
 
 
 def audit(browser, width, height):

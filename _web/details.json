@@ -27,7 +27,7 @@
     "icon": "Sync",
     "color": "teal",
     "category": "apps",
-    "reference": true
+    "summary": "关闭应用签名校验以安装未签名应用；会替换现有 AppSync 同类版本，安装来源不明应用存在安全风险。"
   },
   "byg.iosios.net.batterypercent.rootless": {
     "title": "BatteryPercentX",
@@ -70,7 +70,7 @@
     "icon": "Layers",
     "color": "orange",
     "category": "apps",
-    "reference": true
+    "summary": "为同一应用创建多个数据容器以实现多开；切换或删除容器会丢失容器内数据，请先备份。正版授权版。"
   },
   "netskao.deletephotoscompletely-rootless": {
     "title": "DeletePhotosCompletely",
@@ -85,21 +85,21 @@
     "icon": "Fish",
     "color": "teal",
     "category": "tools",
-    "reference": true
+    "summary": "为八方游戏 5.2.3 提供常驻访客菜单与客户端广告控制；仅本地界面控制，不修改服务器、库存、支付或抓牌结果。可能替换现有版本。"
   },
   "re.frida.server": {
     "title": "Frida",
     "icon": "Bug",
     "color": "coral",
     "category": "tools",
-    "reference": true
+    "summary": "用于在自己的设备和应用上观察、调试与重新编排运行行为；可能替换现有 Frida 版本。"
   },
   "acreson.rootless.cj.goodwifi": {
     "title": "GoodWiFi",
     "icon": "Wifi",
     "color": "blue",
     "category": "network",
-    "reference": true
+    "summary": "显示已保存 Wi-Fi 密码并提供增强的 Wi-Fi 配置界面，已添加简体中文。"
   },
   "byg.iosios.net.lstimeseconds16": {
     "title": "LSTimeSeconds",
@@ -130,14 +130,14 @@
     "icon": "Orbit",
     "color": "violet",
     "category": "apps",
-    "reference": true
+    "summary": "应用内购买旁路工具，已包含简体中文包；会替换现有版本，且可能违反应用服务条款。"
   },
   "byg.iosios.net.tweaktool": {
     "title": "TweakTool",
     "icon": "DatabaseBackup",
     "color": "teal",
     "category": "backup",
-    "reference": true
+    "summary": "面向 Dopamine 等无根越狱环境的一键备份与恢复工具，用于备份插件及其配置；2.0.0-beta 为测试版，操作前请备份数据。"
   },
   "byg.iosios.net.icleanerpro": {
     "title": "iCleaner Pro",
@@ -153,13 +153,13 @@
     "icon": "Box",
     "color": "orange",
     "category": "tools",
-    "reference": true
+    "summary": "提供在越狱环境中安全管理沙盒扩展的依赖库。"
   },
   "com.opa334.libundirect": {
     "title": "libundirect",
     "icon": "CodeXml",
     "color": "slate",
     "category": "tools",
-    "reference": true
+    "summary": "用于 objc_direct 方法的补丁查找与重绑定依赖库。"
   }
 }

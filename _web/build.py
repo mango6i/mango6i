@@ -61,27 +61,8 @@ TOPICS = {
     'tools': 'flexlist lookinloader mterminal openssh showtouch',
 }
 TOPIC = {key: group for group, keys in TOPICS.items() for key in keys.split()}
-# Only give manually reviewed entries a full detail page. New IDs are
-# reference-only unless an editor explicitly approves them.
-DETAIL_IDS = {
-    'com.officialscheduler.mterminal-rootless', 'openssh',
-    'netskao.3dnetworkfixer-rootless', 'netskao.actionbarreborn',
-    'netskao.alipayscan-rootless', 'netskao.appdata-rootless',
-    'netskao.autoclosefolder', 'netskao.autofaceunlock-rootless',
-    'netskao.awemepurification-rootless', 'netskao.barbatteryinfo',
-    'netskao.batterypercentx', 'netskao.ccbadgeclear-rootless',
-    'netskao.cccellularrate-rootless', 'netskao.ccpower', 'netskao.ccsim-rootless',
-    'netskao.ccswitchdata-rootless', 'netskao.classickeyboardxs-rootless',
-    'netskao.disablectnotifyui-rootless', 'netskao.disablepastetips-rootless',
-    'netskao.disableshuttersound', 'netskao.dndbannerpypass', 'netskao.hideallbar-rootless',
-    'netskao.hidescreenshotpreview-rootless', 'netskao.killapps-rootless',
-    'netskao.noteswordcount', 'netskao.perfectgrabber-rootless', 'netskao.perfectstatusbar',
-    'netskao.perfectxtime-rootless', 'netskao.pullclearnc-rootless',
-    'netskao.pulloverpro', 'netskao.qqnotiavatar', 'netskao.quantumultxlauncher-rootless',
-    'netskao.showtouch-rootless', 'netskao.smallbanners-rootless',
-    'netskao.storeswitchaccounts-rootless', 'netskao.tinyccmodules-rootless',
-    'netskao.wcpureextension-rootless', 'netskao.wechatnotiavatar', 'netskao.wechatscan-rootless',
-}
+# Every indexed package gets a full detail page. Featured cards and their
+# icons/screenshots are configured in _web/details.json.
 FEATURED = [k for k in FEATURES if k in PACKAGES and PACKAGES[k]['Section'] != '旧版归档']
 ORDER = FEATURED + sorted((k for k in PACKAGES if k not in FEATURED),
                           key=lambda k: (PACKAGES[k]['Section'] == '旧版归档',
@@ -91,14 +72,13 @@ ORDER = FEATURED + sorted((k for k in PACKAGES if k not in FEATURED),
 def metadata(slug):
     p = PACKAGES[slug]
     if p['Section'] == '旧版归档':
-        return dict(title=p['Name'], category='archive', reference=True,
-                    icon='Archive', color='slate')
+        return dict(title=p['Name'], category='archive',
+                    summary=record_note(p), icon='Archive', color='slate')
     if slug in FEATURES:
         return FEATURES[slug]
     token = slug.split('.')[-1].removesuffix('-rootless')
     return dict(title=p['Name'], category=TOPIC.get(token, 'tools'),
                 summary=p['Description'].split('原名：')[0].strip(),
-                reference=slug not in DETAIL_IDS,
                 **catalog_icon(slug, SECTION_IDS[p['Section']]))
 
 
