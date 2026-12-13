@@ -266,7 +266,7 @@ def info(p, root, *, overview=False):
     rows = [('包名', f'<code>{p["Package"]}</code>{copy}')]
     if by and not overview:
         rows.append(('作者', esc(by)))
-    rows.extend([('当前版本号', esc(p['Version'])), ('架构', esc(p['Architecture'])), ('文件大小', size), ('分类', esc(p['Section']))])
+    rows.extend([('版本号', esc(p['Version'])), ('架构', esc(p['Architecture'])), ('文件大小', size), ('分类', esc(p['Section']))])
     deps = []
     for part in p.get('Depends', '').split(','):
         part = part.strip()
