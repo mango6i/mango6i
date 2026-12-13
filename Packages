@@ -303,9 +303,9 @@ MD5sum: c80ad5d3cbde99ae284d0127099ea9a7
 SHA1: 8fc779635de3f240e42f771e7795fc0cb209f300
 SHA256: 5874d57813970fa941068aca1cf07a2d47c0761df9ef015da11d4977d06099d1
 Section: 常用
-Description: 显示原生电池百分比，并调整电池边框及充电状态配色。原名：BatteryPercentX。
+Description: 显示系统电池电量百分比。
 Author: Netskao
-Name: BatteryPercentX 电量百分比-Rootless
+Name: BatteryPercentX电量百分比
 
 Package: netskao.bdwphooks
 Version: 1.1-7
@@ -415,9 +415,9 @@ MD5sum: 7db69ec8af2e3553ab3bdf161c7d71d0
 SHA1: 1ac5989d144a078b8e54aa9a769a7884f0cbcf5d
 SHA256: e3e2cce7c2363354366945b756b50877c3cea17aff28989de51496127c1990ce
 Section: 常用
-Description: 在控制中心添加关机、重启和重新载入界面等快捷操作。原名：CCPower。
+Description: 在控制中心添加关机、重启和注销等快捷操作。
 Author: Netskao
-Name: CCPower 控制中心增强-Rootless
+Name: CCPower控制中心增强
 
 Package: netskao.ccsim-rootless
 Version: 1.1-9
@@ -511,9 +511,9 @@ MD5sum: 2462a16668bce692cae56d8272835cc5
 SHA1: e39efa4b086b75aaabd3d87d717a83177cf13d6e
 SHA256: f9a95af91aa14281e2b4b6ef76e7e4bdee2a88994b8d5f96ea7192f4d12031ed
 Section: 常用
-Description: 在相册中添加彻底删除选项。请在操作前确认，删除后可能无法恢复。原名：DeletePhotosCompletely。
+Description: 在相册中添加彻底删除选项。彻底删除后无法从「最近删除」中恢复。
 Author: Netskao
-Name: DeletePhotosCompletely-Rootless
+Name: DeletePhotosCompletely
 
 Package: netskao.disablectnotifyui-rootless
 Version: 1.1-1
@@ -1619,11 +1619,11 @@ Author: Netskao
 Name: 小红书 NoAds-Rootless
 
 Package: com.ps.cconandoff
-Name: CC On & Off 关闭蓝牙|WiFi-Rootless
+Name: CC On & Off关闭蓝牙_WiFi
 Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 11.0)
 Conflicts: com.jakeashacks.realcc
 Architecture: iphoneos-arm64
-Description: 在控制中心彻底开启或关闭 Wi-Fi 和蓝牙。原名：CC On & Off。此为 PoomSmart 官方 Rootless 版，勿与其他源的同名改版叠装。
+Description: 从控制中心开启或完全关闭无线局域网和蓝牙。
 Maintainer: PoomSmart
 Author: PoomSmart
 Section: 常用
@@ -1638,7 +1638,7 @@ SHA256: 9bdcc2d78cfb71045dc3b24ab4079a20e3c5897f990377f6e657edf785ab26c2
 Package: com.opa334.altlist
 Name: AltList
 Depends: firmware (>=7.0)
-Description: 为插件的设置界面提供应用列表和选择功能。原名：AltList。此为 opa334 官方无根版。
+Description: 为其他插件的设置页提供应用列表和选择功能。
 Maintainer: opa334
 Author: opa334
 Section: 常用
@@ -1658,7 +1658,7 @@ Depends: mobilesubstrate, firmware (>=11.0)
 Provides: com.ioscreatix.silo
 Replaces: com.ioscreatix.silo
 Conflicts: com.ioscreatix.silo
-Description: 让第三方模块在控制中心显示。原名：CCSupport。本包为 ichitaso 的非官方测试版。包名和正式版相同，安装将替换已有的正式版。
+Description: 为控制中心提供模块支持。本源收录非官方无根测试版；与正式版包名相同，安装时会替换正式版。
 Maintainer: ichitaso <willfeeltips@gmail.com>
 Author: opa334
 Section: 常用
@@ -1673,8 +1673,8 @@ SHA1: e76d2e02eb489d12848c8d60a01d05b2e6daaf46
 MD5sum: 35fe7eaff483a95c51bf074378b229f6
 
 Package: com.82flex.noredirect
-Name: NoRedirect 禁止跳转
-Description: 限制指定应用自动跳转。原名：NoRedirect。Lessica 官方无根版。安装或卸载会重新载入相关系统服务，请勿与第三方同名改版叠装。
+Name: NoRedirect禁止跳转
+Description: 阻止选定应用自动跳转到浏览器、应用商店或其他应用。请勿与其他源的同名改版叠装。
 Maintainer: Lessica <82flex@gmail.com>
 Author: Lessica <82flex@gmail.com>
 Section: 常用
