@@ -71,11 +71,11 @@ ORDER = FEATURED + sorted((k for k in PACKAGES if k not in FEATURED),
 
 def metadata(slug):
     p = PACKAGES[slug]
+    if slug in FEATURES:
+        return {k: v for k, v in FEATURES[slug].items() if k != 'reference'}
     if p['Section'] == '旧版归档':
         return dict(title=p['Name'], category='archive',
                     summary=record_note(p), icon='Archive', color='slate')
-    if slug in FEATURES:
-        return FEATURES[slug]
     token = slug.split('.')[-1].removesuffix('-rootless')
     return dict(title=p['Name'], category=TOPIC.get(token, 'tools'),
                 summary=p['Description'].split('原名：')[0].strip(),
