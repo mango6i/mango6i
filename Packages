@@ -10,8 +10,10 @@ MD5sum: 4ad63b1574b14545eb616769559d6602
 SHA1: 20fbe6b618642ffdfa5e9c2f296fd8d043a6b185
 SHA256: 58edf217413ba83d4aee3c66c6251bcfa767f2a28c6a4b9c48a39fc0ed451b30
 Section: 常用
+Homepage: https://mango6i.github.io/mango6i/depictions/acreson.rootless.cj.goodwifi.html
 Author: julioverne
 Description: 显示已保存 Wi-Fi 密码并提供增强的 Wi-Fi 配置界面，已添加简体中文。
+Depiction: https://mango6i.github.io/mango6i/depictions/acreson.rootless.cj.goodwifi.html
 Name: GoodWiFi
 Sponsor: 搬运工
 Icon: https://chinesebuilding.club/pic/cydia.png
@@ -28,8 +30,10 @@ MD5sum: 730cc45f790d209ab60f0baae9e24c98
 SHA1: 1e1e51103dd78147fe1a622887ea476f031a8200
 SHA256: fdc887e2348c45ca8ff1e99dd8a49bd1b98043716a3832e511c35c64c39d97da
 Section: 常用
+Homepage: https://mango6i.github.io/mango6i/depictions/byg.iosios.net.batterypercent.rootless.html
 Author: Netskao
 Description: 启用系统原生电池百分比，并加深边框与充电时的电池颜色。
+Depiction: https://mango6i.github.io/mango6i/depictions/byg.iosios.net.batterypercent.rootless.html
 Name: BatteryPercentX电量百分比
 Sponsor: 搬运工
 Icon: https://chinesebuilding.club/pic/cydia.png
@@ -47,8 +51,10 @@ MD5sum: f4e27123d1538465a817f48d3e3b1318
 SHA1: 195aa81e7978b67eb528f9b76aaf8b66c8174168
 SHA256: 316fbb0f1073645c31e6c245d4c63453e0fdd247de3420b7149a6e4ace25476c
 Section: 常用
+Homepage: https://mango6i.github.io/mango6i/depictions/byg.iosios.net.crane-rootless.html
 Author: opa334
 Description: 为同一应用创建多个数据容器以实现多开；切换或删除容器会丢失容器内数据，请先备份。正版授权版。
+Depiction: https://mango6i.github.io/mango6i/depictions/byg.iosios.net.crane-rootless.html
 Name: Crane软件多开神器正版
 Sponsor: 搬运工
 Icon: https://chinesebuilding.club/pic/cydia.png
@@ -67,8 +73,10 @@ MD5sum: 2c3703489d47a3f9c15f84197bdfc482
 SHA1: 0ddfeefda9dbd90334445886350ad66fcfaf3861
 SHA256: 49bcf20bb3f23762a720872e9f816dfe09a02c2b7d600e79225e417fb8d46021
 Section: 常用
+Homepage: https://mango6i.github.io/mango6i/depictions/byg.iosios.net.icleanerpro.html
 Author: Ivano Bilenchi
 Description: iOS 系统垃圾清理与管理工具；会清理系统和应用数据，操作不可恢复，请先备份。第三方修改版会替换现有版本。
+Depiction: https://mango6i.github.io/mango6i/depictions/byg.iosios.net.icleanerpro.html
 Name: iCleaner Pro小扫把清理垃圾工具
 Sponsor: 搬运工
 Icon: https://chinesebuilding.club/pic/cydia.png
@@ -84,8 +92,10 @@ MD5sum: 692da635666e8fcbfd4025fef95071f4
 SHA1: 44306ab2972dcd0b8457f7d31e7034eff096136a
 SHA256: 96e392e01ac34bfe4abdb862918f6177be2c293ac960e354c4b85d6a6f40bef8
 Section: 常用
+Homepage: https://mango6i.github.io/mango6i/depictions/byg.iosios.net.lstimeseconds16.html
 Author: b4db1r3
 Description: 在锁屏时间中显示秒数，已汉化。
+Depiction: https://mango6i.github.io/mango6i/depictions/byg.iosios.net.lstimeseconds16.html
 Name: LSTimeSeconds时间显秒
 Sponsor: 搬运工
 Icon: https://chinesebuilding.club/pic/cydia.png
@@ -103,8 +113,10 @@ MD5sum: ea82e2660dbb4db5575a2cd39760198f
 SHA1: dab37149115b36b1df0330252ce36c3629d3627f
 SHA256: 11315222a42c6f7ac79c49281fd2532025a23d3ba3d994fc980d9aecaba45f8b
 Section: 常用
+Homepage: https://mango6i.github.io/mango6i/depictions/byg.iosios.net.noredirects.html
 Author: Lessica
 Description: 阻止指定应用跳转到 App Store、Safari 或其他应用；请勿与其他源的同名改版叠装，安装会替换现有版本。
+Depiction: https://mango6i.github.io/mango6i/depictions/byg.iosios.net.noredirects.html
 Name: NoRedirect禁止跳转
 Sponsor: 搬运工
 Icon: https://chinesebuilding.club/pic/cydia.png
@@ -120,8 +132,10 @@ MD5sum: 0052700f65cd2b194ef0cb9e7bf1369a
 SHA1: 265c71df18a559baebc1c6f52f3e8ddf50927ddb
 SHA256: f5d4dac67084b8b8c76013208855fd80b6883ceee65958b12d6be681194207c2
 Section: 常用
+Homepage: https://mango6i.github.io/mango6i/depictions/byg.iosios.net.tweaktool.html
 Author: 预言小猫
 Description: 面向 Dopamine 等无根越狱环境的一键备份与恢复工具，用于备份插件及其配置；2.0.0-beta 为测试版，操作前请备份数据。
+Depiction: https://mango6i.github.io/mango6i/depictions/byg.iosios.net.tweaktool.html
 Name: TweakTool插件备份
 Sponsor: 搬运工
 Icon: https://chinesebuilding.club/pic/cydia.png
@@ -154,7 +168,9 @@ MD5sum: 6b5be89f9f2e0abc46fa14bde18ac1f1
 SHA1: 3a187812a895ef94ade11e592857fe3f85eef64a
 SHA256: 597a2728df0ece241c499fe1161e9c95ab137a7b4ea2accbaf76c7e7a5250877
 Section: 常用
+Homepage: https://mango6i.github.io/mango6i/depictions/com.codex.fishingguest.html
 Description: 为八方游戏 5.2.3 提供常驻访客菜单与客户端广告控制；仅本地界面控制，不修改服务器、库存、支付或抓牌结果。可能替换现有版本。
+Depiction: https://mango6i.github.io/mango6i/depictions/com.codex.fishingguest.html
 Name: Fishing Guest Client Controls (Personal)
 
 Package: com.cydiabc.appdata-rootless
@@ -169,8 +185,10 @@ MD5sum: 9fc71a74d71be3716e32ddbd5b4f2344
 SHA1: e4983515276ff44d96e86974f6cafdaeeeddceea
 SHA256: c16c4b6723d2b4736b3f5a78b9fa95249497cbb3ca0764d913f4751ed75ef945
 Section: 常用
+Homepage: https://mango6i.github.io/mango6i/depictions/com.cydiabc.appdata-rootless.html
 Author: Fouad Raheb
 Description: 从主屏幕图标快捷菜单查看和管理应用数据，已汉化；重置数据或卸载应用会清除对应数据，请先备份。
+Depiction: https://mango6i.github.io/mango6i/depictions/com.cydiabc.appdata-rootless.html
 Name: AppData应用数据
 A12: 1
 Sponsor: Ai-小苹果™
@@ -190,8 +208,10 @@ MD5sum: 9739292f94dd6c94bfc9f0ee1823785c
 SHA1: 820f87593b20be6c57ec957fbff8cb750da5cefe
 SHA256: 6be00aec5faa7303f5bc1fa5d594e938a7512a93c882860b50646d4051918e63
 Section: 常用
+Homepage: https://mango6i.github.io/mango6i/depictions/com.cydiabc.appsyncunified-rootless.html
 Author: Karen/あけみ, Linus Yang
 Description: 关闭应用签名校验以安装未签名应用；会替换现有 AppSync 同类版本，安装来源不明应用存在安全风险。
+Depiction: https://mango6i.github.io/mango6i/depictions/com.cydiabc.appsyncunified-rootless.html
 Name: AppSync Unified关闭签名
 A12: 1
 Sponsor: Karen/あけみ, Linus Yang
@@ -211,8 +231,10 @@ MD5sum: f0a3e1ae25a959af828879a6e2c4b859
 SHA1: 39743dd8e07b5313e0edd3ef2e4d241902f612f7
 SHA256: 46a2be39dc7e264cecf7cc284a496d0af4a0fa60d3eec073cbc8af602e3f6833
 Section: 常用
+Homepage: https://mango6i.github.io/mango6i/depictions/com.cydiabc.cconandoff-rootless.html
 Author: PoomSmart
 Description: 在控制中心真正开启或关闭 Wi-Fi 与蓝牙，安装后需注销生效。
+Depiction: https://mango6i.github.io/mango6i/depictions/com.cydiabc.cconandoff-rootless.html
 Name: CC On & Off关闭蓝牙_WiFi
 A12: 1
 Sponsor: Ai-小苹果™
@@ -231,8 +253,10 @@ MD5sum: b3d3618f2b732430c445b193888cd642
 SHA1: c09a0643671eb9f4a18a592cc82a2bb66a7bd7e1
 SHA256: 95c0c86da5e9541204feb35799530b52c801d5603d85d5f64a97390058581909
 Section: 常用
+Homepage: https://mango6i.github.io/mango6i/depictions/com.cydiabc.ccpower-rootless.html
 Author: Netskao
 Description: 在控制中心添加关机、重启、注销、软重启、安全模式和重建桌面图标等快捷操作。
+Depiction: https://mango6i.github.io/mango6i/depictions/com.cydiabc.ccpower-rootless.html
 Name: CCPower控制中心增强
 A12: 1
 Sponsor: Ai-小苹果™
@@ -251,8 +275,10 @@ MD5sum: 12c5ecff9b9343f37f57f942d6283306
 SHA1: d3093178aa3ec0b32263e844fba31e3690a011b6
 SHA256: 534ebef482c84bf24e46ef9e49766fe5bd1faba19124fdb28c495e319b7e10ab
 Section: 常用
+Homepage: https://mango6i.github.io/mango6i/depictions/com.dao.satella.html
 Author: Paisseon
 Description: 应用内购买旁路工具，已包含简体中文包；会替换现有版本，且可能违反应用服务条款。
+Depiction: https://mango6i.github.io/mango6i/depictions/com.dao.satella.html
 Name: Satella 中文版(rootless)
 Sileodepiction: https://xiangfeidexiaohuo.github.io/sileodepiction/satella/js.json
 
@@ -287,11 +313,11 @@ MD5sum: 2f5e5a9b7713195860b34706c430df3e
 SHA1: 019e88438fa8fdd59da1d49a8837b6bcd1ffc530
 SHA256: 5665486267bf2d805f27e5f8e1652acb36fff3cc28a36053e6d5d50b83121e56
 Section: 常用
-Homepage: http://moreinfo.thebigboss.org/moreinfo/depiction.php?file=altlistDp
+Homepage: https://mango6i.github.io/mango6i/depictions/com.opa334.altlist.html
 Author: opa334 <opa334@protonmail.com>
 Description: 为其他插件的设置页提供应用列表与选择器。
+Depiction: https://mango6i.github.io/mango6i/depictions/com.opa334.altlist.html
 Name: AltList
-Depiction: http://moreinfo.thebigboss.org/moreinfo/depiction.php?file=altlistDp
 Sponsor: thebigboss.org <http://thebigboss.org>
 dev: opa334
 Tag: purpose::library
@@ -311,10 +337,11 @@ MD5sum: 3d9a5aa55ec3dfd4604e35917eb1618b
 SHA1: 337fa7793c37ad3a2928f39c9693e744e24dede7
 SHA256: 5aa6fd7a8aaf4edf5af348ffde118506f57b69a8355fc69003fabe199d65389f
 Section: 常用
+Homepage: https://mango6i.github.io/mango6i/depictions/com.opa334.ccsupport.html
 Author: opa334
 Description: 为控制中心模块提供支持的依赖；本包为非官方测试版，与正式版包名相同，安装会替换正式版。
+Depiction: https://mango6i.github.io/mango6i/depictions/com.opa334.ccsupport.html
 Name: CCSupport
-Depiction: https://cydia.ichitaso.com/depiction/ccsupport.html
 SileoDepiction: https://cydia.ichitaso.com/depiction/ccsupport.json
 Icon: https://cydia.ichitaso.com/depiction/ccsupport/icon.png
 
@@ -331,11 +358,11 @@ MD5sum: ce3bd6deaa37de29af78a82884defacd
 SHA1: 1966b07a357cfc4034fce34ec669fb898d4a87a7
 SHA256: deb0a9246a0983d9be27fa87c181410816f9cea020dfcdbfd71acf97c4161efa
 Section: 常用
-Homepage: http://moreinfo.thebigboss.org/moreinfo/depiction.php?file=libsandyDp
+Homepage: https://mango6i.github.io/mango6i/depictions/com.opa334.libsandy.html
 Author: opa334 <opa334@protonmail.com>
 Description: 提供在越狱环境中安全管理沙盒扩展的依赖库。
+Depiction: https://mango6i.github.io/mango6i/depictions/com.opa334.libsandy.html
 Name: libSandy
-Depiction: http://moreinfo.thebigboss.org/moreinfo/depiction.php?file=libsandyDp
 Sponsor: thebigboss.org <http://thebigboss.org>
 dev: opa334
 Tag: purpose::extension, role::developer
@@ -351,11 +378,11 @@ MD5sum: 6441d45f473f30c4d2baf7060dc51a62
 SHA1: 03a1ff20c0f1b95d59e60b89790c10f38ac3e7be
 SHA256: 8670181c5aca0edab630d2061df8d8978533bd47efc33d72f13714aef767b6e7
 Section: 常用
-Homepage: http://moreinfo.thebigboss.org/moreinfo/depiction.php?file=libundirectDp
+Homepage: https://mango6i.github.io/mango6i/depictions/com.opa334.libundirect.html
 Author: opa334 <opa334@protonmail.com>
 Description: 用于 objc_direct 方法的补丁查找与重绑定依赖库。
+Depiction: https://mango6i.github.io/mango6i/depictions/com.opa334.libundirect.html
 Name: libundirect
-Depiction: http://moreinfo.thebigboss.org/moreinfo/depiction.php?file=libundirectDp
 Sponsor: thebigboss.org <http://thebigboss.org>
 dev: opa334
 Tag: purpose::library
@@ -871,8 +898,10 @@ MD5sum: 53fb86d741f6338334b9289fe0131a06
 SHA1: 63f1b3c73db45887d78a8b3e34ace7711d33f18c
 SHA256: 4e6c36382b306751850127c4724b27f677baa7eb7e05078aa0709037b3bc914f
 Section: 常用
+Homepage: https://mango6i.github.io/mango6i/depictions/netskao.deletephotoscompletely-rootless.html
 Author: Netskao
 Description: 在相册中添加彻底删除选项；彻底删除后无法从「最近删除」恢复。
+Depiction: https://mango6i.github.io/mango6i/depictions/netskao.deletephotoscompletely-rootless.html
 Name: DeletePhotosCompletely
 
 Package: netskao.disablectnotifyui-rootless
@@ -2007,12 +2036,12 @@ MD5sum: 2004d6f18d90ec6dcf8a8783d8d6cc50
 SHA1: 26da915684a85a81d23b8149d3bd964afb47504a
 SHA256: 155416f52d08780e5ae116c00849ec831b8d6c42bfaacae62ef9d7040d01a178
 Section: 常用
-Homepage: http://moreinfo.thebigboss.org/moreinfo/depiction.php?file=preferenceloader2Data
+Homepage: https://mango6i.github.io/mango6i/depictions/preferenceloader.html
 Author: Dhinak G <dhinak@dhinak.net>
 Description: 在系统「设置」中加载其他插件的设置页。
+Depiction: https://mango6i.github.io/mango6i/depictions/preferenceloader.html
 Name: PreferenceLoader
 dev: dhinakg
-Depiction: http://moreinfo.thebigboss.org/moreinfo/depiction.php?file=preferenceloader2Data
 Tag: role::hacker, purpose::library
 
 Package: re.frida.server
@@ -2027,8 +2056,9 @@ MD5sum: 415b008ab6562d3dae35da821ff70f97
 SHA1: 5446a7169d0e8109e949997176370b6abaf59ae3
 SHA256: 5725b93269be5613d855745854b3b8c16bb188040722c98563ba9b4eaf939afa
 Section: 常用
-Homepage: https://frida.re/
+Homepage: https://mango6i.github.io/mango6i/depictions/re.frida.server.html
 Author: Frida Developers <oleavr@nowsecure.com>
 Description: 用于在自己的设备和应用上观察、调试与重新编排运行行为；可能替换现有 Frida 版本。
+Depiction: https://mango6i.github.io/mango6i/depictions/re.frida.server.html
 Name: Frida
 Priority: optional
