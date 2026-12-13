@@ -1,0 +1,143 @@
+"""Offline UI regression: run from repository root after python _web/build.py.
+Requires Playwright and Chromium; no production network or package installation.
+"""
+from pathlib import Path
+from urllib.parse import urlsplit, unquote
+import mimetypes
+import json
+import os
+from playwright.sync_api import sync_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[1]
+ORIGIN = 'https://fruit.invalid'
+HOME = ORIGIN + '/mango6i/'
+ROWS = [dict(line.split(': ', 1) for line in row.splitlines() if ': ' in line and not line.startswith(' '))
+        for row in (ROOT / 'Packages').read_text().strip().split('\n\n')]
+PICKS = list(json.loads((ROOT / '_web/details.json').read_text()))
+EXPECTED = {
+    'all': 79, 'display': 15, 'control': 12, 'clean': 3, 'apps': 20,
+    'network': 3, 'backup': 1, 'tools': 11, 'archive': 14,
+}
+SITE = {'index.html', 'catalog.html'}
+for folder in ('assets', 'depictions'):
+    SITE.update(p.relative_to(ROOT).as_posix() for p in (ROOT / folder).rglob('*')
+                if p.suffix in {'.css', '.html', '.js', '.webp', '.jpg', '.svg', '.png'})
+
+
+def serve(route):
+    url = urlsplit(route.request.url)
+    path = unquote(url.path).removeprefix('/mango6i/') or 'index.html'
+    if url.scheme != 'https' or url.netloc != 'fruit.invalid' or path not in SITE:
+        return route.abort()
+    route.fulfill(status=200, path=str(ROOT / path), content_type=mimetypes.guess_type(path)[0])
+
+
+def audit(browser, width, height):
+    ctx = browser.new_context(viewport={'width': width, 'height': height},
+                              reduced_motion='reduce', service_workers='block')
+    ctx.route('**/*', serve)
+    page = ctx.new_page()
+    page.set_default_timeout(4000)
+    errors = []
+    page.on('pageerror', lambda e: errors.append(str(e)))
+    page.goto(HOME)
+    cards = page.locator('.card[data-item]')
+    shown = page.locator('.card[data-item]:visible')
+    buttons = page.locator('[data-category]')
+    query = page.locator('#q')
+    assert not page.locator('#all-link').count()
+    assert len(ROWS) == len({row['Package'] for row in ROWS}) == cards.count() == EXPECTED['all']
+    ids = cards.evaluate_all("items => items.map(el => el.dataset.search.split(' ').pop())")
+    assert ids[:len(PICKS)] == PICKS
+    assert sorted(ids) == sorted(row['Package'] for row in ROWS)
+    archives = [row['Package'] for row in ROWS if row['Section'] == '旧版归档']
+    assert set(ids[-len(archives):]) == set(archives)
+    assert buttons.evaluate_all("items => items.map(el => el.dataset.category)") == list(EXPECTED)
+    assert not page.locator('.reference a, a.reference').count()
+    assert float(page.locator('footer p').evaluate("p=>parseFloat(getComputedStyle(p).fontSize)")) >= 16
+    for category, expected in EXPECTED.items():
+        query.fill('unlikely-no-results-9999')
+        expect(shown).to_have_count(0)
+        b = page.locator(f'[data-category="{category}"]')
+        b.click()
+        expect(query).to_have_value('')
+        expect(shown).to_have_count(expected)
+        expect(page.locator('#count')).to_have_text(str(expected))
+        expect(b).to_have_attribute('aria-pressed', 'true')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        assert shown.first.bounding_box()['y'] < height
+        b.click()
+        expect(shown).to_have_count(len(ROWS))
+    page.locator('[data-category="apps"]').click()
+    page.locator('[data-view="list"]').click()
+    link = page.locator('a.card:visible').last
+    link.scroll_into_view_if_needed()
+    page.wait_for_timeout(60)
+    saved_y = page.evaluate('scrollY')
+    assert saved_y > 0
+    link.click()
+    expect(page.locator('article.product h1')).to_be_visible()
+    assert not page.locator('.upstream').count()
+    urls = page.locator('a[href^="http"]').evaluate_all('items => items.map(a => a.getAttribute("href"))')
+    assert {url for url in urls if not url.startswith(HOME)} == {'https://github.com/mango6i/mango6i', 'https://mango6i.github.io/mango6i/'}, urls
+    page.locator('#back').click()
+    expect(shown).to_have_count(EXPECTED['apps'])
+    expect(page.locator('[data-view="list"]')).to_have_attribute('aria-pressed','true')
+    page.wait_for_function('y => Math.abs(y - scrollY) <= 2', arg=saved_y)
+    assert page.evaluate('document.activeElement.matches("a.card")')
+    query.fill('AppData')
+    expect(shown).to_have_count(2)
+    page.locator('a.card:visible').first.click()
+    expect(page.locator('article.product h1')).to_be_visible()
+    page.go_back()
+    expect(shown).to_have_count(2)
+    expect(query).to_have_value('AppData')
+    expect(page.locator('[data-category="apps"]')).to_have_attribute('aria-pressed','true')
+    page.locator('[data-category="tools"]').click()
+    expect(query).to_have_value('')
+    expect(shown).to_have_count(EXPECTED['tools'])
+    page.locator('a.card[href$="com.opa334.altlist.html"]').click()
+    expect(page.locator('.strip img')).to_have_count(5)
+    page.locator('.strip a').first.click()
+    page.wait_for_function("document.querySelector('#viewer img').naturalWidth > 0")
+    expect(page.locator('#viewer')).to_be_visible()
+    page.locator('#viewer .next').click()
+    expect(page.locator('.position')).to_have_text('2 / 5')
+    page.go_back()
+    expect(page.locator('#viewer')).not_to_be_visible()
+    page.locator('#back').click()
+    expect(shown).to_have_count(EXPECTED['tools'])
+    page.goto(HOME + 'catalog.html?q=NoRedirect')
+    expect(page.locator('.record:visible')).to_have_count(1)
+    page.locator('[data-category="common"]').click()
+    expect(page.locator('.record:visible')).to_have_count(21)
+    page.locator('a.record:visible').first.click()
+    expect(page.locator('article.product h1')).to_be_visible()
+    page.locator('#back').click()
+    expect(page.locator('.record:visible')).to_have_count(21)
+    page.locator('[data-category="common"]').click()
+    expect(page.locator('.record:visible')).to_have_count(len(ROWS))
+    page.locator('[data-category="archive"]').click()
+    expect(page.locator('.record:visible')).to_have_count(len(archives))
+    if width == 390:
+        page.goto(HOME)
+        targets = page.locator('a.card').evaluate_all("links => links.map(a => a.href)")
+        assert len(set(targets)) == len(targets)
+        for target in targets:
+            page.goto(target)
+            expect(page.locator('article.product h1')).to_be_visible()
+            assert not page.locator('.upstream').count()
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), target
+        print(f'PASS {len(targets)} detail targets')
+    assert not errors, errors
+    print(f'PASS {width}x{height}: {len(ids)} records, {len(EXPECTED)} filters, search, toggle, scroll/back, gallery, catalog',flush=True)
+    ctx.close()
+
+
+with sync_playwright() as driver:
+    browser = driver.chromium.launch(executable_path=os.getenv('CHROMIUM_BIN') or None)
+    try:
+        for width, height in ((390, 844), (1366, 768), (320, 640)):
+            audit(browser, width, height)
+    finally:
+        browser.close()

@@ -169,7 +169,6 @@ function initLibrary() {
   const filters = $$('[data-category]');
   const views = $$('[data-view]');
   const grid = $('#grid');
-  const more = $('#all-link');
   const params = new URL(location.href).searchParams;
   let category = filters.find(b => b.dataset.category === params.get('cat'))?.dataset.category || 'all';
   input.value = (params.get('q') || '').slice(0, input.maxLength);
@@ -193,12 +192,6 @@ function initLibrary() {
     $('#empty').hidden = count > 0;
     for (const group of $$('.records,.archive')) {
       group.hidden = !group.querySelector('[data-item]:not([hidden])');
-    }
-    if (more) {
-      const target = new URL('./catalog.html', location.href);
-      if (query) target.searchParams.set('q', query);
-      more.href = target.href;
-      $('span', more).textContent = query ? '在完整目录中搜索' : more.dataset.default;
     }
     if (save) {
       const url = new URL(location.href);
@@ -233,11 +226,13 @@ function initLibrary() {
       history.replaceState({...history.state, view, position: null}, '');
     }));
   }
-  if (more) more.dataset.default = $('span', more).textContent;
   filters.forEach(b => b.addEventListener('click', () => {
-    category = b.dataset.category;
+    category = category === b.dataset.category ? 'all' : b.dataset.category;
+    input.value = '';
     update();
     revealFilter(true);
+    // A category tap starts a fresh result set; keep the controls on screen.
+    $('#plugins').scrollIntoView({block: 'start', behavior: 'auto'});
   }));
   input.addEventListener('input', () => update());
   input.addEventListener('keydown', event => {
@@ -262,20 +257,21 @@ function initLibrary() {
   revealFilter(false);
 }
 
-// Preserve the exact listing (including expanded entries) when returning from a detail.
+// Preserve the exact listing (including its keyboard focus) when returning from a detail.
 function initNavigation() {
   const listing = $('#plugins');
   const back = $('#back');
   if (listing) {
-    const records = $$('details.record');
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     const saved = history.state?.position;
     if (saved) {
-      saved.expanded.forEach(i => { if (records[i]) records[i].open = true; });
       $('.filters').scrollLeft = saved.filters;
     }
     window.addEventListener('pageshow', () => {
       const position = history.state?.position;
       if (position && !history.state?.dialog) {
+        const target = $$('a[data-item]').find(a => a.getAttribute('href') === position.focus);
+        target?.focus({preventScroll: true});
         window.scrollTo(0, position.y);
         $('.filters').scrollLeft = position.filters;
       }
@@ -288,7 +284,7 @@ function initNavigation() {
       const position = {
         y: window.scrollY,
         filters: $('.filters').scrollLeft,
-        expanded: records.map((d, i) => d.open ? i : -1).filter(i => i >= 0)
+        focus: link.getAttribute('href')
       };
       const view = $('[data-view][aria-pressed=true]')?.dataset.view;
       history.replaceState({...history.state, position, view}, '');
@@ -322,7 +318,7 @@ function initNavigation() {
     });
   }
   const label = back.pathname.endsWith('catalog.html') ? '返回插件目录' :
-    (document.body.classList.contains('detail') ? '返回常用插件' : '返回首页');
+    (document.body.classList.contains('detail') ? '返回插件列表' : '返回首页');
   back.title = label;
   back.setAttribute('aria-label', label);
 }

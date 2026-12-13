@@ -3,7 +3,6 @@ from html import escape as esc
 from pathlib import Path
 import json
 import re
-from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = 'https://mango6i.github.io/mango6i/'
@@ -13,7 +12,8 @@ CATEGORIES = {
     'all': ('全部', 'Squares'), 'display': ('锁屏与状态栏', 'LockKeyhole'),
     'control': ('控制中心', 'SlidersHorizontal'), 'clean': ('相册与清理', 'Images'),
     'apps': ('应用与数据', 'Layers'), 'network': ('网络与连接', 'Wifi'),
-    'backup': ('备份与恢复', 'DatabaseBackup'), 'tools': ('调试与依赖', 'Wrench')
+    'backup': ('备份与恢复', 'DatabaseBackup'), 'tools': ('调试与依赖', 'Wrench'),
+    'archive': ('旧版归档', 'Archive')
 }
 SECTIONS = {
     'all': ('全部', 'Squares'), 'common': ('常用', 'Package'),
@@ -45,7 +45,67 @@ def packages():
 
 
 PACKAGES = packages()
-FEATURED = [p for p in FEATURES if p in PACKAGES and PACKAGES[p]['Section'] != '旧版归档']
+# The first 20 cards retain the editor's order. Topic filters also cover the
+# rest of the APT inventory; sections in catalog.html still match Sileo.
+TOPICS = {
+    'display': 'autofaceunlock barbatteryinfo batterypercentx dndbannerpypass hideallbar '
+               'hidescreenshotpreview perfectgrabber perfectstatusbar perfectxtime '
+               'pullclearnc qqnotiavatar smallbanners wechatnotiavatar',
+    'control': 'alipayscan ccbadgeclear cccellularrate ccpower ccsim ccswitchdata '
+               'quantumultxlauncher tinyccmodules wechatscan',
+    'clean': 'disableshuttersound',
+    'apps': 'actionbarreborn appdata autoclosefolder awemepurification bdwphooks '
+            'blblnoads classickeyboardxs disablepastetips killapps mgtvnoads '
+            'noteswordcount pulloverpro storeswitchaccounts wcpureextension weibonoads',
+    'network': '3dnetworkfixer disablectnotifyui',
+    'tools': 'flexlist lookinloader mterminal openssh showtouch',
+}
+TOPIC = {key: group for group, keys in TOPICS.items() for key in keys.split()}
+# Only give manually reviewed entries a full detail page. New IDs are
+# reference-only unless an editor explicitly approves them.
+DETAIL_IDS = {
+    'com.officialscheduler.mterminal-rootless', 'openssh',
+    'netskao.3dnetworkfixer-rootless', 'netskao.actionbarreborn',
+    'netskao.alipayscan-rootless', 'netskao.appdata-rootless',
+    'netskao.autoclosefolder', 'netskao.autofaceunlock-rootless',
+    'netskao.awemepurification-rootless', 'netskao.barbatteryinfo',
+    'netskao.batterypercentx', 'netskao.ccbadgeclear-rootless',
+    'netskao.cccellularrate-rootless', 'netskao.ccpower', 'netskao.ccsim-rootless',
+    'netskao.ccswitchdata-rootless', 'netskao.classickeyboardxs-rootless',
+    'netskao.disablectnotifyui-rootless', 'netskao.disablepastetips-rootless',
+    'netskao.disableshuttersound', 'netskao.dndbannerpypass', 'netskao.hideallbar-rootless',
+    'netskao.hidescreenshotpreview-rootless', 'netskao.killapps-rootless',
+    'netskao.noteswordcount', 'netskao.perfectgrabber-rootless', 'netskao.perfectstatusbar',
+    'netskao.perfectxtime-rootless', 'netskao.pullclearnc-rootless',
+    'netskao.pulloverpro', 'netskao.qqnotiavatar', 'netskao.quantumultxlauncher-rootless',
+    'netskao.showtouch-rootless', 'netskao.smallbanners-rootless',
+    'netskao.storeswitchaccounts-rootless', 'netskao.tinyccmodules-rootless',
+    'netskao.wcpureextension-rootless', 'netskao.wechatnotiavatar', 'netskao.wechatscan-rootless',
+}
+FEATURED = [k for k in FEATURES if k in PACKAGES and PACKAGES[k]['Section'] != '旧版归档']
+ORDER = FEATURED + sorted((k for k in PACKAGES if k not in FEATURED),
+                          key=lambda k: (PACKAGES[k]['Section'] == '旧版归档',
+                                         PACKAGES[k]['Name'].casefold(), k))
+
+
+def metadata(slug):
+    p = PACKAGES[slug]
+    if p['Section'] == '旧版归档':
+        return dict(title=p['Name'], category='archive', reference=True,
+                    icon='Archive', color='slate')
+    if slug in FEATURES:
+        return FEATURES[slug]
+    token = slug.split('.')[-1].removesuffix('-rootless')
+    return dict(title=p['Name'], category=TOPIC.get(token, 'tools'),
+                summary=p['Description'].split('原名：')[0].strip(),
+                reference=slug not in DETAIL_IDS,
+                **catalog_icon(slug, SECTION_IDS[p['Section']]))
+
+
+def record_note(p):
+    if p['Section'] == '旧版归档':
+        return '旧版归档，仅保留版本记录。兼容性未经核验。'
+    return '仅供查阅。此条目暂不提供详情或下载。'
 ARCHIVED = sum(p['Section'] == '旧版归档' for p in PACKAGES.values())
 
 
@@ -148,8 +208,8 @@ def hero():
 
 def library(catalog=False):
     categories = SECTIONS if catalog else CATEGORIES
-    total = len(PACKAGES) if catalog else len(FEATURED)
-    title = '插件目录' if catalog else '常用插件'
+    total = len(PACKAGES)
+    title = '插件目录' if catalog else '全部插件'
     tag = 'h1' if catalog else 'h2'
     filters = []
     for key, (text, symbol) in categories.items():
@@ -176,17 +236,24 @@ def library(catalog=False):
 
 
 def card(slug):
-    p, item = PACKAGES[slug], FEATURES[slug]
+    p, item = PACKAGES[slug], metadata(slug)
     category = item['category']
-    return f'''        <a class="card" data-item data-cat="{category}" data-search="{esc(p['Name'])} {slug}" href="./depictions/{slug}.html">
-          {tile(item)}
+    readonly = item.get('reference', False)
+    tag = 'article' if readonly else 'a'
+    href = '' if readonly else f' href="./depictions/{slug}.html"'
+    marker = ' reference' if readonly else ''
+    summary = record_note(p) if readonly else item['summary']
+    arrow = '' if readonly else icon('ChevronRight')
+    picture = {'color': 'slate', 'icon': 'Archive'} if readonly else item
+    return f'''        <{tag} class="card{marker}" data-item data-cat="{category}" data-search="{esc(p['Name'])} {slug}"{href}>
+          {tile(picture)}
           <div class="card-title">
             <h3>{esc(item['title'])}</h3>
-            <div class="version"><span>{esc(p['Version'])}</span><span>{CATEGORIES[category][0]}</span></div>
+            <div class="version"><span>{esc(p['Version'])}</span><span>{CATEGORIES[category][0]}</span>{'<span>仅记录</span>' if readonly else ''}</div>
           </div>
-          <p>{esc(item['summary'])}</p>
-          {icon('ChevronRight')}
-        </a>'''
+          <p>{esc(summary)}</p>
+          {arrow}
+        </{tag}>'''
 
 
 def empty():
@@ -197,7 +264,7 @@ def empty():
 
 
 def home():
-    cards = '\n'.join(map(card, FEATURED))
+    cards = '\n'.join(map(card, ORDER))
     body = f'''{hero()}
     <section id="plugins" aria-labelledby="library-title">
 {library()}
@@ -205,10 +272,9 @@ def home():
 {cards}
       </div>
 {empty()}
-      <a class="more" id="all-link" href="./catalog.html"><span>查看全部 {len(PACKAGES)} 个插件</span>{icon('ArrowRight')}</a>
     </section>'''
     page('index.html', 'home', '果果源 · Rootless 插件源',
-         '适用于 iOS 15+ 的 Rootless 插件源。搜索常用插件，查看中文说明、版本、依赖和截图，或添加到 Sileo。', body)
+         '适用于 iOS 15+ 的 Rootless 插件源。浏览全部插件，查看中文说明、版本、依赖和截图，或添加到 Sileo。', body)
 
 
 def info(p, root):
@@ -266,20 +332,19 @@ def catalog_icon(slug, key):
 
 def catalog_entry(p):
     slug = p['Package']
-    is_main = slug in FEATURED
     section = p['Section']
     key = SECTION_IDS[section]
-    item = FEATURES[slug] if is_main else catalog_icon(slug, key)
+    item = metadata(slug)
     name = esc(p['Name'])
     content = (f'{tile(item)}<span class="record-name"><strong>{name}</strong><code>{slug}</code></span>'
                f'<span class="section-name">{section}</span><span class="record-version">{esc(p["Version"])}</span>')
     attrs = f'class="record" data-item data-cat="{key}" data-search="{slug} {name}"'
-    if is_main:
+    if not item.get("reference"):
         return f'        <a {attrs} href="./depictions/{slug}.html">{content}{icon("ChevronRight")}</a>'
-    return f'''        <details {attrs}>
-          <summary>{content}{icon('ChevronDown')}</summary>
-          <div class="record-body"><p>{esc(p['Description'])}</p>{info(p, './')}</div>
-        </details>'''
+    return f'''        <article {attrs}>
+          <div class="record-heading">{content}</div>
+          <div class="record-body"><p>{record_note(p)}</p></div>
+        </article>'''
 
 
 def catalog():
@@ -330,21 +395,20 @@ def gallery(item):
 
 
 def detail(slug, path=None):
-    item, p = FEATURES[slug], PACKAGES[slug]
+    item, p = metadata(slug), PACKAGES[slug]
     desc, name, version = map(esc, (p['Description'], p['Name'], p['Version']))
     title = esc(item['title'])
     category = CATEGORIES[item['category']][0]
     i = lambda name: icon(name, '../')
-    upstream = ''
-    if 'upstream' in item:
-        url = urlsplit(item['source'])
-        if url.scheme != 'https' or not url.hostname:
-            raise ValueError(item['source'])
-        upstream = f'''          <section class="upstream">
-            <h2>上游原文</h2>
-            <p lang="zh-CN">{esc(item["upstream"])}</p>
-            <a href="{esc(item["source"])}" target="_blank" rel="noopener noreferrer">{esc(url.hostname)}{i('ArrowUpRight')}</a>
-          </section>'''
+    # Keep old bookmarks working without publishing unreviewed material.
+    if item.get('reference'):
+        body = f'''    <article class="reading">
+      <h1>{title}</h1>
+      <p>{record_note(p)}</p>
+    </article>'''
+        page('depictions/' + slug + '.html', 'detail', name + ' · 果果源', record_note(p), body)
+        return
+    note = f'<p>{esc(item["note"])}</p>' if item.get('note') else ''
     full_name = f'<p class="full-name">{name}</p>' if title != name else ''
     body = f'''    <article class="product">
       <div class="product-header">
@@ -360,9 +424,9 @@ def detail(slug, path=None):
           <section>
             <h2>插件说明</h2>
             <p>{desc}</p>
+            {note}
           </section>
 {gallery(item)}
-{upstream}
         </div>
         <aside>
           <h2>软件包信息</h2>
@@ -377,10 +441,12 @@ def detail(slug, path=None):
 if __name__ == '__main__':
     home()
     catalog()
-    for slug in FEATURED:
-        detail(slug)
+    for slug in ORDER:
+        if slug in FEATURES or not metadata(slug).get("reference"):
+            detail(slug)
     # Keep a bookmarked URL that predates the current package identifier.
     legacy = 'netskao.deletephotoscompletely-rootless'
     if legacy in FEATURED:
         detail(legacy, 'deletephotoscompletely-rootless.html')
-    print(f'{len(FEATURED)} depictions, {len(PACKAGES)} packages, {ARCHIVED} archived')
+    linked = sum(not metadata(k).get('reference') for k in ORDER)
+    print(f'{linked} details, {len(PACKAGES)} packages, {ARCHIVED} archived')
