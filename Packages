@@ -415,7 +415,7 @@ SHA1: 0f72fdf71c5bdd08833ef4f5d137833242a6f45e
 SHA256: 0f0c1561c9edd15d3f6ab47bd901416a0a9d17853cb746b2e3974f175eedce01
 Section: 旧版归档
 Author: Netskao
-Description: 包含运动数据修改。仅保留旧索引记录，未重新核验安全性或兼容性，不推荐安装。
+Description: 支付宝去除底部理财选项(理财是不可能理财的, 只有收收钱勉强维持生活), 固定每天10w步
 Name: 支付宝 Hooks-Rootless
 
 Package: netskao.alipayscan-rootless
@@ -449,7 +449,7 @@ SHA256: 8b927777173563c1e059ef69b07db435bf721202ffe3030ca22331cf26d215e5
 Section: 旧版归档
 Homepage: https://netskao.lanzoui.com/i4OWGvh9j9a
 Author: Netskao
-Description: 涉及签名流程修改。仅保留旧索引记录，未重新核验安全性或兼容性，不推荐安装。
+Description: AltStorePatch，无需连接一次电脑和无需手动修改ALTDeviceID即可正常使用AltStore签名 1.点击更多信息安装AltStore主程序，或者自己随便哪里安装AltStore主程序 2.安装本AltStorePatch，源https://repo.initnil.com 3.安装守护AltDaemon，源https://chariz.com/ 4.注销手机，然后进入AltStore直接正常使用吧 很惭愧做了一点微小的工作
 Name: AltStorePatch
 
 Package: netskao.appdata-rootless
@@ -755,7 +755,7 @@ SHA1: 149b3bef4a959d5101355716c9651ce100902070
 SHA256: a6a460266b8928ab927bf44a3abaf54c0672d138b0b8dd42beed2635c4b28938
 Section: 旧版归档
 Author: Netskao
-Description: 涉及地区限制修改。仅保留旧索引记录，未重新核验安全性或兼容性，不推荐安装。
+Description: 解除国区账号无法下载国区AppSrore内已下架或者未上架国区的对应TestFlight应用
 Name: DisableTestFlightBlock-Rootless
 
 Package: netskao.dndbannerpypass
@@ -788,7 +788,7 @@ SHA256: c88951669408509bd2b3d324c72f93baad62229f227c02279c9a85d8621c97a0
 Section: 旧版归档
 Homepage: https://tigisoftware.com/cydia/
 Author: Netskao
-Description: 涉及授权修改。仅保留旧索引记录，未重新核验安全性或兼容性，不推荐安装。
+Description: Filza 解锁全部功能，主程序请从官方源安装。
 Name: Filza Crack-Rootless
 
 Package: netskao.flexlist-rootless
@@ -852,7 +852,7 @@ SHA1: 1ce4c709a7a58bd2ce3dd60ba4e150232435397d
 SHA256: 0698f832635fc9f440e36ffa249758a243d2ed5e0a36fd0431ef4e0e564f17af
 Section: 旧版归档
 Author: Netskao
-Description: 涉及会员授权修改。仅保留旧索引记录，未重新核验安全性或兼容性，不推荐安装。
+Description: 很皮语音包Hooks, 解锁VIP语音包, 去除所有广告, 增加长按语音下载
 Name: 很皮语音包 Hooks-Rootless
 
 Package: netskao.imgplaycrack-rootless
@@ -868,7 +868,7 @@ SHA1: 303f5cf6f86548b2fd6b895df3aacede2e78419f
 SHA256: fa9ad6b08cdde1d39e3b718ffbada28afef824b72167494904df802d99416a42
 Section: 旧版归档
 Author: Netskao
-Description: 涉及授权修改。仅保留旧索引记录，未重新核验安全性或兼容性，不推荐安装。
+Description: ImgPlay解锁全功能，仅支持6.3.2及以上版本
 Name: ImgPlay Crack-Rootless
 
 Package: netskao.injectipa-rootless
@@ -884,7 +884,7 @@ SHA1: 077556c22af0c9c67582bd6f86024b37569a17eb
 SHA256: 7892b282a24d2efc8242455812a9aae223368d06eca6c53768d98ef4881f31f6
 Section: 旧版归档
 Author: Netskao
-Description: 涉及应用文件修改。仅保留旧索引记录，未重新核验安全性或兼容性，不推荐安装。
+Description: injectipa是一款命令行一键注入dylib到ipa工具. 用法: injectipa ipa路径 dylib路径 (如有多个dylib依次填写在末尾即可), 其它参数执行injectipa查看即可, 注入完成后的IPA需要签名使用
 Name: injectipa-Rootless
 
 Package: netskao.killapps-rootless
@@ -916,7 +916,7 @@ SHA1: 0327114408bf645a852c3aa77ded2e1a827b0dc6
 SHA256: 074310d74742cc1b3a5df36e1a633a88880e120ecf94e3222272f691a06b19d6
 Section: 旧版归档
 Author: Netskao
-Description: 涉及授权修改。仅保留旧索引记录，未重新核验安全性或兼容性，不推荐安装。
+Description: 解锁Limneos所有插件全功能
 Name: Limneos Crack-Rootless
 
 Package: netskao.lookinloader-rootless
@@ -1029,7 +1029,7 @@ SHA1: 5efa1d80b884a6afe1c4b36bd8f23b5b8d9ee28f
 SHA256: e58741d99b4da7e1227527b1e483d8374228cc6275214fc661d967bb5229edc0
 Section: 旧版归档
 Author: Netskao
-Description: 涉及授权修改。仅保留旧索引记录，未重新核验安全性或兼容性，不推荐安装。
+Description: PicsArt美易解锁全功能，仅支持中国区20.7.9及以上版本
 Name: PicsArt Crack-Rootless
 
 Package: netskao.ppxnoads-rootless
@@ -1045,7 +1045,7 @@ SHA1: 53f914eb2ab1c5178e0ea2af9cdf4a29f377cdda
 SHA256: c349325b5b94e8740f38025fd077ce0be0ead2999b8242b33836a346da74c496
 Section: 旧版归档
 Author: Netskao
-Description: 包含多项客户端行为修改。仅保留旧索引记录，未重新核验安全性或兼容性，不推荐安装。
+Description: 皮皮虾去除启动广告，去除评论广告，去除视频流广告，去除推荐信息流中直播，去除长视频播放完后结尾广告，去除视频流中皮皮虾官方活动横幅，去除随机弹出评分提示和版本内测更新提示，去除部分视频左下角商品广告，去除测试版更新提示，去除AppStore评分提示，去除青少年提示，修改非详情页面时始终显示插眼而非弹幕开关，所有视频可保存为动态壁纸，保存视频和图片去水印，保存视频和图片去水印，使用原始按钮保存即可(播放时和查看时就有水印的视频不属于去水印范围)，仅支持4.7.5及以上版本
 Name: 皮皮虾 NoAds-Rootless
 
 Package: netskao.pullclearnc-rootless
@@ -1191,7 +1191,7 @@ SHA1: 8968cd6b4b4cd02fa76a5bb31ce491c8801e06e7
 SHA256: 94227747597749c784e9cb48b102f8897463542da3fe70eca27e35118893e488
 Section: 旧版归档
 Author: Netskao
-Description: 包含多项客户端行为修改。仅保留旧索引记录，未重新核验安全性或兼容性，不推荐安装。
+Description: Twitter去除信息流中广告，去除搜索页面趋势信息流中广告，去除左侧中的广告选项和专业版选项，去除首页顶部视频和空间，禁用推特自定义字体，禁用链接跳转检查，修改搜索历史记录仅显示5条为显示所有，增加喜欢或撤销喜欢推文二次确定，增加瀑布流按钮保存视频或图片至相册，仅支持9.39及以上版本
 Name: Twitter NoAds-Rootless
 
 Package: netskao.vscocrack-rootless
@@ -1207,7 +1207,7 @@ SHA1: 829d12e5e1a2040252cd8fd5ec55e292471fd250
 SHA256: de2f38587cd2b7d722a848e57ad7c9db443472b59faee5c75f694aa21ec7ba01
 Section: 旧版归档
 Author: Netskao
-Description: 涉及授权修改。仅保留旧索引记录，未重新核验安全性或兼容性，不推荐安装。
+Description: VSCO解锁全功能，仅支持316.0.0及以上版本
 Name: VSCO Crack-Rootless
 
 Package: netskao.wcpureextension-rootless
@@ -1290,7 +1290,7 @@ SHA1: 8768d806aba53ff82dff9d89683f341608351790
 SHA256: 1429c9e0d2d9b6283b9d96420200bf7b7fdecb6da7c0293c302b0580f8328764
 Section: 旧版归档
 Author: Netskao
-Description: 原源列为敏感归档。仅保留旧索引记录，未重新核验安全性或兼容性，不推荐安装。
+Description: 无染二次元去除所有广告
 Name: 无染二次元 NoAds-Rootless
 
 Package: netskao.xhsnoads-rootless
@@ -1306,7 +1306,7 @@ SHA1: 3da9625695159d450bcda51c6ed3449c9295a2a8
 SHA256: 9adb5d09cd8d5e95ba20d534bbce0a245e1fc79943add2863135cfb68f7f218f
 Section: 旧版归档
 Author: Netskao
-Description: 包含多项客户端行为修改。仅保留旧索引记录，未重新核验安全性或兼容性，不推荐安装。
+Description: 小红书去除启动广告, 去除信息流视频流广告, 修改原始按钮保存无水印视频和图片和live图和评论区图片, 解除部分视频无法下载, 添加长按文案快捷复制作者名或文案, 仅支持8.5及以上版本
 Name: 小红书 NoAds-Rootless
 
 Package: openssh
