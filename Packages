@@ -688,10 +688,10 @@ MD5sum: 53fb86d741f6338334b9289fe0131a06
 SHA1: 63f1b3c73db45887d78a8b3e34ace7711d33f18c
 SHA256: 4e6c36382b306751850127c4724b27f677baa7eb7e05078aa0709037b3bc914f
 Section: 常用
-Homepage: https://mango6i.github.io/mango6i/depictions/netskao.deletephotoscompletely-rootless.html
+Homepage: https://mango6i.github.io/mango6i/depictions/deletephotoscompletely-rootless.html
 Author: Netskao
 Description: 在相册中添加彻底删除选项；彻底删除后无法从「最近删除」恢复。
-Depiction: https://mango6i.github.io/mango6i/depictions/netskao.deletephotoscompletely-rootless.html
+Depiction: https://mango6i.github.io/mango6i/depictions/deletephotoscompletely-rootless.html
 Name: DeletePhotosCompletely
 
 Package: netskao.disablectnotifyui-rootless
