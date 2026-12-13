@@ -32,6 +32,28 @@ def serve(route):
     route.fulfill(status=200, path=str(ROOT / path), content_type=mimetypes.guess_type(path)[0])
 
 
+def check_overviews(page):
+    # Check both public entry points, not just the generated detail HTML.
+    profiles = {'byg.iosios.net.icleanerpro': ('第三方修改版', '备份')}
+    for source in ('', 'catalog.html'):
+        page.goto(HOME + source)
+        for slug, warnings in profiles.items():
+            listing = page.locator(f'a[data-item][href="./depictions/{slug}.html"]')
+            expect(listing).to_have_count(1)
+            listing.click()
+            main = page.locator('main')
+            expect(main.locator('h1')).to_be_visible()
+            for warning in warnings:
+                expect(main).to_contain_text(warning)
+            expect(main.locator('a, button, img')).to_have_count(0)
+            page.locator('#back').click()
+            expect(listing).to_be_visible()
+        held = page.locator('article[data-item]:not([data-cat=archive])')
+        assert held.count() > 0
+        assert all('软件源索引仍保留此条目' in message for message in held.all_text_contents())
+        expect(held.locator('a, button, img')).to_have_count(0)
+
+
 def audit(browser, width, height):
     ctx = browser.new_context(viewport={'width': width, 'height': height},
                               reduced_motion='reduce', service_workers='block')
@@ -119,6 +141,7 @@ def audit(browser, width, height):
     expect(page.locator('.record:visible')).to_have_count(len(ROWS))
     page.locator('[data-category="archive"]').click()
     expect(page.locator('.record:visible')).to_have_count(len(archives))
+    check_overviews(page)
     if width == 390:
         page.goto(HOME)
         targets = page.locator('a.card').evaluate_all("links => links.map(a => a.href)")

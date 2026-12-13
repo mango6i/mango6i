@@ -105,7 +105,7 @@ def metadata(slug):
 def record_note(p):
     if p['Section'] == '旧版归档':
         return '旧版归档，仅保留版本记录。兼容性未经核验。'
-    return '仅供查阅。此条目暂不提供详情或下载。'
+    return '网页暂未提供详细说明。软件源索引仍保留此条目。'
 ARCHIVED = sum(p['Section'] == '旧版归档' for p in PACKAGES.values())
 
 
@@ -242,6 +242,7 @@ def card(slug):
     tag = 'article' if readonly else 'a'
     href = '' if readonly else f' href="./depictions/{slug}.html"'
     marker = ' reference' if readonly else ''
+    status = '仅记录' if category == 'archive' else '暂无网页详情'
     summary = record_note(p) if readonly else item['summary']
     arrow = '' if readonly else icon('ChevronRight')
     picture = {'color': 'slate', 'icon': 'Archive'} if readonly else item
@@ -249,7 +250,7 @@ def card(slug):
           {tile(picture)}
           <div class="card-title">
             <h3>{esc(item['title'])}</h3>
-            <div class="version"><span>{esc(p['Version'])}</span><span>{CATEGORIES[category][0]}</span>{'<span>仅记录</span>' if readonly else ''}</div>
+            <div class="version"><span>{esc(p['Version'])}</span><span>{CATEGORIES[category][0]}</span>{f'<span>{status}</span>' if readonly else ''}</div>
           </div>
           <p>{esc(summary)}</p>
           {arrow}
@@ -277,12 +278,13 @@ def home():
          '适用于 iOS 15+ 的 Rootless 插件源。浏览全部插件，查看中文说明、版本、依赖和截图，或添加到 Sileo。', body)
 
 
-def info(p, root):
+def info(p, root, *, overview=False):
     size = int(p['Size'])
     size = f'{size / 1048576:.2f} MB' if size >= 1048576 else f'{size / 1024:.1f} KB'
     by = p.get('Author', '').split('<')[0].strip()
-    rows = [('包名', f'<code>{p["Package"]}</code>{copy_button(root, p["Package"], "复制包名", True)}')]
-    if by:
+    copy = '' if overview else copy_button(root, p["Package"], "复制包名", True)
+    rows = [('包名', f'<code>{p["Package"]}</code>{copy}')]
+    if by and not overview:
         rows.append(('作者', esc(by)))
     rows.extend([('架构', esc(p['Architecture'])), ('文件大小', size), ('分类', esc(p['Section']))])
     deps = []
@@ -396,7 +398,10 @@ def gallery(item):
 
 def detail(slug, path=None):
     item, p = metadata(slug), PACKAGES[slug]
-    desc, name, version = map(esc, (p['Description'], p['Name'], p['Version']))
+    # An editorial overview describes the indexed record without a package CTA.
+    overview = 'overview' in item
+    description = item.get('overview', p['Description'])
+    desc, name, version = map(esc, (description, p['Name'], p['Version']))
     title = esc(item['title'])
     category = CATEGORIES[item['category']][0]
     i = lambda name: icon(name, '../')
@@ -417,7 +422,7 @@ def detail(slug, path=None):
           <h1>{title}</h1>
           <div class="version"><span>{version}</span><span>{category}</span></div>
         </div>
-        {add_button('../')}
+        {'' if overview else add_button('../')}
       </div>
       <div class="product-content">
         <div class="reading">
@@ -431,11 +436,11 @@ def detail(slug, path=None):
         <aside>
           <h2>软件包信息</h2>
           {full_name}
-          {info(p, '../')}
+          {info(p, '../', overview=overview)}
         </aside>
       </div>
     </article>'''
-    page('depictions/' + (path or slug + '.html'), 'detail', p['Name'] + ' · 果果源', p['Description'], body)
+    page('depictions/' + (path or slug + '.html'), 'detail', p['Name'] + ' · 果果源', description, body)
 
 
 if __name__ == '__main__':
