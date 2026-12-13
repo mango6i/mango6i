@@ -144,7 +144,9 @@
     "icon": "Sparkles",
     "color": "blue",
     "category": "clean",
-    "reference": true
+    "summary": "清理系统和应用缓存。此条目为第三方修改版，清理前请先备份。",
+    "overview": "iCleaner Pro 用于清理 iOS 系统和应用缓存。此条目对应第三方修改版，未核实为作者发布的原包，可能替换设备上的现有版本。",
+    "note": "清理缓存和删除应用数据是两回事。请先备份重要文件，再逐项核对清理范围。清除本地数据后，未同步的内容可能无法恢复。"
   },
   "com.opa334.libsandy": {
     "title": "libSandy",
