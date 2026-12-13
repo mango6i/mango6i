@@ -172,42 +172,42 @@
   "netskao.disabletestflightblock-rootless": {
     "title": "DisableTestFlightBlock",
     "summary": "解除国区账号无法下载国区AppSrore内已下架或者未上架国区的对应TestFlight应用",
-    "icon": "ShieldOff",
+    "icon": "Ban",
     "color": "orange",
     "category": "archive"
   },
   "netskao.filzacrack-rootless": {
     "title": "Filza Crack",
     "summary": "Filza 解锁全部功能，主程序请从官方源安装。",
-    "icon": "FolderOpen",
+    "icon": "FolderClosed",
     "color": "violet",
     "category": "archive"
   },
   "netskao.imgplaycrack-rootless": {
     "title": "ImgPlay Crack",
     "summary": "ImgPlay解锁全功能，仅支持6.3.2及以上版本",
-    "icon": "Image",
+    "icon": "Images",
     "color": "coral",
     "category": "archive"
   },
   "netskao.injectipa-rootless": {
     "title": "injectipa",
     "summary": "injectipa是一款命令行一键注入dylib到ipa工具. 用法: injectipa ipa路径 dylib路径 (如有多个dylib依次填写在末尾即可), 其它参数执行injectipa查看即可, 注入完成后的IPA需要签名使用",
-    "icon": "Terminal",
+    "icon": "SquareTerminal",
     "color": "teal",
     "category": "archive"
   },
   "netskao.limneoscrack-rootless": {
     "title": "Limneos Crack",
     "summary": "解锁Limneos所有插件全功能",
-    "icon": "KeyRound",
+    "icon": "LockKeyhole",
     "color": "indigo",
     "category": "archive"
   },
   "netskao.picsartcrack-rootless": {
     "title": "PicsArt Crack",
     "summary": "PicsArt美易解锁全功能，仅支持中国区20.7.9及以上版本",
-    "icon": "Palette",
+    "icon": "Sparkles",
     "color": "pink",
     "category": "archive"
   },
@@ -221,28 +221,28 @@
   "netskao.vscocrack-rootless": {
     "title": "VSCO Crack",
     "summary": "VSCO解锁全功能，仅支持316.0.0及以上版本",
-    "icon": "Camera",
+    "icon": "CameraOff",
     "color": "slate",
     "category": "archive"
   },
   "netskao.xhsnoads-rootless": {
     "title": "小红书 NoAds",
     "summary": "小红书去除启动广告, 去除信息流视频流广告, 修改原始按钮保存无水印视频和图片和live图和评论区图片, 解除部分视频无法下载, 添加长按文案快捷复制作者名或文案, 仅支持8.5及以上版本",
-    "icon": "BookOpen",
+    "icon": "NotebookText",
     "color": "coral",
     "category": "archive"
   },
   "netskao.hpyybhooks-rootless": {
     "title": "很皮语音包 Hooks",
     "summary": "很皮语音包Hooks, 解锁VIP语音包, 去除所有广告, 增加长按语音下载",
-    "icon": "AudioLines",
+    "icon": "NotebookText",
     "color": "violet",
     "category": "archive"
   },
   "netskao.alipayhooks-rootless": {
     "title": "支付宝 Hooks",
     "summary": "支付宝去除底部理财选项(理财是不可能理财的, 只有收收钱勉强维持生活), 固定每天10w步",
-    "icon": "Wallet",
+    "icon": "Wifi",
     "color": "blue",
     "category": "archive"
   },
@@ -256,7 +256,7 @@
   "netskao.ppxnoads-rootless": {
     "title": "皮皮虾 NoAds",
     "summary": "皮皮虾去除启动广告，去除评论广告，去除视频流广告，去除推荐信息流中直播，去除长视频播放完后结尾广告，去除视频流中皮皮虾官方活动横幅，去除随机弹出评分提示和版本内测更新提示，去除部分视频左下角商品广告，去除测试版更新提示，去除AppStore",
-    "icon": "Shrimp",
+    "icon": "Fish",
     "color": "teal",
     "category": "archive"
   }
