@@ -1,0 +1,35 @@
+{
+  "class": "DepictionTabView",
+  "minVersion": "0.1",
+  "tabs": [
+    {
+      "class": "DepictionStackView",
+      "tabname": "详情",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "插件说明"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "关闭运营商发来的欢迎提示。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "兼容性"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "无根版 · iOS ≥ 15.0\n\n系统要求来自包内依赖，安装前请核对设备环境。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "查看网页版",
+          "action": "https://mango6i.github.io/mango6i/depictions/netskao.disablectnotifyui-rootless.html"
+        }
+      ]
+    }
+  ]
+}

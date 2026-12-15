@@ -16,8 +16,9 @@
           "itemCornerRadius": 12,
           "screenshots": [
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/perfectxtime-1.jpg",
-              "accessibilityText": "PerfectXTime-Rootless 截图 1"
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/91643d18cc4d327c.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/sileo/img/perfectxtime-1.jpg",
+              "accessibilityText": "PerfectXTime 截图 1"
             }
           ]
         },
@@ -27,7 +28,16 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "在状态栏同时显示时间与星期，录屏时恢复默认时间格式以免错位。无需设置。原名：PerfectXTime。",
+          "markdown": "在状态栏同时显示时间与星期，录屏时恢复默认时间格式以免错位。无需设置。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "兼容性"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "无根版 · iOS ≥ 15.0\n\n系统要求来自包内依赖，安装前请核对设备环境。",
           "useSpacing": true
         },
         {

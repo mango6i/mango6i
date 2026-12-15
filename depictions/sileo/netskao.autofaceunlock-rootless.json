@@ -16,8 +16,9 @@
           "itemCornerRadius": 12,
           "screenshots": [
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/autofaceunlock-1.jpg",
-              "accessibilityText": "AutoFaceUnlock-Rootless 截图 1"
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/76369892000abffc.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/sileo/img/autofaceunlock-1.jpg",
+              "accessibilityText": "AutoFaceUnlock 截图 1"
             }
           ]
         },
@@ -27,7 +28,16 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "面容识别成功后无需上滑即可解锁。可延迟解锁，或在有通知、播放音乐、打开手电筒时暂停。请勿与同类插件共用。原名：AutoFaceUnlock。",
+          "markdown": "面容识别成功后无需上滑即可解锁。可延迟解锁，或在有通知、播放音乐、打开手电筒时暂停。请勿与同类插件共用。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "兼容性"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "无根版 · iOS ≥ 15.0\n\n系统要求来自包内依赖，安装前请核对设备环境。",
           "useSpacing": true
         },
         {

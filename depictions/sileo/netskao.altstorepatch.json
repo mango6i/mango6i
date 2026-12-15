@@ -1,0 +1,45 @@
+{
+  "class": "DepictionTabView",
+  "minVersion": "0.1",
+  "tabs": [
+    {
+      "class": "DepictionStackView",
+      "tabname": "详情",
+      "views": [
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "**旧版归档，兼容性未经核验，不建议安装。 仅适用于有根环境，请勿在无根环境中安装。**",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "插件说明"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "AltStorePatch，无需连接一次电脑和无需手动修改ALTDeviceID即可正常使用AltStore签名 1.点击更多信息安装AltStore主程序，或者自己随便哪里安装AltStore主程序 2.安装本AltStorePatch，源 3.安装守护AltDaemon，源 4.注销手机，然后进入AltStore直接正常使用吧 很惭愧做了一点微小的工作",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "兼容性"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "有根版 · iOS ≥ 13.0\n\n系统要求来自包内依赖，安装前请核对设备环境。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "**声明冲突**\n\nnetskao.altstore",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "查看网页版",
+          "action": "https://mango6i.github.io/mango6i/depictions/netskao.altstorepatch.html"
+        }
+      ]
+    }
+  ]
+}

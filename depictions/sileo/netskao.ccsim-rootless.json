@@ -16,8 +16,9 @@
           "itemCornerRadius": 12,
           "screenshots": [
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/ccsim-1.jpg",
-              "accessibilityText": "CCSIM-Rootless 截图 1"
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/c3e424dcc9f3e310.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/sileo/img/ccsim-1.jpg",
+              "accessibilityText": "CCSIM 截图 1"
             }
           ]
         },
@@ -27,7 +28,16 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "在控制中心启用或停用双卡设备上的某一张 SIM 卡。原名：CCSIM。",
+          "markdown": "在控制中心启用或停用双卡设备上的某一张 SIM 卡。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "兼容性"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "无根版 · iOS ≥ 15.0\n\n系统要求来自包内依赖，安装前请核对设备环境。",
           "useSpacing": true
         },
         {

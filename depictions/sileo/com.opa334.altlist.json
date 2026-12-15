@@ -16,23 +16,28 @@
           "itemCornerRadius": 12,
           "screenshots": [
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/img/altlist1.jpg",
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/040c9083e541aeda.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/img/altlist1.jpg",
               "accessibilityText": "AltList 截图 1"
             },
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/img/altlist2.jpg",
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/c3c33e9b0beb9911.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/img/altlist2.jpg",
               "accessibilityText": "AltList 截图 2"
             },
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/img/altlist3.jpg",
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/a371042159490e91.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/img/altlist3.jpg",
               "accessibilityText": "AltList 截图 3"
             },
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/img/altlist4.jpg",
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/c0ec0fd6d935016e.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/img/altlist4.jpg",
               "accessibilityText": "AltList 截图 4"
             },
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/img/altlist5.jpg",
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/722e4e1b8c00c396.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/img/altlist5.jpg",
               "accessibilityText": "AltList 截图 5"
             }
           ]
@@ -44,6 +49,15 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "为其他插件的设置页提供应用列表与选择器。\n\n在支持它的插件设置中，可以按应用选择哪些规则生效。实际有哪些选项、是否支持多选，由调用它的插件决定。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "兼容性"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "无根版 · iOS ≥ 7.0\n\n系统要求来自包内依赖，安装前请核对设备环境。",
           "useSpacing": true
         },
         {

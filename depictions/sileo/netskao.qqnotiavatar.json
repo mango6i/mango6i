@@ -16,7 +16,8 @@
           "itemCornerRadius": 12,
           "screenshots": [
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/qqnotiavatar-1.jpg",
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/17b06d4c3f78747d.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/sileo/img/qqnotiavatar-1.jpg",
               "accessibilityText": "QQNotiAvatar 截图 1"
             }
           ]
@@ -27,7 +28,16 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "在 QQ 通知中显示头像，仅适用于 iOS 15 系列。原名：QQNotiAvatar。",
+          "markdown": "在 QQ 通知中显示头像，仅适用于 iOS 15 系列。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "兼容性"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "无根版 · iOS ≥ 15.0 且 < 16.0\n\n系统要求来自包内依赖，安装前请核对设备环境。",
           "useSpacing": true
         },
         {

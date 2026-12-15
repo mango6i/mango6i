@@ -1,0 +1,470 @@
+{
+  "acreson.rootless.cj.goodwifi": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1797146675,
+    "version": "1.2"
+  },
+  "byg.iosios.net.batterypercent.rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1797146675,
+    "version": "1.1-1"
+  },
+  "byg.iosios.net.crane-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1797146675,
+    "version": "1.3.14-6"
+  },
+  "byg.iosios.net.icleanerpro": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1797146675,
+    "version": "7.10.0"
+  },
+  "byg.iosios.net.lstimeseconds16": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1797146675,
+    "version": "0.3"
+  },
+  "byg.iosios.net.noredirects": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1797146675,
+    "version": "2.1"
+  },
+  "byg.iosios.net.tweaktool": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1797146675,
+    "version": "2.0.0-beta"
+  },
+  "com.codex.fishingguest": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1797146675,
+    "version": "1.2.0"
+  },
+  "com.cydiabc.appdata-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1797146675,
+    "version": "1.4.7"
+  },
+  "com.cydiabc.appsyncunified-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1797146675,
+    "version": "116.0"
+  },
+  "com.cydiabc.cconandoff-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1797146675,
+    "version": "1.1.0"
+  },
+  "com.cydiabc.ccpower-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1797146675,
+    "version": "1.9-4"
+  },
+  "com.dao.satella": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1797146675,
+    "version": "1.9.0-1"
+  },
+  "com.officialscheduler.mterminal-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.4-1"
+  },
+  "com.opa334.altlist": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1797087744,
+    "version": "1.0.11"
+  },
+  "com.opa334.ccsupport": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1797088182,
+    "version": "1.3.13.1"
+  },
+  "com.opa334.libsandy": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1797140363,
+    "version": "1.1.6-4"
+  },
+  "com.opa334.libundirect": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1797140363,
+    "version": "1.1.6"
+  },
+  "netskao.3dnetworkfixer-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.1-8"
+  },
+  "netskao.actionbarreborn": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.1-2"
+  },
+  "netskao.alipayhooks-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.1-3"
+  },
+  "netskao.alipayscan-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.2-2"
+  },
+  "netskao.altstorepatch": {
+    "architecture": "iphoneos-arm",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.1-1"
+  },
+  "netskao.autoclosefolder": {
+    "architecture": "iphoneos-arm",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.1-2"
+  },
+  "netskao.autofaceunlock-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.1-7"
+  },
+  "netskao.awemepurification-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "2.9-6"
+  },
+  "netskao.barbatteryinfo": {
+    "architecture": "iphoneos-arm",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.2-3"
+  },
+  "netskao.batterypercentx": {
+    "architecture": "iphoneos-arm",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.1-1"
+  },
+  "netskao.bdwphooks": {
+    "architecture": "iphoneos-arm",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.1-7"
+  },
+  "netskao.blblnoads-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.1-2"
+  },
+  "netskao.ccbadgeclear-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.2-5"
+  },
+  "netskao.cccellularrate-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.1-1"
+  },
+  "netskao.ccpower": {
+    "architecture": "iphoneos-arm",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.9-3"
+  },
+  "netskao.ccsim-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.1-9"
+  },
+  "netskao.ccswitchdata-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.1-4"
+  },
+  "netskao.classickeyboardxs-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.1-7"
+  },
+  "netskao.deletephotoscompletely-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.2-2"
+  },
+  "netskao.disablectnotifyui-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.1-1"
+  },
+  "netskao.disablepastetips-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.1-5"
+  },
+  "netskao.disableshuttersound": {
+    "architecture": "iphoneos-arm",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.1-2"
+  },
+  "netskao.disabletestflightblock-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.1-4"
+  },
+  "netskao.dndbannerpypass": {
+    "architecture": "iphoneos-arm",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.1-1"
+  },
+  "netskao.filzacrack-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.1-8"
+  },
+  "netskao.flexlist-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.4-1"
+  },
+  "netskao.hideallbar-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "2.1-1"
+  },
+  "netskao.hidescreenshotpreview-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.2-1"
+  },
+  "netskao.hpyybhooks-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.1-2"
+  },
+  "netskao.imgplaycrack-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.1-5"
+  },
+  "netskao.injectipa-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.4-4"
+  },
+  "netskao.killapps-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.2-2"
+  },
+  "netskao.limneoscrack-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.1-3"
+  },
+  "netskao.lookinloader-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.2-0"
+  },
+  "netskao.mgtvnoads-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.1-2"
+  },
+  "netskao.noteswordcount": {
+    "architecture": "iphoneos-arm",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.1-1"
+  },
+  "netskao.perfectgrabber-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.1-7"
+  },
+  "netskao.perfectstatusbar": {
+    "architecture": "iphoneos-arm",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.1-1"
+  },
+  "netskao.perfectxtime-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.1-3"
+  },
+  "netskao.picsartcrack-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.1-5"
+  },
+  "netskao.ppxnoads-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.5-5"
+  },
+  "netskao.pullclearnc-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.1-8"
+  },
+  "netskao.pulloverpro": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "2.1.4-1"
+  },
+  "netskao.qqnotiavatar": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.1-7"
+  },
+  "netskao.quantumultxlauncher-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.1-2"
+  },
+  "netskao.showtouch-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.0.4-2"
+  },
+  "netskao.smallbanners-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.2-6"
+  },
+  "netskao.storeswitchaccounts-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.1-2"
+  },
+  "netskao.tinyccmodules-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.1-1"
+  },
+  "netskao.twitternoads-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.4-5"
+  },
+  "netskao.vscocrack-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.1-3"
+  },
+  "netskao.wcpureextension-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "4.2-6"
+  },
+  "netskao.wechatnotiavatar": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.1-7"
+  },
+  "netskao.wechatscan-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.2-2"
+  },
+  "netskao.weibonoads-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.9-8"
+  },
+  "netskao.wrecycrack-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.1-1"
+  },
+  "netskao.xhsnoads-rootless": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1697782961,
+    "version": "1.3-7"
+  },
+  "openssh": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1797089370,
+    "version": "1:0"
+  },
+  "preferenceloader": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1797146675,
+    "version": "2.2.8"
+  },
+  "re.frida.server": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1797146675,
+    "version": "17.31.1"
+  }
+}

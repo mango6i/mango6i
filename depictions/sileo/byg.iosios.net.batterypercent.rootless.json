@@ -1,0 +1,35 @@
+{
+  "class": "DepictionTabView",
+  "minVersion": "0.1",
+  "tabs": [
+    {
+      "class": "DepictionStackView",
+      "tabname": "详情",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "插件说明"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "启用系统原生电池百分比，并加深边框与充电时的电池颜色。\n\n百分比显示在状态栏的电池图标里。它改变的是电量的显示方式，不会增加电池容量或延长续航。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "兼容性"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "无根版 · iOS ≥ 15.0\n\n系统要求来自包内依赖，安装前请核对设备环境。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "查看网页版",
+          "action": "https://mango6i.github.io/mango6i/depictions/byg.iosios.net.batterypercent.rootless.html"
+        }
+      ]
+    }
+  ]
+}

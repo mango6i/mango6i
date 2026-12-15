@@ -1,0 +1,40 @@
+{
+  "class": "DepictionTabView",
+  "minVersion": "0.1",
+  "tabs": [
+    {
+      "class": "DepictionStackView",
+      "tabname": "详情",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "插件说明"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "关闭应用签名校验以安装未签名应用；会替换现有 AppSync 同类版本，安装来源不明应用存在安全风险。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "兼容性"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "无根版 · iOS ≥ 5.0\n\n系统要求来自包内依赖，安装前请核对设备环境。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "**声明冲突**\n\nus.hackulo.appsync50、us.hackulo.appsync50plus、com.hackyouriphone.appsync7、com.teiron.ppsync、appsync50plus2.25pp、com.linusyang.appsync、com.sull.appsyncunified、com.sull.appsyncunifiedbeta、com.xsellize.appsync50、com.xsellize.appsync50plus、appsync50plus.178、appsync50plus2.178、cydia.net.angelxwind.appsyncunified、com.ifucker.appsync、com.sexyphonetech.appsyncunified、appsyncunifiedofficial、org.digbick.asufixed、cn.mingmei.asu623517234615234813、technology.goated.appsync、technology.goated.appsyncuni",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "查看网页版",
+          "action": "https://mango6i.github.io/mango6i/depictions/com.cydiabc.appsyncunified-rootless.html"
+        }
+      ]
+    }
+  ]
+}

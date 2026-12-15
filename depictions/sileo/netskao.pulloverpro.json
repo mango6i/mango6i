@@ -16,7 +16,8 @@
           "itemCornerRadius": 12,
           "screenshots": [
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/pulloverpro-1.jpg",
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/c282597cf7318c9b.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/sileo/img/pulloverpro-1.jpg",
               "accessibilityText": "PullOver Pro 截图 1"
             }
           ]
@@ -27,7 +28,21 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "改善多任务操作，修复了在 iOS 15 及以上系统的兼容性问题。原名：PullOver Pro。",
+          "markdown": "改善多任务操作，修复了在 iOS 15 及以上系统的兼容性问题。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "兼容性"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "无根版 · iOS ≥ 15.0\n\n系统要求来自包内依赖，安装前请核对设备环境。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "**声明冲突**\n\ncom.c1d3r.pulloverpro",
           "useSpacing": true
         },
         {

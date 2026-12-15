@@ -163,45 +163,129 @@ $$('[data-copy]').forEach(button => {
   });
 });
 
+function loadBookmarks() {
+  try {
+    const values = JSON.parse(storage.get('saved'));
+    return new Set(Array.isArray(values) ? values.filter(s => typeof s === 'string') : []);
+  } catch { return new Set(); }
+}
+let bookmarks = loadBookmarks();
+let temporary = false;
+const saveButtons = $$('[data-save]');
+function syncBookmarks() {
+  for (const button of saveButtons) {
+    const pressed = bookmarks.has(button.dataset.save);
+    button.setAttribute('aria-pressed', String(pressed));
+    button.title = pressed ? '取消收藏' : '收藏';
+    button.setAttribute('aria-label', button.title + ' ' + button.dataset.name);
+  }
+  if ($('#saved')) {
+    const count = saveButtons.filter(button => bookmarks.has(button.dataset.save)).length;
+    $('#saved small').textContent = count;
+    $('#saved small').hidden = !count;
+  }
+}
+function reloadBookmarks() {
+  if (!temporary) bookmarks = loadBookmarks();
+  syncBookmarks();
+  refreshCollection?.();
+}
+let refreshCollection;
+for (const button of saveButtons) {
+  button.addEventListener('click', () => {
+    if (!temporary) bookmarks = loadBookmarks();
+    const id = button.dataset.save;
+    const removing = bookmarks.has(id);
+    if (removing) bookmarks.delete(id);
+    else bookmarks.add(id);
+    const serialized = JSON.stringify([...bookmarks]);
+    storage.set('saved', serialized);
+    temporary = storage.get('saved') !== serialized;
+    syncBookmarks();
+    refreshCollection?.();
+    if (button.closest('[hidden]')) $('#saved')?.focus({preventScroll: true});
+    feedback((removing ? '已取消收藏' : '已收藏') + (temporary ? '，仅本页有效' : ''));
+  });
+}
+syncBookmarks();
+window.addEventListener('pageshow', reloadBookmarks);
+window.addEventListener('storage', event => {
+  if (event.key === 'guoguo-saved' || event.key === null) reloadBookmarks();
+});
+
 function initLibrary() {
   const input = $('#q');
-  const items = $$('[data-item]');
   const filters = $$('[data-category]');
   const views = $$('[data-view]');
   const grid = $('#grid');
+  const saved = $('#saved');
+  const recent = $('#recent');
+  const arch = $('#arch');
   const params = new URL(location.href).searchParams;
   let category = filters.find(b => b.dataset.category === params.get('cat'))?.dataset.category || 'all';
+  let savedOnly = params.get('saved') === '1';
+  let latest = params.get('sort') === 'recent';
+  if (Array.from(arch.options).some(option => option.value === params.get('arch'))) {
+    arch.value = params.get('arch');
+  }
   input.value = (params.get('q') || '').slice(0, input.maxLength);
   const normalize = text => text.normalize('NFKC').toLowerCase().replace(/[\s·_-]+/g, '');
-  const entries = items.map(item => ({
-    item, text: normalize(item.dataset.search + ' ' + ($('h3', item)?.textContent || ''))
-  }));
+  const groups = $$('#grid, .records').map(group => {
+    const entries = $$('[data-item]', group).map((item, order) => ({
+      item, row: item.closest('.entry'), order,
+      names: normalize(item.dataset.search), terms: normalize(item.dataset.terms),
+      time: Number(item.dataset.time), id: item.dataset.id
+    }));
+    return {group, entries};
+  });
   function update(save = true) {
     const query = input.value.trim();
     const search = normalize(query);
     let count = 0;
-    for (const {item, text} of entries) {
-      const match = (category === 'all' || item.dataset.cat === category) && text.includes(search);
-      item.hidden = !match;
-      if (match) count++;
+    for (const {group, entries} of groups) {
+      const matches = [];
+      for (const entry of entries) {
+        const {item, row, names, terms, id} = entry;
+        const nameMatch = names.includes(search);
+        const match = (category === 'all' || item.dataset.cat === category) &&
+          (!arch.value || arch.value === item.dataset.arch) &&
+          (!savedOnly || bookmarks.has(id)) && (nameMatch || terms.includes(search));
+        item.hidden = row.hidden = !match;
+        entry.rank = nameMatch ? 0 : 1;
+        if (match) matches.push(entry);
+      }
+      matches.sort((a, b) => a.rank - b.rank || (latest && b.time - a.time) || a.order - b.order);
+      // Reorder real rows so keyboard navigation follows the visible order.
+      let cursor = group.firstElementChild;
+      for (const entry of matches) {
+        if (cursor !== entry.row) group.insertBefore(entry.row, cursor);
+        cursor = entry.row.nextElementSibling;
+      }
+      count += matches.length;
+      group.hidden = !matches.length;
+      group.classList.toggle('show-updates', latest);
+      if (group.closest('.archive')) group.closest('.archive').hidden = !matches.length;
     }
-    for (const b of filters) {
-      b.setAttribute('aria-pressed', String(b.dataset.category === category));
-    }
+    for (const b of filters) b.setAttribute('aria-pressed', String(b.dataset.category === category));
+    saved.setAttribute('aria-pressed', String(savedOnly));
+    recent.setAttribute('aria-pressed', String(latest));
     $('#count').textContent = count;
     $('#empty').hidden = count > 0;
-    for (const group of $$('.records,.archive')) {
-      group.hidden = !group.querySelector('[data-item]:not([hidden])');
-    }
+    const noSaved = savedOnly && $('#saved small').hidden;
+    $('#empty h3').textContent = noSaved ? '还没有收藏插件' : '没有找到匹配的插件';
+    $('#empty p').textContent = noSaved ? '点插件旁的书签，就能保存在此浏览器中。' :
+      savedOnly ? '当前收藏中没有匹配项，试试取消筛选。' : '试试其他名称、功能或架构。';
     if (save) {
       const url = new URL(location.href);
-      if (query) url.searchParams.set('q', query);
-      else url.searchParams.delete('q');
-      if (category === 'all') url.searchParams.delete('cat');
-      else url.searchParams.set('cat', category);
+      for (const [key, value] of Object.entries({q: query, cat: category === 'all' ? '' : category,
+          arch: arch.value, saved: savedOnly ? '1' : '', sort: latest ? 'recent' : ''})) {
+        if (value) url.searchParams.set(key, value);
+        else url.searchParams.delete(key);
+      }
       history.replaceState({...history.state, position: null}, '', url.href);
     }
   }
+  refreshCollection = () => update(false);
   function revealFilter(animate) {
     const active = $('.filters [aria-pressed=true]');
     const group = active.parentElement;
@@ -211,6 +295,12 @@ function initLibrary() {
         left: group.scrollLeft + left + (active.offsetWidth - group.clientWidth) / 2,
         behavior: animate && !reduceMotion.matches ? 'smooth' : 'auto'
       });
+    }
+  }
+  function revealResults(force = false) {
+    const library = $('#plugins');
+    if (force || library.getBoundingClientRect().top < $('.site-header').offsetHeight) {
+      library.scrollIntoView({block: 'start', behavior: 'auto'});
     }
   }
   function setView(view) {
@@ -224,6 +314,7 @@ function initLibrary() {
       setView(view);
       storage.set('view', view);
       history.replaceState({...history.state, view, position: null}, '');
+      revealResults();
     }));
   }
   filters.forEach(b => b.addEventListener('click', () => {
@@ -231,10 +322,28 @@ function initLibrary() {
     input.value = '';
     update();
     revealFilter(true);
-    // A category tap starts a fresh result set; keep the controls on screen.
-    $('#plugins').scrollIntoView({block: 'start', behavior: 'auto'});
+    revealResults(true);
   }));
-  input.addEventListener('input', () => update());
+  saved.addEventListener('click', () => {
+    savedOnly = !savedOnly;
+    update();
+    revealResults();
+  });
+  recent.addEventListener('click', () => {
+    latest = !latest;
+    update();
+    revealResults();
+  });
+  arch.addEventListener('change', () => { update(); revealResults(); });
+  input.addEventListener('input', event => {
+    if (!event.isComposing) { update(); revealResults(); }
+  });
+  input.addEventListener('compositionend', () => {
+    if (input.value.trim() !== (new URL(location.href).searchParams.get('q') || '')) {
+      update();
+      revealResults();
+    }
+  });
   input.addEventListener('keydown', event => {
     if (event.key === 'Enter' && !event.isComposing) input.blur();
   });
@@ -248,10 +357,12 @@ function initLibrary() {
   });
   $('#reset').addEventListener('click', () => {
     category = 'all';
-    input.value = '';
+    input.value = arch.value = '';
+    savedOnly = latest = false;
     update();
     revealFilter(true);
-    input.focus();
+    revealResults();
+    input.focus({preventScroll: true});
   });
   update(false);
   revealFilter(false);
@@ -325,24 +436,60 @@ function initNavigation() {
 
 const viewer = $('#viewer');
 const images = $$('.strip a');
-function drawShot(index) {
+function drawShot(index, retry = false) {
   const image = $('img', viewer);
   const link = images[index];
-  image.src = link.href;
+  const url = new URL(link.href);
+  if (retry) url.searchParams.set('retry', Date.now());
+  const loading = $('.loading', viewer);
+  const again = $('.retry-full', viewer);
+  loading.hidden = false;
+  again.hidden = image.hidden = true;
+  image.onload = () => {
+    loading.hidden = again.hidden = true;
+    image.hidden = false;
+  };
+  image.onerror = () => {
+    image.hidden = loading.hidden = true;
+    again.hidden = false;
+  };
   image.alt = $('img', link).alt;
+  image.src = url.href;
   $('.position', viewer).textContent = (index + 1) + ' / ' + images.length;
 }
 function initGallery() {
+  $('.retry-full', viewer).addEventListener('click', () => drawShot(history.state.slide, true));
+  images.forEach((link, n) => {
+    const thumbnail = $('img', link);
+    const retry = $('.retry', link);
+    const label = link.getAttribute('aria-label');
+    function state(status) {
+      link.dataset.status = status;
+      retry.hidden = status !== 'error';
+      link.setAttribute('aria-label', retry.hidden ? label : '重新加载' + thumbnail.alt);
+    }
+    thumbnail.addEventListener('load', () => state('ready'));
+    thumbnail.addEventListener('error', () => state('error'));
+    state(thumbnail.complete ? (thumbnail.naturalWidth ? 'ready' : 'error') : 'loading');
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (link.dataset.status === 'error') {
+        state('loading');
+        const src = new URL(thumbnail.src);
+        src.searchParams.set('retry', Date.now());
+        thumbnail.src = src.href;
+        thumbnail.loading = 'eager';
+        return;
+      }
+      openDialog('viewer', n);
+    });
+  });
   function step(change) {
     const slide = (history.state.slide + change + images.length) % images.length;
     history.replaceState({...history.state, slide}, '');
     drawShot(slide);
   }
-  images.forEach((link, n) => link.addEventListener('click', event => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    openDialog('viewer', n);
-  }));
   $('.prev', viewer).addEventListener('click', () => step(-1));
   $('.next', viewer).addEventListener('click', () => step(1));
   viewer.addEventListener('keydown', event => {

@@ -1,11 +1,16 @@
 """Build the public pages from the APT index. Python 3.10+, no dependencies."""
+from datetime import datetime, timedelta, timezone
 from html import escape as esc
+import argparse
+from publication import (ARCHES, PREFIX, addresses, cautions, firmware, make_media,
+                         read, sync_index, update_events)
 from pathlib import Path
 import json
 import re
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE = 'https://mango6i.github.io/mango6i/'
+SOURCE = PREFIX
+KEYWORDS = read('keywords.json')
 REPO = 'https://github.com/mango6i/mango6i'
 FEATURES = json.loads((ROOT / '_web/details.json').read_text('utf-8'))
 # Keep gallery additions independent of the featured cards and their order.
@@ -72,6 +77,12 @@ ORDER = FEATURED + sorted((k for k in PACKAGES if k not in FEATURED),
 
 
 def metadata(slug):
+    item = _metadata(slug)
+    item['title'] = re.sub(r'(?i)[- ]rootless$', '', item['title'])
+    return item
+
+
+def _metadata(slug):
     p = PACKAGES[slug]
     if slug in FEATURES:
         return {k: v for k, v in FEATURES[slug].items() if k != 'reference'}
@@ -92,7 +103,7 @@ ARCHIVED = sum(p['Section'] == '旧版归档' for p in PACKAGES.values())
 
 
 def icon(name, root='./'):
-    return f'<svg class="icon" aria-hidden="true" focusable="false"><use href="{root}assets/icons.svg#{name}"/></svg>'
+    return f'<svg class="icon" aria-hidden="true" focusable="false"><use href="{root}assets/icons.svg?v=20261215#{name}"/></svg>'
 
 
 def tile(item, root='./'):
@@ -130,8 +141,8 @@ def page(path, section, title, description, body):
   <meta name="description" content="{esc(description)}">
   <link rel="icon" href="{root}assets/fruit.svg" type="image/svg+xml">
   <script>try{{document.documentElement.dataset.theme=localStorage.getItem('guoguo-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}}catch{{}}</script>
-  <link rel="stylesheet" href="{root}assets/site.css">
-  <script src="{root}assets/site.js" defer></script>
+  <link rel="stylesheet" href="{root}assets/site.css?v=20261215">
+  <script src="{root}assets/site.js?v=20261215" defer></script>
 </head>
 <body class="{section}">
   <a class="skip" href="#main">跳到正文</a>
@@ -178,7 +189,7 @@ def hero():
     return f'''    <section class="hero">
       <div class="hero-copy">
         <h1>果果源</h1>
-        <p><span class="wide-copy">适用于 iOS 15+ 的 Rootless 插件源</span><span class="small-copy">iOS 15+ · Rootless</span></p>
+        <p><span class="wide-copy">以 iOS 15+ 无根插件为主，也收录有根版本</span><span class="small-copy">iOS 15+ · 无根为主</span></p>
         <div class="actions">{add_button('./')}{copy_button('./')}</div>
       </div>
       <div class="sky" aria-hidden="true">
@@ -190,7 +201,6 @@ def hero():
 
 def library(catalog=False):
     categories = SECTIONS if catalog else CATEGORIES
-    total = len(PACKAGES)
     title = '插件目录' if catalog else '全部插件'
     tag = 'h1' if catalog else 'h2'
     filters = []
@@ -203,51 +213,69 @@ def library(catalog=False):
             <button aria-label="卡片视图" title="卡片视图" aria-pressed="true" data-view="grid">{icon('Squares')}</button>
             <button aria-label="列表视图" title="列表视图" aria-pressed="false" data-view="list">{icon('List')}</button>
           </div>'''
-    return f'''      <div class="tools">
-        <{tag} id="library-title">{title}<span id="count" aria-live="polite">{total}</span></{tag}>
-        <div class="controls">
-          <label class="search">
-            {icon('Search')}<input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="搜索插件名或包名" placeholder="搜索插件名或包名" maxlength="120"><kbd>/</kbd>
-          </label>
+    return f'''      <div class="library-controls">
+        <div class="tools">
+          <{tag} id="library-title">{title}<span id="count" aria-live="polite">{len(PACKAGES)}</span></{tag}>
+          <div class="quick">
+            <button id="recent" aria-pressed="false" title="按本源收录或版本更新时间排序" aria-label="最近更新">{icon('Recent')}<span>最近更新</span></button>
+            <button id="saved" aria-pressed="false" title="只看此浏览器中的收藏" aria-label="我的收藏">{icon('Bookmark')}<span>收藏</span><small hidden></small></button>
+          </div>
           {view}
         </div>
-      </div>
-      <div class="filters" role="group" aria-label="筛选分类">
-        {''.join(filters)}
+        <div class="filterbar">
+          <div class="find">
+            <label class="search">{icon('Search')}<input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="搜索名称、包名或功能" placeholder="搜索名称、包名或功能" maxlength="120"><kbd>/</kbd></label>
+            <label class="arch"><select id="arch" aria-label="筛选架构"><option value="">全部架构</option><option value="iphoneos-arm64">无根版</option><option value="iphoneos-arm">有根版</option></select>{icon('ChevronDown')}</label>
+          </div>
+          <div class="filters" role="group" aria-label="筛选分类">{''.join(filters)}</div>
+        </div>
       </div>'''
+
+
+def bookmark(slug, item, root='./'):
+    name = esc(item['title'] + ' ' + ARCHES[PACKAGES[slug]['Architecture']])
+    return (f'<button class="bookmark" type="button" data-save="{slug}" data-name="{name}" '
+            f'aria-pressed="false" aria-label="收藏 {name}" title="收藏">{icon("Bookmark", root)}</button>')
+
+
+def search_fields(slug, item, category):
+    p = PACKAGES[slug]
+    stamp = UPDATES[slug]['time']
+    # Keep the original display name and package identifier searchable.
+    fields = {'cat': category, 'id': slug, 'arch': p['Architecture'], 'time': str(stamp),
+              'search': f'{p["Name"]} {item["title"]} {slug}',
+              'terms': ' '.join([item['summary'], KEYWORDS.get(item['title'], '')])}
+    return 'data-item ' + ' '.join(f'data-{k}="{esc(v)}"' for k, v in fields.items())
+
+
+def event_label(slug):
+    event = UPDATES[slug]
+    day = datetime.fromtimestamp(event['time'], timezone(timedelta(hours=8))).date()
+    return f'<time class="when" datetime="{day}">{day} {event["kind"]}</time>'
 
 
 def card(slug):
     p, item = PACKAGES[slug], metadata(slug)
     category = item['category']
-    readonly = item.get('reference', False)
-    tag = 'article' if readonly else 'a'
-    href = '' if readonly else f' href="./depictions/{slug}.html"'
-    marker = ' reference' if readonly else ''
-    status = '仅记录' if category == 'archive' else '暂无网页详情'
-    summary = record_note(p) if readonly else item['summary']
-    # Keep distinct architectures visible when two cards share a display name.
-    variant = ''
-    if item['title'] in MULTI_ARCH_TITLES:
-        arch = p['Architecture']
-        label = {'iphoneos-arm64': '无根版', 'iphoneos-arm': '有根版'}.get(arch, arch)
-        variant = f'<span>{esc(label)}</span>'
-    arrow = '' if readonly else icon('ChevronRight')
-    picture = {'color': 'slate', 'icon': 'Archive'} if readonly else item
-    return f'''        <{tag} class="card{marker}" data-item data-cat="{category}" data-search="{esc(p['Name'])} {slug}"{href}>
-          {tile(picture)}
-          <div class="card-title">
-            <h3>{esc(item['title'])}</h3>
-            <div class="version"><span>{esc(p['Version'])}</span>{variant}<span>{CATEGORIES[category][0]}</span>{f'<span>{status}</span>' if readonly else ''}</div>
-          </div>
-          <p>{esc(summary)}</p>
-          {arrow}
-        </{tag}>'''
+    arch = ARCHES[p['Architecture']]
+    return f'''        <div class="entry">
+          <a class="card" {search_fields(slug, item, category)} href="./depictions/{slug}.html">
+            {tile(item)}
+            <div class="card-title">
+              <h3>{esc(item['title'])}</h3>
+              <div class="version"><span>{esc(p['Version'])}</span><span>{arch}</span><span>{CATEGORIES[category][0]}</span></div>
+              {event_label(slug)}
+            </div>
+            <p>{esc(item['summary'])}</p>
+          </a>
+          {bookmark(slug, item)}
+        </div>'''
 
 
 def empty():
     return f'''      <div id="empty" hidden>
         {icon('SearchX')}<h3>没有找到匹配的插件</h3>
+        <p></p>
         <button class="button secondary" id="reset">清除搜索和筛选</button>
       </div>'''
 
@@ -262,8 +290,8 @@ def home():
       </div>
 {empty()}
     </section>'''
-    page('index.html', 'home', '果果源 · Rootless 插件源',
-         '适用于 iOS 15+ 的 Rootless 插件源。浏览全部插件，查看中文说明、版本、依赖和截图，或添加到 Sileo。', body)
+    page('index.html', 'home', '果果源 · iOS 插件源',
+         '以 iOS 15+ 无根插件为主，也收录有根版本。浏览全部插件，查看中文说明、版本、依赖和截图，或添加到 Sileo。', body)
 
 
 def info(p, root, *, overview=False):
@@ -320,27 +348,20 @@ def catalog_icon(slug, key):
     return {'color': color, 'icon': symbol}
 
 
-_architectures = {}
-for _slug, _p in PACKAGES.items():
-    _architectures.setdefault(metadata(_slug)['title'], set()).add(_p['Architecture'])
-MULTI_ARCH_TITLES = {title for title, archs in _architectures.items() if len(archs) > 1}
-
-
 def catalog_entry(p):
     slug = p['Package']
     section = p['Section']
     key = SECTION_IDS[section]
     item = metadata(slug)
-    name = esc(p['Name'])
-    content = (f'{tile(item)}<span class="record-name"><strong>{name}</strong><code>{slug}</code></span>'
-               f'<span class="section-name">{section}</span><span class="record-version">{esc(p["Version"])}</span>')
-    attrs = f'class="record" data-item data-cat="{key}" data-search="{slug} {name}"'
-    if not item.get("reference"):
-        return f'        <a {attrs} href="./depictions/{slug}.html">{content}{icon("ChevronRight")}</a>'
-    return f'''        <article {attrs}>
-          <div class="record-heading">{content}</div>
-          <div class="record-body"><p>{record_note(p)}</p></div>
-        </article>'''
+    name = esc(item['title'])
+    arch = ARCHES[p['Architecture']]
+    return f'''        <div class="entry">
+          <a class="record" {search_fields(slug, item, key)} href="./depictions/{slug}.html">
+            {tile(item)}<span class="record-name"><strong>{name}</strong><code>{slug}</code>{event_label(slug)}</span>
+            <span class="section-name">{section}</span><span class="record-version">{esc(p["Version"])} · {arch}</span>
+          </a>
+          {bookmark(slug, item)}
+        </div>'''
 
 
 def catalog():
@@ -379,7 +400,12 @@ def gallery(slug, item):
         if not re.fullmatch(r'[\w.-]+\.(jpg|png|webp)', filename) or not (ROOT / 'depictions/img' / filename).is_file():
             raise ValueError(f'Missing screenshot: {filename}')
         label = f'{esc(item["title"])} 截图 {n}'
-        links.append(f'<a{size} href="img/{filename}"><img loading="lazy" src="img/{filename}" alt="{label}"></a>')
+        media = MEDIA[filename]
+        preview = media['web'].removeprefix('depictions/')
+        w, h = media['width'], media['height']
+        links.append(f'<a{size} href="img/{filename}" class="frame" aria-label="查看{label}">'
+                     f'<img loading="lazy" width="{w}" height="{h}" src="{preview}" alt="{label}">'
+                     '<span class="retry" hidden>加载失败，点此重试</span></a>')
     i = lambda name: icon(name, '../')
     return f'''          <section class="shots">
             <h2>{heading}<span>{len(pics)}</span></h2>
@@ -388,6 +414,8 @@ def gallery(slug, item):
           <dialog id="viewer" aria-label="查看插件截图">
             <button class="round close" data-close aria-label="关闭截图">{i('X')}</button>
             <button class="round prev" aria-label="上一张"{single}>{i('ChevronLeft')}</button>
+            <span class="loading" role="status" hidden>正在加载图片…</span>
+            <button type="button" class="retry-full" hidden>加载失败，重新加载</button>
             <img alt="">
             <button class="round next" aria-label="下一张"{single}>{i('ChevronRight')}</button>
             <div class="position" aria-live="polite"{single}></div>
@@ -395,39 +423,42 @@ def gallery(slug, item):
 
 
 def native_gallery(slug):
-    """Publish the same gallery and Chinese description inside Sileo."""
+    """Every package gets a native description, even when it has no screenshots."""
     item, p = metadata(slug), PACKAGES[slug]
     gallery_info = SCREENSHOTS.get(slug, item)
-    images = gallery_info.get('images', [])
-    if not images:
-        return
-    root = ROOT / 'depictions'
-    target = root / 'sileo' / (slug + '.json')
-    if p.get('SileoDepiction') != SOURCE + target.relative_to(ROOT).as_posix():
-        raise ValueError(f'Check SileoDepiction in Packages: {slug}')
+    urls = addresses(slug, item)
+    if any(p.get(k) != value for k, value in urls.items()):
+        raise ValueError(f'Stale metadata for {slug}. Run build.py --sync')
+    target = ROOT / 'depictions/sileo' / (slug + '.json')
     shots = []
-    for n, filename in enumerate(images, 1):
-        # Reuse original JPEGs. Serve a JPEG preview for WebP on older clients.
-        path = root / 'img' / filename
-        if path.suffix == '.webp':
-            path = (root / 'sileo/img' / filename).with_suffix('.jpg')
-        if not path.is_file():
-            raise ValueError(f'Missing Sileo screenshot: {path}')
-        shots.append({'url': SOURCE + path.relative_to(ROOT).as_posix(),
+    for n, filename in enumerate(gallery_info.get('images', []), 1):
+        media = MEDIA[filename]
+        shots.append({'url': SOURCE + media['preview'], 'fullSizeURL': SOURCE + media['native'],
                       'accessibilityText': f'{item["title"]} 截图 {n}'})
-    description = item.get('overview', p['Description'])
+    description = description_for(item, p)
     if item.get('note'):
         description += '\n\n' + item['note']
-    views = [
-        {'class': 'DepictionHeaderView', 'title': gallery_info.get('heading', '插件截图')},
-        {'class': 'DepictionScreenshotsView',
-         'itemSize': '{288, 220}' if gallery_info.get('wide') else '{160, 346}',
-         'itemCornerRadius': 12, 'screenshots': shots},
-        {'class': 'DepictionHeaderView', 'title': '插件说明'},
-        {'class': 'DepictionMarkdownView', 'markdown': description, 'useSpacing': True},
-        {'class': 'DepictionTableButtonView', 'title': '查看网页版',
-         'action': SOURCE + 'depictions/' + slug + '.html'},
-    ]
+    views = []
+
+    def block(text):
+        views.append({'class': 'DepictionMarkdownView', 'markdown': text, 'useSpacing': True})
+
+    if cautions(p):
+        block('**' + ' '.join(cautions(p)) + '**')
+    if shots:
+        views.extend([
+            {'class': 'DepictionHeaderView', 'title': gallery_info.get('heading', '插件截图')},
+            {'class': 'DepictionScreenshotsView',
+             'itemSize': '{288, 220}' if gallery_info.get('wide') else '{160, 346}',
+             'itemCornerRadius': 12, 'screenshots': shots},
+        ])
+    views.append({'class': 'DepictionHeaderView', 'title': '插件说明'})
+    block(description)
+    views.append({'class': 'DepictionHeaderView', 'title': '兼容性'})
+    block(ARCHES[p['Architecture']] + ' · ' + firmware(p) + '\n\n系统要求来自包内依赖，安装前请核对设备环境。')
+    if p.get('Conflicts'):
+        block('**声明冲突**\n\n' + '、'.join(k.strip() for k in p['Conflicts'].split(',')))
+    views.append({'class': 'DepictionTableButtonView', 'title': '查看网页版', 'action': urls['Depiction']})
     native = {'class': 'DepictionTabView', 'minVersion': '0.1',
               'tabs': [{'class': 'DepictionStackView', 'tabname': '详情', 'views': views}]}
     target.parent.mkdir(exist_ok=True)
@@ -435,23 +466,35 @@ def native_gallery(slug):
                       encoding='utf-8', newline='\n')
 
 
+def description_for(item, p):
+    description = item.get('overview', p['Description']).split('原名：')[0].strip()
+    return re.sub(r'https?://[^\s，。]+', '', description).strip()
+
+
+def compatibility(p):
+    notice = ''.join(f'<p class="caution">{esc(line)}</p>' for line in cautions(p))
+    conflicts = ''
+    if p.get('Conflicts'):
+        ids = ''.join(f'<li>{esc(key.strip())}</li>' for key in p['Conflicts'].split(','))
+        conflicts = (f'<details class="conflicts"><summary>声明冲突 · {len(p["Conflicts"].split(","))} 项</summary>'
+                     f'<ul class="dependencies">{ids}</ul></details>')
+    return f'''          <section class="compat">
+            <h2>兼容性</h2>
+            <p>{esc(firmware(p))} · {ARCHES[p["Architecture"]]} · {esc(p["Architecture"])}</p>
+            <p class="hint">系统要求来自包内依赖，安装前请核对设备环境。</p>
+            {notice}{conflicts}
+          </section>'''
+
+
 def detail(slug, path=None):
     item, p = metadata(slug), PACKAGES[slug]
     # An editorial overview describes the indexed record without a package CTA.
     overview = 'overview' in item
-    description = item.get('overview', p['Description'])
+    description = description_for(item, p)
     desc, name, version = map(esc, (description, p['Name'], p['Version']))
     title = esc(item['title'])
     category = CATEGORIES[item['category']][0]
     i = lambda name: icon(name, '../')
-    # Keep old bookmarks working without publishing unreviewed material.
-    if item.get('reference'):
-        body = f'''    <article class="reading">
-      <h1>{title}</h1>
-      <p>{record_note(p)}</p>
-    </article>'''
-        page('depictions/' + slug + '.html', 'detail', name + ' · 果果源', record_note(p), body)
-        return
     note = f'<p>{esc(item["note"])}</p>' if item.get('note') else ''
     full_name = f'<p class="full-name">{name}</p>' if title != name else ''
     body = f'''    <article class="product">
@@ -459,12 +502,14 @@ def detail(slug, path=None):
         {tile(item, '../')}
         <div>
           <h1>{title}</h1>
-          <div class="version"><span>{version}</span><span>{category}</span></div>
+          <div class="version"><span>{version}</span><span>{ARCHES[p["Architecture"]]}</span><span>{category}</span></div>
         </div>
+        {bookmark(slug, item, '../')}
         {'' if overview else add_button('../')}
       </div>
       <div class="product-content">
         <div class="reading">
+          {compatibility(p)}
           <section>
             <h2>插件说明</h2>
             <p>{desc}</p>
@@ -479,19 +524,30 @@ def detail(slug, path=None):
         </aside>
       </div>
     </article>'''
-    page('depictions/' + (path or slug + '.html'), 'detail', p['Name'] + ' · 果果源', description, body)
+    page('depictions/' + (path or slug + '.html'), 'detail', item['title'] + ' · 果果源', description, body)
 
 
 if __name__ == '__main__':
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument('--media', action='store_true', help='Render PNG icons and JPEG thumbnails with Node/Sharp')
+    cli.add_argument('--sync', action='store_true', help='Refresh APT links, event dates, compressed indexes and hashes')
+    options = cli.parse_args()
+    items = {k: metadata(k) for k in ORDER}
+    if options.media:
+        make_media(items, SCREENSHOTS)
+    MEDIA = read('media.json')
+    if options.sync:
+        sync_index(PACKAGES, items)
+        PACKAGES = packages()
+    UPDATES = read('updates.json')
+    if update_events(PACKAGES, UPDATES) != UPDATES:
+        raise ValueError('Version history needs a refresh. Run build.py --sync')
     home()
     catalog()
     for slug in ORDER:
-        if slug in FEATURES or not metadata(slug).get("reference"):
-            detail(slug)
-            native_gallery(slug)
-    # Keep a bookmarked URL that predates the current package identifier.
+        detail(slug)
+        native_gallery(slug)
     legacy = 'netskao.deletephotoscompletely-rootless'
     if legacy in FEATURED:
         detail(legacy, 'deletephotoscompletely-rootless.html')
-    linked = sum(not metadata(k).get('reference') for k in ORDER)
-    print(f'{linked} details, {len(PACKAGES)} packages, {ARCHIVED} archived')
+    print(f'{len(ORDER)} HTML + native depictions, {len(PACKAGES)} packages, {ARCHIVED} archived')

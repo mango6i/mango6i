@@ -16,8 +16,9 @@
           "itemCornerRadius": 12,
           "screenshots": [
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/lookinloader-1.jpg",
-              "accessibilityText": "LookinLoader-Rootless 截图 1"
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/067d5e0077fb4611.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/sileo/img/lookinloader-1.jpg",
+              "accessibilityText": "LookinLoader 截图 1"
             }
           ]
         },
@@ -27,7 +28,16 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "在主屏幕长按应用图标，可从菜单中加载 LookinServer 进行界面调试。原名：LookinLoader。",
+          "markdown": "在主屏幕长按应用图标，可从菜单中加载 LookinServer 进行界面调试。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "兼容性"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "无根版 · iOS ≥ 15.0\n\n系统要求来自包内依赖，安装前请核对设备环境。",
           "useSpacing": true
         },
         {

@@ -16,24 +16,29 @@
           "itemCornerRadius": 12,
           "screenshots": [
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/awemepurification-1.jpg",
-              "accessibilityText": "抖音净化-Rootless 截图 1"
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/c176ec7bbc526788.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/sileo/img/awemepurification-1.jpg",
+              "accessibilityText": "抖音净化 截图 1"
             },
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/awemepurification-2.jpg",
-              "accessibilityText": "抖音净化-Rootless 截图 2"
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/8612c3fed6994870.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/sileo/img/awemepurification-2.jpg",
+              "accessibilityText": "抖音净化 截图 2"
             },
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/awemepurification-3.jpg",
-              "accessibilityText": "抖音净化-Rootless 截图 3"
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/db2c051ffff453fd.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/sileo/img/awemepurification-3.jpg",
+              "accessibilityText": "抖音净化 截图 3"
             },
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/awemepurification-4.jpg",
-              "accessibilityText": "抖音净化-Rootless 截图 4"
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/eda8e349a5d8f3c6.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/sileo/img/awemepurification-4.jpg",
+              "accessibilityText": "抖音净化 截图 4"
             },
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/awemepurification-5.jpg",
-              "accessibilityText": "抖音净化-Rootless 截图 5"
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/c6cea043b2f77668.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/sileo/img/awemepurification-5.jpg",
+              "accessibilityText": "抖音净化 截图 5"
             }
           ]
         },
@@ -44,6 +49,15 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "在抖音的设置中调整界面精简选项。仅支持抖音 25.8.0 及以上版本。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "兼容性"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "无根版 · iOS ≥ 15.0\n\n系统要求来自包内依赖，安装前请核对设备环境。",
           "useSpacing": true
         },
         {

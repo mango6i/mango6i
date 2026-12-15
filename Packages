@@ -13,11 +13,11 @@ Section: 常用
 Homepage: https://mango6i.github.io/mango6i/depictions/acreson.rootless.cj.goodwifi.html
 Author: julioverne
 Description: 显示已保存 Wi-Fi 密码并提供增强的 Wi-Fi 配置界面，已添加简体中文。
-Depiction: https://mango6i.github.io/mango6i/depictions/acreson.rootless.cj.goodwifi.html
-SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/acreson.rootless.cj.goodwifi.json
 Name: GoodWiFi
 Sponsor: 搬运工
-Icon: https://chinesebuilding.club/pic/cydia.png
+Icon: https://mango6i.github.io/mango6i/assets/packages/blue-Wifi.png
+Depiction: https://mango6i.github.io/mango6i/depictions/acreson.rootless.cj.goodwifi.html
+SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/acreson.rootless.cj.goodwifi.json
 
 Package: byg.iosios.net.batterypercent.rootless
 Version: 1.1-1
@@ -34,10 +34,11 @@ Section: 常用
 Homepage: https://mango6i.github.io/mango6i/depictions/byg.iosios.net.batterypercent.rootless.html
 Author: Netskao
 Description: 启用系统原生电池百分比，并加深边框与充电时的电池颜色。
-Depiction: https://mango6i.github.io/mango6i/depictions/byg.iosios.net.batterypercent.rootless.html
 Name: BatteryPercentX电量百分比
 Sponsor: 搬运工
-Icon: https://chinesebuilding.club/pic/cydia.png
+Icon: https://mango6i.github.io/mango6i/assets/packages/green-BatteryCharging.png
+Depiction: https://mango6i.github.io/mango6i/depictions/byg.iosios.net.batterypercent.rootless.html
+SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/byg.iosios.net.batterypercent.rootless.json
 
 Package: byg.iosios.net.crane-rootless
 Version: 1.3.14-6
@@ -55,12 +56,12 @@ Section: 常用
 Homepage: https://mango6i.github.io/mango6i/depictions/byg.iosios.net.crane-rootless.html
 Author: opa334
 Description: 为同一应用创建多个数据容器以实现多开；切换或删除容器会丢失容器内数据，请先备份。正版授权版。
-Depiction: https://mango6i.github.io/mango6i/depictions/byg.iosios.net.crane-rootless.html
-SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/byg.iosios.net.crane-rootless.json
 Name: Crane软件多开神器正版
 Sponsor: 搬运工
-Icon: https://chinesebuilding.club/pic/cydia.png
 Tag: Cydia
+Icon: https://mango6i.github.io/mango6i/assets/packages/orange-Layers.png
+Depiction: https://mango6i.github.io/mango6i/depictions/byg.iosios.net.crane-rootless.html
+SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/byg.iosios.net.crane-rootless.json
 
 Package: byg.iosios.net.icleanerpro
 Version: 7.10.0
@@ -78,11 +79,11 @@ Section: 常用
 Homepage: https://mango6i.github.io/mango6i/depictions/byg.iosios.net.icleanerpro.html
 Author: Ivano Bilenchi
 Description: iOS 系统垃圾清理与管理工具；会清理系统和应用数据，操作不可恢复，请先备份。第三方修改版会替换现有版本。
-Depiction: https://mango6i.github.io/mango6i/depictions/byg.iosios.net.icleanerpro.html
-SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/byg.iosios.net.icleanerpro.json
 Name: iCleaner Pro小扫把清理垃圾工具
 Sponsor: 搬运工
-Icon: https://chinesebuilding.club/pic/cydia.png
+Icon: https://mango6i.github.io/mango6i/assets/packages/blue-Sparkles.png
+Depiction: https://mango6i.github.io/mango6i/depictions/byg.iosios.net.icleanerpro.html
+SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/byg.iosios.net.icleanerpro.json
 
 Package: byg.iosios.net.lstimeseconds16
 Version: 0.3
@@ -98,11 +99,11 @@ Section: 常用
 Homepage: https://mango6i.github.io/mango6i/depictions/byg.iosios.net.lstimeseconds16.html
 Author: b4db1r3
 Description: 在锁屏时间中显示秒数，已汉化。
-Depiction: https://mango6i.github.io/mango6i/depictions/byg.iosios.net.lstimeseconds16.html
-SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/byg.iosios.net.lstimeseconds16.json
 Name: LSTimeSeconds时间显秒
 Sponsor: 搬运工
-Icon: https://chinesebuilding.club/pic/cydia.png
+Icon: https://mango6i.github.io/mango6i/assets/packages/indigo-Clock.png
+Depiction: https://mango6i.github.io/mango6i/depictions/byg.iosios.net.lstimeseconds16.html
+SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/byg.iosios.net.lstimeseconds16.json
 
 Package: byg.iosios.net.noredirects
 Version: 2.1
@@ -120,11 +121,11 @@ Section: 常用
 Homepage: https://mango6i.github.io/mango6i/depictions/byg.iosios.net.noredirects.html
 Author: Lessica
 Description: 阻止指定应用跳转到 App Store、Safari 或其他应用；请勿与其他源的同名改版叠装，安装会替换现有版本。
-Depiction: https://mango6i.github.io/mango6i/depictions/byg.iosios.net.noredirects.html
-SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/byg.iosios.net.noredirects.json
 Name: NoRedirect禁止跳转
 Sponsor: 搬运工
-Icon: https://chinesebuilding.club/pic/cydia.png
+Icon: https://mango6i.github.io/mango6i/assets/packages/coral-Ban.png
+Depiction: https://mango6i.github.io/mango6i/depictions/byg.iosios.net.noredirects.html
+SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/byg.iosios.net.noredirects.json
 
 Package: byg.iosios.net.tweaktool
 Version: 2.0.0-beta
@@ -140,11 +141,11 @@ Section: 常用
 Homepage: https://mango6i.github.io/mango6i/depictions/byg.iosios.net.tweaktool.html
 Author: 预言小猫
 Description: 面向 Dopamine 等无根越狱环境的一键备份与恢复工具，用于备份插件及其配置；2.0.0-beta 为测试版，操作前请备份数据。
-Depiction: https://mango6i.github.io/mango6i/depictions/byg.iosios.net.tweaktool.html
-SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/byg.iosios.net.tweaktool.json
 Name: TweakTool插件备份
 Sponsor: 搬运工
-Icon: https://chinesebuilding.club/pic/cydia.png
+Icon: https://mango6i.github.io/mango6i/assets/packages/teal-DatabaseBackup.png
+Depiction: https://mango6i.github.io/mango6i/depictions/byg.iosios.net.tweaktool.html
+SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/byg.iosios.net.tweaktool.json
 
 Package: com.codex.fishingguest
 Version: 1.2.0
@@ -159,8 +160,10 @@ SHA256: 597a2728df0ece241c499fe1161e9c95ab137a7b4ea2accbaf76c7e7a5250877
 Section: 常用
 Homepage: https://mango6i.github.io/mango6i/depictions/com.codex.fishingguest.html
 Description: 为八方游戏 5.2.3 提供常驻访客菜单与客户端广告控制；仅本地界面控制，不修改服务器、库存、支付或抓牌结果。可能替换现有版本。
-Depiction: https://mango6i.github.io/mango6i/depictions/com.codex.fishingguest.html
 Name: Fishing Guest Client Controls (Personal)
+Icon: https://mango6i.github.io/mango6i/assets/packages/teal-Fish.png
+Depiction: https://mango6i.github.io/mango6i/depictions/com.codex.fishingguest.html
+SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/com.codex.fishingguest.json
 
 Package: com.cydiabc.appdata-rootless
 Version: 1.4.7
@@ -177,13 +180,13 @@ Section: 常用
 Homepage: https://mango6i.github.io/mango6i/depictions/com.cydiabc.appdata-rootless.html
 Author: Fouad Raheb
 Description: 从主屏幕图标快捷菜单查看和管理应用数据，已汉化；重置数据或卸载应用会清除对应数据，请先备份。
-Depiction: https://mango6i.github.io/mango6i/depictions/com.cydiabc.appdata-rootless.html
-SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/com.cydiabc.appdata-rootless.json
 Name: AppData应用数据
 A12: 1
 Sponsor: Ai-小苹果™
-Icon: file:///Applications/Cydia.app/Sections/Utilities.png
 Icon2: 5.png
+Icon: https://mango6i.github.io/mango6i/assets/packages/violet-AppData.png
+Depiction: https://mango6i.github.io/mango6i/depictions/com.cydiabc.appdata-rootless.html
+SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/com.cydiabc.appdata-rootless.json
 
 Package: com.cydiabc.appsyncunified-rootless
 Version: 116.0
@@ -201,12 +204,13 @@ Section: 常用
 Homepage: https://mango6i.github.io/mango6i/depictions/com.cydiabc.appsyncunified-rootless.html
 Author: Karen/あけみ, Linus Yang
 Description: 关闭应用签名校验以安装未签名应用；会替换现有 AppSync 同类版本，安装来源不明应用存在安全风险。
-Depiction: https://mango6i.github.io/mango6i/depictions/com.cydiabc.appsyncunified-rootless.html
 Name: AppSync Unified关闭签名
 A12: 1
 Sponsor: Karen/あけみ, Linus Yang
-Icon: file:///Applications/Cydia.app/Sections/System.png
 Icon2: 16.png
+Icon: https://mango6i.github.io/mango6i/assets/packages/teal-Sync.png
+Depiction: https://mango6i.github.io/mango6i/depictions/com.cydiabc.appsyncunified-rootless.html
+SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/com.cydiabc.appsyncunified-rootless.json
 
 Package: com.cydiabc.cconandoff-rootless
 Version: 1.1.0
@@ -224,12 +228,13 @@ Section: 常用
 Homepage: https://mango6i.github.io/mango6i/depictions/com.cydiabc.cconandoff-rootless.html
 Author: PoomSmart
 Description: 在控制中心真正开启或关闭 Wi-Fi 与蓝牙，安装后需注销生效。
-Depiction: https://mango6i.github.io/mango6i/depictions/com.cydiabc.cconandoff-rootless.html
 Name: CC On & Off关闭蓝牙_WiFi
 A12: 1
 Sponsor: Ai-小苹果™
-Icon: file:///Applications/Cydia.app/Sections/System.png
 Icon2: 16.png
+Icon: https://mango6i.github.io/mango6i/assets/packages/blue-OnOff.png
+Depiction: https://mango6i.github.io/mango6i/depictions/com.cydiabc.cconandoff-rootless.html
+SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/com.cydiabc.cconandoff-rootless.json
 
 Package: com.cydiabc.ccpower-rootless
 Version: 1.9-4
@@ -246,13 +251,13 @@ Section: 常用
 Homepage: https://mango6i.github.io/mango6i/depictions/com.cydiabc.ccpower-rootless.html
 Author: Netskao
 Description: 在控制中心添加关机、重启、注销、软重启、安全模式和重建桌面图标等快捷操作。
-Depiction: https://mango6i.github.io/mango6i/depictions/com.cydiabc.ccpower-rootless.html
-SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/com.cydiabc.ccpower-rootless.json
 Name: CCPower控制中心增强
 A12: 1
 Sponsor: Ai-小苹果™
-Icon: file:///Applications/Cydia.app/Sections/System.png
 Icon2: 16.png
+Icon: https://mango6i.github.io/mango6i/assets/packages/coral-Power.png
+Depiction: https://mango6i.github.io/mango6i/depictions/com.cydiabc.ccpower-rootless.html
+SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/com.cydiabc.ccpower-rootless.json
 
 Package: com.dao.satella
 Version: 1.9.0-1
@@ -269,9 +274,10 @@ Section: 常用
 Homepage: https://mango6i.github.io/mango6i/depictions/com.dao.satella.html
 Author: Paisseon
 Description: 应用内购买旁路工具，已包含简体中文包；会替换现有版本，且可能违反应用服务条款。
+Name: Satella 中文版(rootless)
+Icon: https://mango6i.github.io/mango6i/assets/packages/violet-Orbit.png
 Depiction: https://mango6i.github.io/mango6i/depictions/com.dao.satella.html
 SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/com.dao.satella.json
-Name: Satella 中文版(rootless)
 
 Package: com.officialscheduler.mterminal-rootless
 Version: 1.4-1
@@ -291,6 +297,7 @@ Homepage: https://bitbucket.org/lordscotland/mterminal
 Author: lordscotland
 Description: 基于 MobileTerminal 的终端应用，支持全屏显示。原名：MTerminal。
 Name: MTerminal-Rootless
+Icon: https://mango6i.github.io/mango6i/assets/packages/slate-SquareTerminal.png
 Depiction: https://mango6i.github.io/mango6i/depictions/com.officialscheduler.mterminal-rootless.html
 SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/com.officialscheduler.mterminal-rootless.json
 
@@ -309,12 +316,13 @@ Section: 常用
 Homepage: https://mango6i.github.io/mango6i/depictions/com.opa334.altlist.html
 Author: opa334 <opa334@protonmail.com>
 Description: 为其他插件的设置页提供应用列表与选择器。
-Depiction: https://mango6i.github.io/mango6i/depictions/com.opa334.altlist.html
-SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/com.opa334.altlist.json
 Name: AltList
 Sponsor: thebigboss.org <http://thebigboss.org>
 dev: opa334
 Tag: purpose::library
+Icon: https://mango6i.github.io/mango6i/assets/packages/blue-AltList.png
+Depiction: https://mango6i.github.io/mango6i/depictions/com.opa334.altlist.html
+SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/com.opa334.altlist.json
 
 Package: com.opa334.ccsupport
 Version: 1.3.13.1
@@ -334,10 +342,10 @@ Section: 常用
 Homepage: https://mango6i.github.io/mango6i/depictions/com.opa334.ccsupport.html
 Author: opa334
 Description: 为控制中心模块提供支持的依赖；本包为非官方测试版，与正式版包名相同，安装会替换正式版。
+Name: CCSupport
+Icon: https://mango6i.github.io/mango6i/assets/packages/indigo-Squares.png
 Depiction: https://mango6i.github.io/mango6i/depictions/com.opa334.ccsupport.html
 SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/com.opa334.ccsupport.json
-Name: CCSupport
-Icon: https://cydia.ichitaso.com/depiction/ccsupport/icon.png
 
 Package: com.opa334.libsandy
 Version: 1.1.6-4
@@ -355,11 +363,13 @@ Section: 常用
 Homepage: https://mango6i.github.io/mango6i/depictions/com.opa334.libsandy.html
 Author: opa334 <opa334@protonmail.com>
 Description: 提供在越狱环境中安全管理沙盒扩展的依赖库。
-Depiction: https://mango6i.github.io/mango6i/depictions/com.opa334.libsandy.html
 Name: libSandy
 Sponsor: thebigboss.org <http://thebigboss.org>
 dev: opa334
 Tag: purpose::extension, role::developer
+Icon: https://mango6i.github.io/mango6i/assets/packages/orange-Box.png
+Depiction: https://mango6i.github.io/mango6i/depictions/com.opa334.libsandy.html
+SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/com.opa334.libsandy.json
 
 Package: com.opa334.libundirect
 Version: 1.1.6
@@ -375,11 +385,13 @@ Section: 常用
 Homepage: https://mango6i.github.io/mango6i/depictions/com.opa334.libundirect.html
 Author: opa334 <opa334@protonmail.com>
 Description: 用于 objc_direct 方法的补丁查找与重绑定依赖库。
-Depiction: https://mango6i.github.io/mango6i/depictions/com.opa334.libundirect.html
 Name: libundirect
 Sponsor: thebigboss.org <http://thebigboss.org>
 dev: opa334
 Tag: purpose::library
+Icon: https://mango6i.github.io/mango6i/assets/packages/slate-CodeXml.png
+Depiction: https://mango6i.github.io/mango6i/depictions/com.opa334.libundirect.html
+SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/com.opa334.libundirect.json
 
 Package: netskao.3dnetworkfixer-rootless
 Version: 1.1-8
@@ -396,6 +408,7 @@ Section: 插件工具
 Author: Netskao
 Description: 从主屏幕图标的快捷菜单修复应用联网权限。原包仅标注适用 iOS 15 的无根环境。原名：3DNetworkFixer。
 Name: 3DNetworkFixer-Rootless
+Icon: https://mango6i.github.io/mango6i/assets/packages/blue-Wifi.png
 Depiction: https://mango6i.github.io/mango6i/depictions/netskao.3dnetworkfixer-rootless.html
 SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.3dnetworkfixer-rootless.json
 
@@ -414,6 +427,7 @@ Section: 插件工具
 Author: Netskao
 Description: 在键盘底部添加撤销、重做、全选、复制、剪切和粘贴按钮。原名：ActionBar Reborn。
 Name: ActionBar Reborn
+Icon: https://mango6i.github.io/mango6i/assets/packages/indigo-Keyboard.png
 Depiction: https://mango6i.github.io/mango6i/depictions/netskao.actionbarreborn.html
 SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.actionbarreborn.json
 
@@ -432,6 +446,9 @@ Section: 旧版归档
 Author: Netskao
 Description: 支付宝去除底部理财选项(理财是不可能理财的, 只有收收钱勉强维持生活), 固定每天10w步
 Name: 支付宝 Hooks-Rootless
+Icon: https://mango6i.github.io/mango6i/assets/packages/blue-Wifi.png
+Depiction: https://mango6i.github.io/mango6i/depictions/netskao.alipayhooks-rootless.html
+SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.alipayhooks-rootless.json
 
 Package: netskao.alipayscan-rootless
 Version: 1.2-2
@@ -448,6 +465,7 @@ Section: 插件工具
 Author: Netskao
 Description: 在「设置」的「控制中心」里添加此开关，即可从控制中心打开支付宝扫一扫。原名：AlipayScan。
 Name: AlipayScan-Rootless
+Icon: https://mango6i.github.io/mango6i/assets/packages/blue-ScanLine.png
 Depiction: https://mango6i.github.io/mango6i/depictions/netskao.alipayscan-rootless.html
 SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.alipayscan-rootless.json
 
@@ -468,6 +486,9 @@ Homepage: https://netskao.lanzoui.com/i4OWGvh9j9a
 Author: Netskao
 Description: AltStorePatch，无需连接一次电脑和无需手动修改ALTDeviceID即可正常使用AltStore签名 1.点击更多信息安装AltStore主程序，或者自己随便哪里安装AltStore主程序 2.安装本AltStorePatch，源https://repo.initnil.com 3.安装守护AltDaemon，源https://chariz.com/ 4.注销手机，然后进入AltStore直接正常使用吧 很惭愧做了一点微小的工作
 Name: AltStorePatch
+Icon: https://mango6i.github.io/mango6i/assets/packages/blue-Package.png
+Depiction: https://mango6i.github.io/mango6i/depictions/netskao.altstorepatch.html
+SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.altstorepatch.json
 
 Package: netskao.autoclosefolder
 Version: 1.1-2
@@ -484,6 +505,9 @@ Section: 插件工具
 Author: Netskao
 Description: 从主屏幕文件夹打开应用后，自动收起文件夹。原名：AutoCloseFolder。
 Name: AutoCloseFolder
+Icon: https://mango6i.github.io/mango6i/assets/packages/orange-FolderClosed.png
+Depiction: https://mango6i.github.io/mango6i/depictions/netskao.autoclosefolder.html
+SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.autoclosefolder.json
 
 Package: netskao.autofaceunlock-rootless
 Version: 1.1-7
@@ -500,6 +524,7 @@ Section: 插件工具
 Author: Netskao
 Description: 面容识别成功后无需上滑即可解锁。可延迟解锁，或在有通知、播放音乐、打开手电筒时暂停。请勿与同类插件共用。原名：AutoFaceUnlock。
 Name: AutoFaceUnlock-Rootless
+Icon: https://mango6i.github.io/mango6i/assets/packages/teal-ScanFace.png
 Depiction: https://mango6i.github.io/mango6i/depictions/netskao.autofaceunlock-rootless.html
 SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.autofaceunlock-rootless.json
 
@@ -518,6 +543,7 @@ Section: 插件工具
 Author: Netskao
 Description: 在抖音的设置中调整界面精简选项。仅支持抖音 25.8.0 及以上版本。
 Name: 抖音净化-Rootless
+Icon: https://mango6i.github.io/mango6i/assets/packages/slate-Sparkles.png
 Depiction: https://mango6i.github.io/mango6i/depictions/netskao.awemepurification-rootless.html
 SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.awemepurification-rootless.json
 
@@ -536,6 +562,7 @@ Section: 插件工具
 Author: Netskao
 Description: 轻点状态栏电池图标查看电池参数。轻点信息窗口刷新，长按复制。原名：BarBatteryInfo。
 Name: BarBatteryInfo
+Icon: https://mango6i.github.io/mango6i/assets/packages/teal-Battery.png
 Depiction: https://mango6i.github.io/mango6i/depictions/netskao.barbatteryinfo.html
 SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.barbatteryinfo.json
 
@@ -554,6 +581,9 @@ Section: 插件工具
 Author: Netskao
 Description: 显示原生电池百分比，并加深电池边框和充电时的颜色。原名：BatteryPercentX。
 Name: BatteryPercentX
+Icon: https://mango6i.github.io/mango6i/assets/packages/green-BatteryCharging.png
+Depiction: https://mango6i.github.io/mango6i/depictions/netskao.batterypercentx.html
+SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.batterypercentx.json
 
 Package: netskao.bdwphooks
 Version: 1.1-7
@@ -570,6 +600,9 @@ Section: 插件工具
 Author: Netskao
 Description: 长按已下载的文件即可分享或在 Filza 中查看，并可隐藏广告。仅支持百度网盘 11.20.0 及以上版本。原名：百度网盘 Hooks。
 Name: 百度网盘 Hooks
+Icon: https://mango6i.github.io/mango6i/assets/packages/blue-CloudDownload.png
+Depiction: https://mango6i.github.io/mango6i/depictions/netskao.bdwphooks.html
+SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.bdwphooks.json
 
 Package: netskao.blblnoads-rootless
 Version: 1.1-2
@@ -586,6 +619,9 @@ Section: 界面精简
 Author: Netskao
 Description: 隐藏启动广告、信息流推广和部分底栏入口。仅支持哔哩哔哩 7.48.0 及以上版本。原名：哔哩哔哩 NoAds。
 Name: 哔哩哔哩 NoAds-Rootless
+Icon: https://mango6i.github.io/mango6i/assets/packages/pink-Play.png
+Depiction: https://mango6i.github.io/mango6i/depictions/netskao.blblnoads-rootless.html
+SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.blblnoads-rootless.json
 
 Package: netskao.ccbadgeclear-rootless
 Version: 1.2-5
@@ -602,6 +638,7 @@ Section: 插件工具
 Author: Netskao
 Description: 在控制中心一次清除主屏幕应用的红色角标。原包仅标注适用 iOS 15 的无根环境。原名：CCBadgeClear。
 Name: CCBadgeClear-Rootless
+Icon: https://mango6i.github.io/mango6i/assets/packages/coral-BellOff.png
 Depiction: https://mango6i.github.io/mango6i/depictions/netskao.ccbadgeclear-rootless.html
 SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.ccbadgeclear-rootless.json
 
@@ -620,6 +657,9 @@ Section: 插件工具
 Author: Netskao
 Description: 在控制中心切换 2G、3G、4G 或 5G。仅显示设备设置中可用的网络制式。原名：CCCellularRate。
 Name: CCCellularRate-Rootless
+Icon: https://mango6i.github.io/mango6i/assets/packages/green-Radio.png
+Depiction: https://mango6i.github.io/mango6i/depictions/netskao.cccellularrate-rootless.html
+SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.cccellularrate-rootless.json
 
 Package: netskao.ccpower
 Version: 1.9-3
@@ -636,6 +676,7 @@ Section: 插件工具
 Author: Netskao
 Description: 在控制中心添加电源操作快捷入口。适用于 iOS 11 至 15。原名：CCPower。
 Name: CCPower
+Icon: https://mango6i.github.io/mango6i/assets/packages/coral-Power.png
 Depiction: https://mango6i.github.io/mango6i/depictions/netskao.ccpower.html
 SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.ccpower.json
 
@@ -654,6 +695,7 @@ Section: 插件工具
 Author: Netskao
 Description: 在控制中心启用或停用双卡设备上的某一张 SIM 卡。原名：CCSIM。
 Name: CCSIM-Rootless
+Icon: https://mango6i.github.io/mango6i/assets/packages/indigo-Smartphone.png
 Depiction: https://mango6i.github.io/mango6i/depictions/netskao.ccsim-rootless.html
 SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.ccsim-rootless.json
 
@@ -672,6 +714,7 @@ Section: 插件工具
 Author: Netskao
 Description: 在控制中心切换双卡设备用于蜂窝数据的号码。原名：CCSwitchData。
 Name: CCSwitchData-Rootless
+Icon: https://mango6i.github.io/mango6i/assets/packages/green-ArrowUpDown.png
 Depiction: https://mango6i.github.io/mango6i/depictions/netskao.ccswitchdata-rootless.html
 SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.ccswitchdata-rootless.json
 
@@ -690,6 +733,7 @@ Section: 插件工具
 Author: Netskao
 Description: 调整全面屏键盘底部留白及地球仪按键的位置。原名：ClassicKeyboardXS。
 Name: ClassicKeyboardXS-Rootless
+Icon: https://mango6i.github.io/mango6i/assets/packages/slate-Keyboard.png
 Depiction: https://mango6i.github.io/mango6i/depictions/netskao.classickeyboardxs-rootless.html
 SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.classickeyboardxs-rootless.json
 
@@ -708,9 +752,10 @@ Section: 常用
 Homepage: https://mango6i.github.io/mango6i/depictions/deletephotoscompletely-rootless.html
 Author: Netskao
 Description: 在相册中添加彻底删除选项；彻底删除后无法从「最近删除」恢复。
-Depiction: https://mango6i.github.io/mango6i/depictions/deletephotoscompletely-rootless.html
-SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.deletephotoscompletely-rootless.json
 Name: DeletePhotosCompletely
+Icon: https://mango6i.github.io/mango6i/assets/packages/pink-Trash2.png
+Depiction: https://mango6i.github.io/mango6i/depictions/netskao.deletephotoscompletely-rootless.html
+SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.deletephotoscompletely-rootless.json
 
 Package: netskao.disablectnotifyui-rootless
 Version: 1.1-1
@@ -727,6 +772,9 @@ Section: 插件工具
 Author: Netskao
 Description: 关闭运营商发来的欢迎提示。原名：DisableCTNotifyUI。
 Name: DisableCTNotifyUI-Rootless
+Icon: https://mango6i.github.io/mango6i/assets/packages/green-Phone.png
+Depiction: https://mango6i.github.io/mango6i/depictions/netskao.disablectnotifyui-rootless.html
+SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.disablectnotifyui-rootless.json
 
 Package: netskao.disablepastetips-rootless
 Version: 1.1-5
@@ -743,6 +791,7 @@ Section: 插件工具
 Author: Netskao
 Description: 隐藏系统粘贴提示。原包仅标注适用 iOS 15 的无根环境。原名：DisablePasteTips。
 Name: DisablePasteTips-Rootless
+Icon: https://mango6i.github.io/mango6i/assets/packages/orange-Clipboard.png
 Depiction: https://mango6i.github.io/mango6i/depictions/netskao.disablepastetips-rootless.html
 SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.disablepastetips-rootless.json
 
@@ -761,6 +810,9 @@ Section: 插件工具
 Author: Netskao
 Description: 关闭相机拍照时的快门声。原名：DisableShutterSound。
 Name: DisableShutterSound
+Icon: https://mango6i.github.io/mango6i/assets/packages/slate-CameraOff.png
+Depiction: https://mango6i.github.io/mango6i/depictions/netskao.disableshuttersound.html
+SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.disableshuttersound.json
 
 Package: netskao.disabletestflightblock-rootless
 Version: 1.1-4
@@ -777,6 +829,9 @@ Section: 旧版归档
 Author: Netskao
 Description: 解除国区账号无法下载国区AppSrore内已下架或者未上架国区的对应TestFlight应用
 Name: DisableTestFlightBlock-Rootless
+Icon: https://mango6i.github.io/mango6i/assets/packages/orange-Ban.png
+Depiction: https://mango6i.github.io/mango6i/depictions/netskao.disabletestflightblock-rootless.html
+SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.disabletestflightblock-rootless.json
 
 Package: netskao.dndbannerpypass
 Version: 1.1-1
@@ -793,6 +848,9 @@ Section: 插件工具
 Author: Netskao
 Description: 在设置中选择应用，允许其在勿扰模式开启时显示通知横幅。原名：DNDBannerBypass。
 Name: DNDBannerBypass
+Icon: https://mango6i.github.io/mango6i/assets/packages/indigo-Moon.png
+Depiction: https://mango6i.github.io/mango6i/depictions/netskao.dndbannerpypass.html
+SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.dndbannerpypass.json
 
 Package: netskao.filzacrack-rootless
 Version: 1.1-8
@@ -810,6 +868,9 @@ Homepage: https://tigisoftware.com/cydia/
 Author: Netskao
 Description: Filza 解锁全部功能，主程序请从官方源安装。
 Name: Filza Crack-Rootless
+Icon: https://mango6i.github.io/mango6i/assets/packages/violet-FolderClosed.png
+Depiction: https://mango6i.github.io/mango6i/depictions/netskao.filzacrack-rootless.html
+SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.filzacrack-rootless.json
 
 Package: netskao.flexlist-rootless
 Version: 1.4-1
@@ -826,6 +887,7 @@ Section: 插件工具
 Author: Netskao
 Description: 为 FLEX 调试工具提供统一入口。原名：FLEXList。
 Name: FLEXList-Rootless
+Icon: https://mango6i.github.io/mango6i/assets/packages/teal-ListChecks.png
 Depiction: https://mango6i.github.io/mango6i/depictions/netskao.flexlist-rootless.html
 SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.flexlist-rootless.json
 
@@ -844,6 +906,7 @@ Section: 插件工具
 Author: Netskao
 Description: 隐藏屏幕底部的手势指示条，保留原有退出手势。原名：HideAllBar。
 Name: HideAllBar-Rootless
+Icon: https://mango6i.github.io/mango6i/assets/packages/blue-Smartphone.png
 Depiction: https://mango6i.github.io/mango6i/depictions/netskao.hideallbar-rootless.html
 SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.hideallbar-rootless.json
 
@@ -862,6 +925,7 @@ Section: 插件工具
 Author: Netskao
 Description: 截屏后隐藏左下角的预览缩略图，保留闪屏效果。原名：HideScreenshotPreview。
 Name: HideScreenshotPreview-Rootless
+Icon: https://mango6i.github.io/mango6i/assets/packages/violet-Images.png
 Depiction: https://mango6i.github.io/mango6i/depictions/netskao.hidescreenshotpreview-rootless.html
 SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.hidescreenshotpreview-rootless.json
 
@@ -880,6 +944,9 @@ Section: 旧版归档
 Author: Netskao
 Description: 很皮语音包Hooks, 解锁VIP语音包, 去除所有广告, 增加长按语音下载
 Name: 很皮语音包 Hooks-Rootless
+Icon: https://mango6i.github.io/mango6i/assets/packages/violet-NotebookText.png
+Depiction: https://mango6i.github.io/mango6i/depictions/netskao.hpyybhooks-rootless.html
+SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.hpyybhooks-rootless.json
 
 Package: netskao.imgplaycrack-rootless
 Version: 1.1-5
@@ -896,6 +963,9 @@ Section: 旧版归档
 Author: Netskao
 Description: ImgPlay解锁全功能，仅支持6.3.2及以上版本
 Name: ImgPlay Crack-Rootless
+Icon: https://mango6i.github.io/mango6i/assets/packages/coral-Images.png
+Depiction: https://mango6i.github.io/mango6i/depictions/netskao.imgplaycrack-rootless.html
+SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.imgplaycrack-rootless.json
 
 Package: netskao.injectipa-rootless
 Version: 1.4-4
@@ -912,6 +982,9 @@ Section: 旧版归档
 Author: Netskao
 Description: injectipa是一款命令行一键注入dylib到ipa工具. 用法: injectipa ipa路径 dylib路径 (如有多个dylib依次填写在末尾即可), 其它参数执行injectipa查看即可, 注入完成后的IPA需要签名使用
 Name: injectipa-Rootless
+Icon: https://mango6i.github.io/mango6i/assets/packages/teal-SquareTerminal.png
+Depiction: https://mango6i.github.io/mango6i/depictions/netskao.injectipa-rootless.html
+SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.injectipa-rootless.json
 
 Package: netskao.killapps-rootless
 Version: 1.2-2
@@ -928,6 +1001,7 @@ Section: 插件工具
 Author: Netskao
 Description: 在应用切换器中一键清理后台应用，可设置保留名单和上滑清理名单。原名：KillApps。
 Name: KillApps-Rootless
+Icon: https://mango6i.github.io/mango6i/assets/packages/coral-AppWindow.png
 Depiction: https://mango6i.github.io/mango6i/depictions/netskao.killapps-rootless.html
 SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.killapps-rootless.json
 
@@ -946,6 +1020,9 @@ Section: 旧版归档
 Author: Netskao
 Description: 解锁Limneos所有插件全功能
 Name: Limneos Crack-Rootless
+Icon: https://mango6i.github.io/mango6i/assets/packages/indigo-LockKeyhole.png
+Depiction: https://mango6i.github.io/mango6i/depictions/netskao.limneoscrack-rootless.html
+SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.limneoscrack-rootless.json
 
 Package: netskao.lookinloader-rootless
 Version: 1.2-0
@@ -963,6 +1040,7 @@ Homepage: https://github.com/QMUI/LookinServer
 Author: Netskao
 Description: 在主屏幕长按应用图标，可从菜单中加载 LookinServer 进行界面调试。原名：LookinLoader。
 Name: LookinLoader-Rootless
+Icon: https://mango6i.github.io/mango6i/assets/packages/indigo-Layers.png
 Depiction: https://mango6i.github.io/mango6i/depictions/netskao.lookinloader-rootless.html
 SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.lookinloader-rootless.json
 
@@ -981,6 +1059,9 @@ Section: 界面精简
 Author: Netskao
 Description: 隐藏芒果 TV 的开屏、暂停和悬浮广告。原名：芒果TV NoAds。
 Name: 芒果TV NoAds-Rootless
+Icon: https://mango6i.github.io/mango6i/assets/packages/orange-Play.png
+Depiction: https://mango6i.github.io/mango6i/depictions/netskao.mgtvnoads-rootless.html
+SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.mgtvnoads-rootless.json
 
 Package: netskao.noteswordcount
 Version: 1.1-1
@@ -997,6 +1078,7 @@ Section: 插件工具
 Author: Netskao
 Description: 在备忘录正文上方显示当前笔记的总字数。原名：NotesWordCount。
 Name: NotesWordCount
+Icon: https://mango6i.github.io/mango6i/assets/packages/orange-NotebookText.png
 Depiction: https://mango6i.github.io/mango6i/depictions/netskao.noteswordcount.html
 SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.noteswordcount.json
 
@@ -1015,6 +1097,7 @@ Section: 插件工具
 Author: Netskao
 Description: 在横屏游戏中下拉查看时间和电量，可自定义字体、配色与振动反馈。部分游戏可能无法唤出。原名：PerfectGrabber。
 Name: PerfectGrabber-Rootless
+Icon: https://mango6i.github.io/mango6i/assets/packages/blue-Clock.png
 Depiction: https://mango6i.github.io/mango6i/depictions/netskao.perfectgrabber-rootless.html
 SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.perfectgrabber-rootless.json
 
@@ -1033,6 +1116,7 @@ Section: 插件工具
 Author: Netskao
 Description: 缩小状态栏提示区域，以红点、绿点和蓝点分别表示录屏、通话和定位。原名：PerfectStatusBar。
 Name: PerfectStatusBar
+Icon: https://mango6i.github.io/mango6i/assets/packages/teal-Ellipsis.png
 Depiction: https://mango6i.github.io/mango6i/depictions/netskao.perfectstatusbar.html
 SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.perfectstatusbar.json
 
@@ -1051,6 +1135,7 @@ Section: 插件工具
 Author: Netskao
 Description: 在状态栏同时显示时间与星期，录屏时恢复默认时间格式以免错位。无需设置。原名：PerfectXTime。
 Name: PerfectXTime-Rootless
+Icon: https://mango6i.github.io/mango6i/assets/packages/indigo-Clock.png
 Depiction: https://mango6i.github.io/mango6i/depictions/netskao.perfectxtime-rootless.html
 SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.perfectxtime-rootless.json
 
@@ -1069,6 +1154,9 @@ Section: 旧版归档
 Author: Netskao
 Description: PicsArt美易解锁全功能，仅支持中国区20.7.9及以上版本
 Name: PicsArt Crack-Rootless
+Icon: https://mango6i.github.io/mango6i/assets/packages/pink-Sparkles.png
+Depiction: https://mango6i.github.io/mango6i/depictions/netskao.picsartcrack-rootless.html
+SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.picsartcrack-rootless.json
 
 Package: netskao.ppxnoads-rootless
 Version: 1.5-5
@@ -1085,6 +1173,7 @@ Section: 旧版归档
 Author: Netskao
 Description: 皮皮虾去除启动广告，去除评论广告，去除视频流广告，去除推荐信息流中直播，去除长视频播放完后结尾广告，去除视频流中皮皮虾官方活动横幅，去除随机弹出评分提示和版本内测更新提示，去除部分视频左下角商品广告，去除测试版更新提示，去除AppStore评分提示，去除青少年提示，修改非详情页面时始终显示插眼而非弹幕开关，所有视频可保存为动态壁纸，保存视频和图片去水印，保存视频和图片去水印，使用原始按钮保存即可(播放时和查看时就有水印的视频不属于去水印范围)，仅支持4.7.5及以上版本
 Name: 皮皮虾 NoAds-Rootless
+Icon: https://mango6i.github.io/mango6i/assets/packages/teal-Fish.png
 Depiction: https://mango6i.github.io/mango6i/depictions/netskao.ppxnoads-rootless.html
 SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.ppxnoads-rootless.json
 
@@ -1103,6 +1192,7 @@ Section: 插件工具
 Author: Netskao
 Description: 在通知中心下拉即可清除全部通知。原名：PullClearNC。
 Name: PullClearNC-Rootless
+Icon: https://mango6i.github.io/mango6i/assets/packages/blue-BellOff.png
 Depiction: https://mango6i.github.io/mango6i/depictions/netskao.pullclearnc-rootless.html
 SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.pullclearnc-rootless.json
 
@@ -1122,6 +1212,7 @@ Section: 插件工具
 Author: c1d3r
 Description: 改善多任务操作，修复了在 iOS 15 及以上系统的兼容性问题。原名：PullOver Pro。
 Name: PullOver Pro
+Icon: https://mango6i.github.io/mango6i/assets/packages/violet-PictureInPicture.png
 Depiction: https://mango6i.github.io/mango6i/depictions/netskao.pulloverpro.html
 SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.pulloverpro.json
 
@@ -1140,6 +1231,7 @@ Section: 插件工具
 Author: Netskao
 Description: 在 QQ 通知中显示头像，仅适用于 iOS 15 系列。原名：QQNotiAvatar。
 Name: QQNotiAvatar
+Icon: https://mango6i.github.io/mango6i/assets/packages/blue-MessageCircle.png
 Depiction: https://mango6i.github.io/mango6i/depictions/netskao.qqnotiavatar.html
 SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.qqnotiavatar.json
 
@@ -1158,6 +1250,9 @@ Section: 插件工具
 Author: Netskao
 Description: 从控制中心快速打开 Quantumult X。原名：QuantumultXLauncher。
 Name: QuantumultXLauncher-Rootless
+Icon: https://mango6i.github.io/mango6i/assets/packages/indigo-Network.png
+Depiction: https://mango6i.github.io/mango6i/depictions/netskao.quantumultxlauncher-rootless.html
+SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.quantumultxlauncher-rootless.json
 
 Package: netskao.showtouch-rootless
 Version: 1.0.4-2
@@ -1174,6 +1269,7 @@ Section: 插件工具
 Author: LonestarX
 Description: 在屏幕上标出手指触碰的位置。原名：ShowTouch。
 Name: ShowTouch-Rootless
+Icon: https://mango6i.github.io/mango6i/assets/packages/violet-MousePointerClick.png
 Depiction: https://mango6i.github.io/mango6i/depictions/netskao.showtouch-rootless.html
 SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.showtouch-rootless.json
 
@@ -1193,6 +1289,7 @@ Section: 插件工具
 Author: Netskao
 Description: 缩小通知横幅，减少对屏幕内容的遮挡。原名：SmallBanners。
 Name: SmallBanners-Rootless
+Icon: https://mango6i.github.io/mango6i/assets/packages/orange-Bell.png
 Depiction: https://mango6i.github.io/mango6i/depictions/netskao.smallbanners-rootless.html
 SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.smallbanners-rootless.json
 
@@ -1211,6 +1308,7 @@ Section: 插件工具
 Author: Netskao
 Description: 长按主屏幕上的 App Store 图标，在已登录的账号之间切换。原名：StoreSwitchAccounts。
 Name: StoreSwitchAccounts-Rootless
+Icon: https://mango6i.github.io/mango6i/assets/packages/blue-CircleUserRound.png
 Depiction: https://mango6i.github.io/mango6i/depictions/netskao.storeswitchaccounts-rootless.html
 SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.storeswitchaccounts-rootless.json
 
@@ -1229,6 +1327,7 @@ Section: 插件工具
 Author: Netskao
 Description: 为控制中心提供小尺寸的亮度和媒体音量模块。原名：TinyCCModules。
 Name: TinyCCModules-Rootless
+Icon: https://mango6i.github.io/mango6i/assets/packages/coral-SlidersHorizontal.png
 Depiction: https://mango6i.github.io/mango6i/depictions/netskao.tinyccmodules-rootless.html
 SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.tinyccmodules-rootless.json
 
@@ -1247,6 +1346,9 @@ Section: 旧版归档
 Author: Netskao
 Description: Twitter去除信息流中广告，去除搜索页面趋势信息流中广告，去除左侧中的广告选项和专业版选项，去除首页顶部视频和空间，禁用推特自定义字体，禁用链接跳转检查，修改搜索历史记录仅显示5条为显示所有，增加喜欢或撤销喜欢推文二次确定，增加瀑布流按钮保存视频或图片至相册，仅支持9.39及以上版本
 Name: Twitter NoAds-Rootless
+Icon: https://mango6i.github.io/mango6i/assets/packages/blue-MessageCircle.png
+Depiction: https://mango6i.github.io/mango6i/depictions/netskao.twitternoads-rootless.html
+SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.twitternoads-rootless.json
 
 Package: netskao.vscocrack-rootless
 Version: 1.1-3
@@ -1263,6 +1365,9 @@ Section: 旧版归档
 Author: Netskao
 Description: VSCO解锁全功能，仅支持316.0.0及以上版本
 Name: VSCO Crack-Rootless
+Icon: https://mango6i.github.io/mango6i/assets/packages/slate-CameraOff.png
+Depiction: https://mango6i.github.io/mango6i/depictions/netskao.vscocrack-rootless.html
+SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.vscocrack-rootless.json
 
 Package: netskao.wcpureextension-rootless
 Version: 4.2-6
@@ -1282,6 +1387,7 @@ Section: 插件工具
 Author: Netskao
 Description: 精简微信界面，可在微信设置中调整。仅支持微信 8.0.29 及以上版本。
 Name: 微信净化-Rootless
+Icon: https://mango6i.github.io/mango6i/assets/packages/green-Sparkles.png
 Depiction: https://mango6i.github.io/mango6i/depictions/netskao.wcpureextension-rootless.html
 SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.wcpureextension-rootless.json
 
@@ -1300,6 +1406,7 @@ Section: 插件工具
 Author: Netskao
 Description: 在微信通知中显示头像，仅适用于 iOS 15 系列。原名：WeChatNotiAvatar。
 Name: WeChatNotiAvatar
+Icon: https://mango6i.github.io/mango6i/assets/packages/teal-MessageCircle.png
 Depiction: https://mango6i.github.io/mango6i/depictions/netskao.wechatnotiavatar.html
 SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.wechatnotiavatar.json
 
@@ -1318,6 +1425,7 @@ Section: 插件工具
 Author: Netskao
 Description: 在系统设置的控制中心添加此模块，即可从控制中心打开微信扫一扫。原名：WeChatScan。
 Name: WeChatScan-Rootless
+Icon: https://mango6i.github.io/mango6i/assets/packages/green-ScanLine.png
 Depiction: https://mango6i.github.io/mango6i/depictions/netskao.wechatscan-rootless.html
 SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.wechatscan-rootless.json
 
@@ -1336,6 +1444,9 @@ Section: 界面精简
 Author: Netskao
 Description: 隐藏微博开屏和信息流广告。仅支持微博 13.9.0 及以上版本。原名：微博 NoAds。
 Name: 微博 NoAds-Rootless
+Icon: https://mango6i.github.io/mango6i/assets/packages/coral-Radio.png
+Depiction: https://mango6i.github.io/mango6i/depictions/netskao.weibonoads-rootless.html
+SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.weibonoads-rootless.json
 
 Package: netskao.wrecycrack-rootless
 Version: 1.1-1
@@ -1352,6 +1463,9 @@ Section: 旧版归档
 Author: Netskao
 Description: 无染二次元去除所有广告
 Name: 无染二次元 NoAds-Rootless
+Icon: https://mango6i.github.io/mango6i/assets/packages/pink-Sparkles.png
+Depiction: https://mango6i.github.io/mango6i/depictions/netskao.wrecycrack-rootless.html
+SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.wrecycrack-rootless.json
 
 Package: netskao.xhsnoads-rootless
 Version: 1.3-7
@@ -1368,6 +1482,7 @@ Section: 旧版归档
 Author: Netskao
 Description: 小红书去除启动广告, 去除信息流视频流广告, 修改原始按钮保存无水印视频和图片和live图和评论区图片, 解除部分视频无法下载, 添加长按文案快捷复制作者名或文案, 仅支持8.5及以上版本
 Name: 小红书 NoAds-Rootless
+Icon: https://mango6i.github.io/mango6i/assets/packages/coral-NotebookText.png
 Depiction: https://mango6i.github.io/mango6i/depictions/netskao.xhsnoads-rootless.html
 SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/netskao.xhsnoads-rootless.json
 
@@ -1387,6 +1502,9 @@ Homepage: https://github.com/ProcursusTeam/Procursus/blob/main/build_info/openss
 Description: OpenSSH 元包，用来选择安装 SSH 客户端、服务端和 SFTP 组件。本包不包含服务端程序；各组件由 Procursus 源提供，不固定版本。安装服务端组件后，设备可能接受远程 SSH 登录。
 Name: openssh
 Priority: important
+Icon: https://mango6i.github.io/mango6i/assets/packages/slate-SquareTerminal.png
+Depiction: https://mango6i.github.io/mango6i/depictions/openssh.html
+SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/openssh.json
 
 Package: preferenceloader
 Version: 2.2.8
@@ -1403,11 +1521,12 @@ Section: 常用
 Homepage: https://mango6i.github.io/mango6i/depictions/preferenceloader.html
 Author: Dhinak G <dhinak@dhinak.net>
 Description: 在系统「设置」中加载其他插件的设置页。
-Depiction: https://mango6i.github.io/mango6i/depictions/preferenceloader.html
-SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/preferenceloader.json
 Name: PreferenceLoader
 dev: dhinakg
 Tag: role::hacker, purpose::library
+Icon: https://mango6i.github.io/mango6i/assets/packages/slate-Settings.png
+Depiction: https://mango6i.github.io/mango6i/depictions/preferenceloader.html
+SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/preferenceloader.json
 
 Package: re.frida.server
 Version: 17.31.1
@@ -1424,6 +1543,8 @@ Section: 常用
 Homepage: https://mango6i.github.io/mango6i/depictions/re.frida.server.html
 Author: Frida Developers <oleavr@nowsecure.com>
 Description: 用于在自己的设备和应用上观察、调试与重新编排运行行为；可能替换现有 Frida 版本。
-Depiction: https://mango6i.github.io/mango6i/depictions/re.frida.server.html
 Name: Frida
 Priority: optional
+Icon: https://mango6i.github.io/mango6i/assets/packages/coral-Bug.png
+Depiction: https://mango6i.github.io/mango6i/depictions/re.frida.server.html
+SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/re.frida.server.json

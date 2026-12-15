@@ -16,7 +16,8 @@
           "itemCornerRadius": 12,
           "screenshots": [
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/deletephotoscompletely-1.jpg",
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/6f12fdabbbf008cf.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/sileo/img/deletephotoscompletely-1.jpg",
               "accessibilityText": "DeletePhotosCompletely 截图 1"
             }
           ]
@@ -28,6 +29,15 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "在相册中添加彻底删除选项；彻底删除后无法从「最近删除」恢复。\n\n如果只是想暂时移走照片，请使用系统的普通删除选项。彻底删除之前，先确认所选内容已另行备份。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "兼容性"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "无根版 · iOS ≥ 15.0\n\n系统要求来自包内依赖，安装前请核对设备环境。",
           "useSpacing": true
         },
         {

@@ -72,7 +72,6 @@ img { vertical-align: middle; max-width: 100%; height: auto }
 code { font: .94em/1.55 ui-monospace,"SFMono-Regular",Consolas,monospace; overflow-wrap: anywhere }
 [hidden], dialog:not([open]) { display: none !important }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px }
-a.card:focus-visible, .record:focus-visible { outline: none; box-shadow: none }
 ::selection { background: #ffdc72; color: #28241a }
 .icon {
   display: inline-block;
@@ -639,4 +638,174 @@ body:not(.apple-device) .guide-body .secondary { color: var(--on-solid); backgro
 }
 @media (prefers-reduced-motion: reduce) {
   *, *:before,*:after { transition: none !important; scroll-behavior: auto !important; animation: none !important }
+}
+
+/* Search tools stay within the plugin section. On phones only the two compact rows stick. */
+.library-controls {
+  position: sticky;
+  z-index: 6;
+  top: calc(var(--bar) + 1px);
+  background: var(--bg);
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  gap: 14px 20px;
+  padding: 12px 0 14px;
+  margin-top: -12px;
+}
+.tools { margin: 0; gap: 12px }
+#library-title { flex: none }
+.filterbar { display: contents }
+.find,.quick,.quick button,.arch,.bookmark { display: flex; align-items: center }
+.find { gap: 9px; min-width: 0 }
+.arch { position: relative; flex: none }
+.arch select {
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--sheet);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  height: 43px;
+  font: inherit;
+  font-size: 14px;
+  padding: 0 34px 0 14px;
+  cursor: pointer;
+}
+.arch .icon { position: absolute; right: 11px; pointer-events: none; width: 16px; color: var(--sub) }
+.quick { gap: 6px; margin-left: auto }
+.quick button {
+  gap: 6px;
+  height: 40px;
+  padding: 0 11px;
+  border-radius: 11px;
+  font-size: 14px;
+  white-space: nowrap;
+  color: var(--text);
+  font-weight: 550;
+}
+.quick .icon { width: 18px }
+.quick small { font-variant-numeric: tabular-nums; font-size: 13px }
+.quick button[aria-pressed=true] { background: var(--honey); color: var(--brown) }
+.filters { grid-column: 1/-1; margin-bottom: -4px }
+#empty p { margin: -6px 0 18px }
+.entry { position: relative; min-width: 0; scroll-margin-top: 140px }
+.entry .card { height: 100%; grid-template-columns: auto minmax(0,1fr) }
+.card .card-title { padding-right: 26px }
+.entry .when { display: none; font-size: 12px; color: var(--sub); margin-top: 4px }
+.show-updates .when { display: block }
+.list .entry .card { grid-template-columns: auto minmax(230px,30%) 1fr; padding-right: 60px }
+.list .card-title { padding: 0 }
+.bookmark {
+  color: var(--sub);
+  border-radius: 12px;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+}
+.entry .bookmark { position: absolute; right: 10px; top: 13px; z-index: 1 }
+.list .bookmark,.records .bookmark { top: calc(50% - 20px) }
+.bookmark .icon { width: 19px; height: 19px; stroke-width: 1.8 }
+.bookmark[aria-pressed=true] .icon,#saved[aria-pressed=true] .icon { fill: #ffca37; color: #ad6c06 }
+:root[data-theme=dark] .bookmark[aria-pressed=true] .icon { color: #ffcf4a }
+@media (hover:hover) {
+  .bookmark:hover,.quick button[aria-pressed=false]:hover { background: var(--faint); color: var(--ink) }
+}
+.entry:focus-within { border-radius: var(--radius) }
+.entry a:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px }
+.records .entry:not(:last-child) { border-bottom: 1px solid var(--line) }
+.records .record { border-bottom: 0; padding-right: 42px; grid-template-columns: auto minmax(0,1fr) 100px 145px }
+.product-header .bookmark { margin-left: auto; background: var(--faint) }
+.product-header .primary { margin-left: 0 }
+.product-header>div { min-width: 0 }
+.reading .compat { padding: 0; margin: 0 }
+.reading .compat h2 { margin-bottom: 6px }
+.reading .compat p { line-height: 1.65 }
+.reading .compat .hint { color: var(--sub); font-size: 13px; margin-top: 5px }
+.reading .compat .caution { font-size: 14px; font-weight: 550; background: var(--honey); color: var(--brown); padding: 9px 13px; border-radius: 10px; margin-top: 10px }
+.conflicts { font-size: 14px; margin-top: 10px; color: var(--text) }
+.conflicts summary { cursor: pointer; font-weight: 600; color: var(--brown) }
+.conflicts .dependencies { margin-top: 9px }
+.strip { align-items: flex-start }
+.frame { position: relative; border-radius: 14px; background: var(--faint); overflow: hidden }
+.frame img { display: block; height: auto }
+.frame[data-status=error] img,.frame[data-status=loading] img { visibility: hidden }
+.frame[data-status=loading]:after { content: '加载中…'; position: absolute; inset: 0; display: grid; place-items: center; color: var(--sub); font-size: 13px }
+.frame .retry { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: var(--text); font-size: 14px; cursor: pointer; padding: 5px }
+#viewer .loading { color: white }
+#viewer .retry-full { width: auto; height: 46px; padding: 0 14px; border-radius: 13px }
+#viewer .close,#viewer .next,#viewer .prev { z-index: 1 }
+@media (max-width: 1050px) {
+  .library-controls { column-gap: 12px }
+  .tools { gap: 8px }
+  .find .search { width: 230px }
+  .quick button { padding: 0 8px }
+}
+@media (max-width: 905px) {
+  .quick button span { display: none }
+  .quick button { padding: 0 10px; background: var(--sheet); border: 1px solid var(--line) }
+  .quick .icon { width: 19px }
+  .quick { gap: 5px }
+  .find .search { width: 210px }
+  .library-controls .filters { flex-wrap: nowrap }
+  .records .record { grid-template-columns: auto minmax(0,1fr) 138px }
+  .record .section-name { display: none }
+}
+@media (max-width: 750px) {
+  .library-controls { display: contents }
+  .tools { display: flex; gap: 8px; margin-bottom: 3px }
+  .filterbar {
+    position: sticky;
+    display: grid;
+    z-index: 6;
+    top: var(--bar);
+    background: var(--bg);
+    padding: 9px 0 12px;
+    gap: 11px;
+  }
+  .filters { margin-bottom: -4px }
+  .find { gap: 8px }
+  .find .search { display: flex; width: auto; flex: 1; min-width: 0; padding: 0 10px; gap: 7px }
+  .arch select { height: 45px; padding: 0 29px 0 11px; font-size: 14px }
+  .arch .icon { right: 9px }
+  .quick button { height: 38px; min-width: 38px; padding: 0 8px; justify-content: center }
+  #recent span { display: inline }
+  .entry .bookmark { top: 7px; right: 5px }
+  .entry { scroll-margin-top: 110px }
+  .entry .card .card-title { padding-right: 24px }
+  .entry .version span+span:before { margin: 0 6px 2px }
+  .entry .card h3 { font-size: 16px }
+  .list .entry .card { padding-right: 20px; grid-template-columns: auto minmax(0,1fr) }
+  .list .entry .bookmark,.records .bookmark { top: calc(50% - 20px); right: 6px }
+  .list .entry:not(:last-child) { border-bottom: 1px solid var(--line) }
+  .records .record { grid-template-columns: auto minmax(0,1fr); padding-right: 35px }
+  .record .record-version { grid-column: 2; text-align: left }
+  .record .tile { grid-row: 1/3 }
+  .product-header { display: grid; grid-template-columns: auto minmax(0,1fr) auto; column-gap: 11px }
+  .product-header .primary { width: 100%; grid-column: 1/-1 }
+  .product-header .bookmark { width: 36px; height: 36px }
+  .product-header .version span+span:before { margin: 0 6px 2px }
+  .product-header .version { font-size: 12.5px }
+  .reading section~section { margin-top: 17px; padding-top: 17px }
+}
+@media (max-width: 412px) {
+  #recent span { display: none }
+  .product-header { padding: 16px }
+  .product-header .tile { --size: 52px }
+}
+@media (max-width: 365px) {
+  #library-title { gap: 5px; font-size: 19px }
+  #count { font-size: 13px; padding: 0 6px }
+  .tools { gap: 4px }
+  .quick button { height: 36px; min-width: 36px; padding: 0 6px }
+  .quick small { display: none }
+  .switcher button { width: 29px }
+  .arch select { padding-left: 8px; padding-right: 23px; font-size: 13px }
+  .arch .icon { right: 6px }
+  .find .search input { letter-spacing: -.5px }
+  .entry .card .card-title { padding-right: 23px }
+}
+@media (max-height: 500px) {
+  .filterbar,.library-controls { position: static }
 }

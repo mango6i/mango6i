@@ -16,11 +16,13 @@
           "itemCornerRadius": 12,
           "screenshots": [
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/img/ccsupport1.jpg",
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/fcda1fc2b1a48d7a.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/img/ccsupport1.jpg",
               "accessibilityText": "CCSupport 截图 1"
             },
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/img/ccsupport2.jpg",
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/4aad9a890b3400d9.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/img/ccsupport2.jpg",
               "accessibilityText": "CCSupport 截图 2"
             }
           ]
@@ -32,6 +34,20 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "为控制中心模块提供支持的依赖；本包为非官方测试版，与正式版包名相同，安装会替换正式版。\n\n它负责让其他扩展模块在控制中心工作，并不代表已经装有某个具体的快捷开关。当前版本与正式版使用相同的软件包标识，不能作为两份独立组件共存。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "兼容性"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "无根版 · iOS ≥ 11.0\n\n系统要求来自包内依赖，安装前请核对设备环境。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "**声明冲突**\n\ncom.ioscreatix.silo",
           "useSpacing": true
         },
         {

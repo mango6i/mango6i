@@ -16,8 +16,9 @@
           "itemCornerRadius": 12,
           "screenshots": [
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/classickeyboardxs-1.jpg",
-              "accessibilityText": "ClassicKeyboardXS-Rootless 截图 1"
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/8d56b7b4a83007a6.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/sileo/img/classickeyboardxs-1.jpg",
+              "accessibilityText": "ClassicKeyboardXS 截图 1"
             }
           ]
         },
@@ -27,7 +28,16 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "调整全面屏键盘底部留白及地球仪按键的位置。原名：ClassicKeyboardXS。",
+          "markdown": "调整全面屏键盘底部留白及地球仪按键的位置。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "兼容性"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "无根版 · iOS ≥ 15.0\n\n系统要求来自包内依赖，安装前请核对设备环境。",
           "useSpacing": true
         },
         {

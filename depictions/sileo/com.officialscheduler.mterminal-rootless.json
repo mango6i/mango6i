@@ -16,12 +16,14 @@
           "itemCornerRadius": 12,
           "screenshots": [
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/mterminal-1.jpg",
-              "accessibilityText": "MTerminal-Rootless 截图 1"
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/975b83a319ff40b2.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/sileo/img/mterminal-1.jpg",
+              "accessibilityText": "MTerminal 截图 1"
             },
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/mterminal-2.jpg",
-              "accessibilityText": "MTerminal-Rootless 截图 2"
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/e6b8a13f34a89822.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/sileo/img/mterminal-2.jpg",
+              "accessibilityText": "MTerminal 截图 2"
             }
           ]
         },
@@ -31,7 +33,21 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "基于 MobileTerminal 的终端应用，支持全屏显示。原名：MTerminal。",
+          "markdown": "基于 MobileTerminal 的终端应用，支持全屏显示。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "兼容性"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "无根版 · iOS ≥ 15.0\n\n系统要求来自包内依赖，安装前请核对设备环境。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "**声明冲突**\n\nmterminal、oldabi",
           "useSpacing": true
         },
         {

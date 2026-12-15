@@ -16,12 +16,14 @@
           "itemCornerRadius": 12,
           "screenshots": [
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/perfectgrabber-1.jpg",
-              "accessibilityText": "PerfectGrabber-Rootless 截图 1"
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/428992c9cb0c1c89.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/sileo/img/perfectgrabber-1.jpg",
+              "accessibilityText": "PerfectGrabber 截图 1"
             },
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/perfectgrabber-2.jpg",
-              "accessibilityText": "PerfectGrabber-Rootless 截图 2"
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/4156c60da2392842.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/sileo/img/perfectgrabber-2.jpg",
+              "accessibilityText": "PerfectGrabber 截图 2"
             }
           ]
         },
@@ -31,7 +33,16 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "在横屏游戏中下拉查看时间和电量，可自定义字体、配色与振动反馈。部分游戏可能无法唤出。原名：PerfectGrabber。",
+          "markdown": "在横屏游戏中下拉查看时间和电量，可自定义字体、配色与振动反馈。部分游戏可能无法唤出。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "兼容性"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "无根版 · iOS ≥ 15.0\n\n系统要求来自包内依赖，安装前请核对设备环境。",
           "useSpacing": true
         },
         {

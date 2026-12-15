@@ -7,6 +7,11 @@
       "tabname": "详情",
       "views": [
         {
+          "class": "DepictionMarkdownView",
+          "markdown": "**仅适用于有根环境，请勿在无根环境中安装。**",
+          "useSpacing": true
+        },
+        {
           "class": "DepictionHeaderView",
           "title": "插件截图"
         },
@@ -16,7 +21,8 @@
           "itemCornerRadius": 12,
           "screenshots": [
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/noteswordcount-1.jpg",
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/fafebd1306922fc2.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/sileo/img/noteswordcount-1.jpg",
               "accessibilityText": "NotesWordCount 截图 1"
             }
           ]
@@ -27,7 +33,16 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "在备忘录正文上方显示当前笔记的总字数。原名：NotesWordCount。",
+          "markdown": "在备忘录正文上方显示当前笔记的总字数。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "兼容性"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "有根版 · iOS ≥ 11.0\n\n系统要求来自包内依赖，安装前请核对设备环境。",
           "useSpacing": true
         },
         {

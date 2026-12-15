@@ -16,8 +16,9 @@
           "itemCornerRadius": 12,
           "screenshots": [
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/3dnetworkfixer-1.jpg",
-              "accessibilityText": "3DNetworkFixer-Rootless 截图 1"
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/5de018c2612f387d.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/sileo/img/3dnetworkfixer-1.jpg",
+              "accessibilityText": "3DNetworkFixer 截图 1"
             }
           ]
         },
@@ -27,7 +28,16 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "从主屏幕图标的快捷菜单修复应用联网权限。原包仅标注适用 iOS 15 的无根环境。原名：3DNetworkFixer。",
+          "markdown": "从主屏幕图标的快捷菜单修复应用联网权限。原包仅标注适用 iOS 15 的无根环境。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "兼容性"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "无根版 · iOS ≥ 15.0\n\n系统要求来自包内依赖，安装前请核对设备环境。",
           "useSpacing": true
         },
         {

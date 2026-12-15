@@ -16,12 +16,14 @@
           "itemCornerRadius": 12,
           "screenshots": [
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/hideallbar-1.jpg",
-              "accessibilityText": "HideAllBar-Rootless 截图 1"
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/1257420094d0e7fe.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/sileo/img/hideallbar-1.jpg",
+              "accessibilityText": "HideAllBar 截图 1"
             },
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/hideallbar-2.jpg",
-              "accessibilityText": "HideAllBar-Rootless 截图 2"
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/c4009f8c9d0d2176.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/sileo/img/hideallbar-2.jpg",
+              "accessibilityText": "HideAllBar 截图 2"
             }
           ]
         },
@@ -31,7 +33,16 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "隐藏屏幕底部的手势指示条，保留原有退出手势。原名：HideAllBar。",
+          "markdown": "隐藏屏幕底部的手势指示条，保留原有退出手势。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "兼容性"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "无根版 · iOS ≥ 15.0\n\n系统要求来自包内依赖，安装前请核对设备环境。",
           "useSpacing": true
         },
         {

@@ -16,8 +16,9 @@
           "itemCornerRadius": 12,
           "screenshots": [
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/killapps-1.jpg",
-              "accessibilityText": "KillApps-Rootless 截图 1"
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/60af94c78d289658.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/sileo/img/killapps-1.jpg",
+              "accessibilityText": "KillApps 截图 1"
             }
           ]
         },
@@ -27,7 +28,16 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "在应用切换器中一键清理后台应用，可设置保留名单和上滑清理名单。原名：KillApps。",
+          "markdown": "在应用切换器中一键清理后台应用，可设置保留名单和上滑清理名单。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "兼容性"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "无根版 · iOS ≥ 15.0\n\n系统要求来自包内依赖，安装前请核对设备环境。",
           "useSpacing": true
         },
         {

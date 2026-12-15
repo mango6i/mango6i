@@ -16,8 +16,9 @@
           "itemCornerRadius": 12,
           "screenshots": [
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/cc-shortcuts-1.jpg",
-              "accessibilityText": "CCBadgeClear-Rootless 截图 1"
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/4d761433399c6d34.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/sileo/img/cc-shortcuts-1.jpg",
+              "accessibilityText": "CCBadgeClear 截图 1"
             }
           ]
         },
@@ -27,7 +28,16 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "在控制中心一次清除主屏幕应用的红色角标。原包仅标注适用 iOS 15 的无根环境。原名：CCBadgeClear。",
+          "markdown": "在控制中心一次清除主屏幕应用的红色角标。原包仅标注适用 iOS 15 的无根环境。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "兼容性"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "无根版 · iOS ≥ 15.0\n\n系统要求来自包内依赖，安装前请核对设备环境。",
           "useSpacing": true
         },
         {

@@ -16,8 +16,9 @@
           "itemCornerRadius": 12,
           "screenshots": [
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/disablepastetips-1.jpg",
-              "accessibilityText": "DisablePasteTips-Rootless 截图 1"
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/75ed2a745899cdf9.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/sileo/img/disablepastetips-1.jpg",
+              "accessibilityText": "DisablePasteTips 截图 1"
             }
           ]
         },
@@ -27,7 +28,16 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "隐藏系统粘贴提示。原包仅标注适用 iOS 15 的无根环境。原名：DisablePasteTips。",
+          "markdown": "隐藏系统粘贴提示。原包仅标注适用 iOS 15 的无根环境。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "兼容性"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "无根版 · iOS ≥ 15.0\n\n系统要求来自包内依赖，安装前请核对设备环境。",
           "useSpacing": true
         },
         {

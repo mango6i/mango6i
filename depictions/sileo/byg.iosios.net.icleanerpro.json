@@ -16,19 +16,23 @@
           "itemCornerRadius": 12,
           "screenshots": [
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/icleaner-1.jpg",
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/27f20660d018f5fb.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/sileo/img/icleaner-1.jpg",
               "accessibilityText": "iCleaner Pro 截图 1"
             },
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/icleaner-2.jpg",
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/cffdc374e9156df4.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/sileo/img/icleaner-2.jpg",
               "accessibilityText": "iCleaner Pro 截图 2"
             },
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/icleaner-dark.jpg",
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/aa965fc8e1dea659.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/sileo/img/icleaner-dark.jpg",
               "accessibilityText": "iCleaner Pro 截图 3"
             },
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/icleaner-progress.jpg",
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/992ef360b233cf8b.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/sileo/img/icleaner-progress.jpg",
               "accessibilityText": "iCleaner Pro 截图 4"
             }
           ]
@@ -40,6 +44,20 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "iCleaner Pro 用于清理 iOS 系统和应用缓存。此条目对应第三方修改版，未核实为作者发布的原包，可能替换设备上的现有版本。\n\n清理缓存和删除应用数据是两回事。请先备份重要文件，再逐项核对清理范围。清除本地数据后，未同步的内容可能无法恢复。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "兼容性"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "无根版 · iOS ≥ 4.0\n\n系统要求来自包内依赖，安装前请核对设备环境。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "**声明冲突**\n\norg.altervista.exilecom.icleaner",
           "useSpacing": true
         },
         {

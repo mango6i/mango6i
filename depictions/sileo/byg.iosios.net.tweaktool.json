@@ -16,7 +16,8 @@
           "itemCornerRadius": 12,
           "screenshots": [
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/tweaktool-1.jpg",
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/ae13c6f5d12519c3.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/sileo/img/tweaktool-1.jpg",
               "accessibilityText": "TweakTool 截图 1"
             }
           ]
@@ -28,6 +29,15 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "面向 Dopamine 等无根越狱环境的一键备份与恢复工具，用于备份插件及其配置；2.0.0-beta 为测试版，操作前请备份数据。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "兼容性"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "无根版 · 未声明系统版本\n\n系统要求来自包内依赖，安装前请核对设备环境。",
           "useSpacing": true
         },
         {

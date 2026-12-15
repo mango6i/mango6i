@@ -16,31 +16,38 @@
           "itemCornerRadius": 12,
           "screenshots": [
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/crane-containers.jpg",
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/e0b8ec1884583394.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/sileo/img/crane-containers.jpg",
               "accessibilityText": "Crane 截图 1"
             },
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/crane-shortcuts.jpg",
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/f0dfa7af5afffcae.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/sileo/img/crane-shortcuts.jpg",
               "accessibilityText": "Crane 截图 2"
             },
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/crane-1.jpg",
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/2a05f28b34f230e5.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/sileo/img/crane-1.jpg",
               "accessibilityText": "Crane 截图 3"
             },
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/crane-2.jpg",
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/8e676a47c07279db.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/sileo/img/crane-2.jpg",
               "accessibilityText": "Crane 截图 4"
             },
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/crane-3.jpg",
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/d8c6fb111cd36e59.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/sileo/img/crane-3.jpg",
               "accessibilityText": "Crane 截图 5"
             },
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/crane-4.jpg",
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/6eab6f8cc6ceb9f4.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/sileo/img/crane-4.jpg",
               "accessibilityText": "Crane 截图 6"
             },
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/crane-notification.jpg",
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/fdd6f023421304ba.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/sileo/img/crane-notification.jpg",
               "accessibilityText": "Crane 截图 7"
             }
           ]
@@ -52,6 +59,20 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "为同一应用创建多个数据容器以实现多开；切换或删除容器会丢失容器内数据，请先备份。正版授权版。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "兼容性"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "无根版 · iOS ≥ 11.0\n\n系统要求来自包内依赖，安装前请核对设备环境。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "**声明冲突**\n\ncom.opa334.cranelite、com.opa334.crane13lite、com.opa334.crane13、com.rpgfarm.slices3、com.subdiox.slices2、com.expetelek.slices",
           "useSpacing": true
         },
         {

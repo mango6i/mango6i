@@ -16,8 +16,9 @@
           "itemCornerRadius": 12,
           "screenshots": [
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/hidescreenshotpreview-1.jpg",
-              "accessibilityText": "HideScreenshotPreview-Rootless 截图 1"
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/8c41be8f5fc9b4ee.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/sileo/img/hidescreenshotpreview-1.jpg",
+              "accessibilityText": "HideScreenshotPreview 截图 1"
             }
           ]
         },
@@ -27,7 +28,16 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "截屏后隐藏左下角的预览缩略图，保留闪屏效果。原名：HideScreenshotPreview。",
+          "markdown": "截屏后隐藏左下角的预览缩略图，保留闪屏效果。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "兼容性"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "无根版 · iOS ≥ 15.0\n\n系统要求来自包内依赖，安装前请核对设备环境。",
           "useSpacing": true
         },
         {

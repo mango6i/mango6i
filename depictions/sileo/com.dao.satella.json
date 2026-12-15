@@ -16,7 +16,8 @@
           "itemCornerRadius": 12,
           "screenshots": [
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/satella-1.jpg",
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/bd22fbca3e720d7c.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/sileo/img/satella-1.jpg",
               "accessibilityText": "Satella 截图 1"
             }
           ]
@@ -28,6 +29,20 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "应用内购买旁路工具，已包含简体中文包；会替换现有版本，且可能违反应用服务条款。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "兼容性"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "无根版 · iOS ≥ 13.0\n\n系统要求来自包内依赖，安装前请核对设备环境。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "**声明冲突**\n\nxyz.cypwn.satella、emt.paisseon.satella、com.dao.satella.cn",
           "useSpacing": true
         },
         {

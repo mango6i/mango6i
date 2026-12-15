@@ -16,8 +16,9 @@
           "itemCornerRadius": 12,
           "screenshots": [
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/flexlist-1.jpg",
-              "accessibilityText": "FLEXList-Rootless 截图 1"
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/a572f3b613549ffc.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/sileo/img/flexlist-1.jpg",
+              "accessibilityText": "FLEXList 截图 1"
             }
           ]
         },
@@ -27,7 +28,16 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "为 FLEX 调试工具提供统一入口。原名：FLEXList。",
+          "markdown": "为 FLEX 调试工具提供统一入口。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "兼容性"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "无根版 · iOS ≥ 15.0\n\n系统要求来自包内依赖，安装前请核对设备环境。",
           "useSpacing": true
         },
         {

@@ -7,6 +7,11 @@
       "tabname": "详情",
       "views": [
         {
+          "class": "DepictionMarkdownView",
+          "markdown": "**旧版归档，兼容性未经核验，不建议安装。**",
+          "useSpacing": true
+        },
+        {
           "class": "DepictionHeaderView",
           "title": "插件截图"
         },
@@ -16,7 +21,8 @@
           "itemCornerRadius": 12,
           "screenshots": [
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/xhsnoads-1.jpg",
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/a019a25361e300a8.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/sileo/img/xhsnoads-1.jpg",
               "accessibilityText": "小红书 NoAds 截图 1"
             }
           ]
@@ -28,6 +34,15 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "小红书去除启动广告, 去除信息流视频流广告, 修改原始按钮保存无水印视频和图片和live图和评论区图片, 解除部分视频无法下载, 添加长按文案快捷复制作者名或文案, 仅支持8.5及以上版本",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "兼容性"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "无根版 · iOS ≥ 15.0\n\n系统要求来自包内依赖，安装前请核对设备环境。",
           "useSpacing": true
         },
         {

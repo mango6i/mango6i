@@ -16,11 +16,13 @@
           "itemCornerRadius": 12,
           "screenshots": [
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/goodwifi-1.jpg",
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/63ec70a3ddd6c3a8.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/sileo/img/goodwifi-1.jpg",
               "accessibilityText": "GoodWiFi 截图 1"
             },
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/goodwifi-2.jpg",
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/f88d05c0aa597cac.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/sileo/img/goodwifi-2.jpg",
               "accessibilityText": "GoodWiFi 截图 2"
             }
           ]
@@ -32,6 +34,15 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "显示已保存 Wi-Fi 密码并提供增强的 Wi-Fi 配置界面，已添加简体中文。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "兼容性"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "无根版 · 未声明系统版本\n\n系统要求来自包内依赖，安装前请核对设备环境。",
           "useSpacing": true
         },
         {

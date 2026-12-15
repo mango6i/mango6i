@@ -67,4 +67,6 @@
 <symbol id="Sync" viewBox="0 0 24 24"><g stroke-width="2.5"><path d="M3 10a9.3 9.3 0 0115.4-4.8l2.3 2.5M21 3v5h-5m5 6a9.3 9.3 0 01-15.4 4.8l-2.3-2.5M3 21v-5h5"/></g></symbol>
 <symbol id="OnOff" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="9" rx="4.5" stroke="none" fill="white" opacity=".5"/><circle cx="6.6" cy="6.5" r="3.4" stroke="none" fill="white"/><rect x="2" y="13" width="20" height="9" rx="4.5" stroke="none" fill="white" opacity=".5"/><circle cx="17.4" cy="17.5" r="3.4" stroke="none" fill="white"/></symbol>
 <symbol id="Squares" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><rect x="2" y="2" width="8" height="8" rx="2.2"/><rect x="14" y="2" width="8" height="8" rx="2.2"/><rect x="2" y="14" width="8" height="8" rx="2.2"/><rect x="14" y="14" width="8" height="8" rx="2.2"/></g></symbol>
+<symbol id="Bookmark" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.6L5 21Z"/></symbol>
+<symbol id="Recent" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.8 7.4M3 5.5V11h5.5M12 7v5l3 2"/></symbol>
 </svg>

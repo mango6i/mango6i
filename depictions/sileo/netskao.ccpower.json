@@ -7,6 +7,11 @@
       "tabname": "详情",
       "views": [
         {
+          "class": "DepictionMarkdownView",
+          "markdown": "**仅适用于有根环境，请勿在无根环境中安装。**",
+          "useSpacing": true
+        },
+        {
           "class": "DepictionHeaderView",
           "title": "插件截图"
         },
@@ -16,7 +21,8 @@
           "itemCornerRadius": 12,
           "screenshots": [
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/ccpower-1.jpg",
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/bfb305baa65e5de4.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/sileo/img/ccpower-1.jpg",
               "accessibilityText": "CCPower 截图 1"
             }
           ]
@@ -27,7 +33,16 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "在控制中心添加电源操作快捷入口。适用于 iOS 11 至 15。原名：CCPower。",
+          "markdown": "在控制中心添加电源操作快捷入口。适用于 iOS 11 至 15。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "兼容性"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "有根版 · iOS ≥ 11.0\n\n系统要求来自包内依赖，安装前请核对设备环境。",
           "useSpacing": true
         },
         {

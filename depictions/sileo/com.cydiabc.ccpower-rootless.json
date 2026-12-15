@@ -16,7 +16,8 @@
           "itemCornerRadius": 12,
           "screenshots": [
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/ccpower-1.jpg",
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/bfb305baa65e5de4.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/sileo/img/ccpower-1.jpg",
               "accessibilityText": "CCPower 截图 1"
             }
           ]
@@ -28,6 +29,15 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "在控制中心添加关机、重启、注销、软重启、安全模式和重建桌面图标等快捷操作。\n\n关机、重启和重新加载系统界面的影响范围不同。执行电源操作之前，请先保存当前工作。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "兼容性"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "无根版 · iOS ≥ 15.0\n\n系统要求来自包内依赖，安装前请核对设备环境。",
           "useSpacing": true
         },
         {

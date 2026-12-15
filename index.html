@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <title>果果源 · Rootless 插件源</title>
-  <meta name="description" content="适用于 iOS 15+ 的 Rootless 插件源。浏览全部插件，查看中文说明、版本、依赖和截图，或添加到 Sileo。">
+  <title>果果源 · iOS 插件源</title>
+  <meta name="description" content="以 iOS 15+ 无根插件为主，也收录有根版本。浏览全部插件，查看中文说明、版本、依赖和截图，或添加到 Sileo。">
   <link rel="icon" href="./assets/fruit.svg" type="image/svg+xml">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('guoguo-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
-  <link rel="stylesheet" href="./assets/site.css">
-  <script src="./assets/site.js" defer></script>
+  <link rel="stylesheet" href="./assets/site.css?v=20261215">
+  <script src="./assets/site.js?v=20261215" defer></script>
 </head>
 <body class="home">
   <a class="skip" href="#main">跳到正文</a>
@@ -18,9 +18,9 @@
       <a href="./" class="brand" aria-label="果果源首页"><img alt="" src="./assets/fruit.svg" width="36" height="36">果果源</a>
       <nav id="links" aria-label="主导航"><a href="./" aria-current="page">首页</a><a href="./catalog.html">插件目录</a><a href="#guide" data-guide>加源指南</a></nav>
       <div class="utilities">
-        <a class="github" href="https://github.com/mango6i/mango6i" aria-label="GitHub 仓库" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Github"/></svg><span>GitHub</span></a>
-        <button class="round" id="theme" aria-label="切换深色模式" title="切换深色模式"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Moon"/></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Sun"/></svg></button>
-        <button class="round" id="menu" aria-label="导航菜单" aria-expanded="false" aria-controls="links"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Menu"/></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#X"/></svg></button>
+        <a class="github" href="https://github.com/mango6i/mango6i" aria-label="GitHub 仓库" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Github"/></svg><span>GitHub</span></a>
+        <button class="round" id="theme" aria-label="切换深色模式" title="切换深色模式"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Moon"/></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Sun"/></svg></button>
+        <button class="round" id="menu" aria-label="导航菜单" aria-expanded="false" aria-controls="links"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Menu"/></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#X"/></svg></button>
       </div>
     </div>
   </header>
@@ -28,8 +28,8 @@
     <section class="hero">
       <div class="hero-copy">
         <h1>果果源</h1>
-        <p><span class="wide-copy">适用于 iOS 15+ 的 Rootless 插件源</span><span class="small-copy">iOS 15+ · Rootless</span></p>
-        <div class="actions"><a class="button primary" href="sileo://source/https://mango6i.github.io/mango6i/" data-add><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Plus"/></svg>添加到 Sileo</a><button type="button" class="button secondary" data-copy="https://mango6i.github.io/mango6i/" aria-label="复制源地址" title="复制源地址"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Copy"/></svg>复制源地址</button></div>
+        <p><span class="wide-copy">以 iOS 15+ 无根插件为主，也收录有根版本</span><span class="small-copy">iOS 15+ · 无根为主</span></p>
+        <div class="actions"><a class="button primary" href="sileo://source/https://mango6i.github.io/mango6i/" data-add><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Plus"/></svg>添加到 Sileo</a><button type="button" class="button secondary" data-copy="https://mango6i.github.io/mango6i/" aria-label="复制源地址" title="复制源地址"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Copy"/></svg>复制源地址</button></div>
       </div>
       <div class="sky" aria-hidden="true">
         <div class="orbit"></div>
@@ -37,727 +37,967 @@
       </div>
     </section>
     <section id="plugins" aria-labelledby="library-title">
-      <div class="tools">
-        <h2 id="library-title">全部插件<span id="count" aria-live="polite">78</span></h2>
-        <div class="controls">
-          <label class="search">
-            <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Search"/></svg><input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="搜索插件名或包名" placeholder="搜索插件名或包名" maxlength="120"><kbd>/</kbd>
-          </label>
+      <div class="library-controls">
+        <div class="tools">
+          <h2 id="library-title">全部插件<span id="count" aria-live="polite">78</span></h2>
+          <div class="quick">
+            <button id="recent" aria-pressed="false" title="按本源收录或版本更新时间排序" aria-label="最近更新"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Recent"/></svg><span>最近更新</span></button>
+            <button id="saved" aria-pressed="false" title="只看此浏览器中的收藏" aria-label="我的收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg><span>收藏</span><small hidden></small></button>
+          </div>
           <div class="switcher" role="group" aria-label="显示方式">
-            <button aria-label="卡片视图" title="卡片视图" aria-pressed="true" data-view="grid"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Squares"/></svg></button>
-            <button aria-label="列表视图" title="列表视图" aria-pressed="false" data-view="list"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#List"/></svg></button>
+            <button aria-label="卡片视图" title="卡片视图" aria-pressed="true" data-view="grid"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Squares"/></svg></button>
+            <button aria-label="列表视图" title="列表视图" aria-pressed="false" data-view="list"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#List"/></svg></button>
           </div>
         </div>
-      </div>
-      <div class="filters" role="group" aria-label="筛选分类">
-        <button type="button" data-category="all" aria-pressed="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Squares"/></svg>全部</button><button type="button" data-category="display" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#LockKeyhole"/></svg>锁屏与状态栏</button><button type="button" data-category="control" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#SlidersHorizontal"/></svg>控制中心</button><button type="button" data-category="clean" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Images"/></svg>相册与清理</button><button type="button" data-category="apps" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Layers"/></svg>应用与数据</button><button type="button" data-category="network" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Wifi"/></svg>网络与连接</button><button type="button" data-category="backup" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#DatabaseBackup"/></svg>备份与恢复</button><button type="button" data-category="tools" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Wrench"/></svg>调试与依赖</button><button type="button" data-category="archive" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Archive"/></svg>旧版归档</button>
+        <div class="filterbar">
+          <div class="find">
+            <label class="search"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Search"/></svg><input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="搜索名称、包名或功能" placeholder="搜索名称、包名或功能" maxlength="120"><kbd>/</kbd></label>
+            <label class="arch"><select id="arch" aria-label="筛选架构"><option value="">全部架构</option><option value="iphoneos-arm64">无根版</option><option value="iphoneos-arm">有根版</option></select><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#ChevronDown"/></svg></label>
+          </div>
+          <div class="filters" role="group" aria-label="筛选分类"><button type="button" data-category="all" aria-pressed="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Squares"/></svg>全部</button><button type="button" data-category="display" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#LockKeyhole"/></svg>锁屏与状态栏</button><button type="button" data-category="control" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#SlidersHorizontal"/></svg>控制中心</button><button type="button" data-category="clean" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Images"/></svg>相册与清理</button><button type="button" data-category="apps" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Layers"/></svg>应用与数据</button><button type="button" data-category="network" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Wifi"/></svg>网络与连接</button><button type="button" data-category="backup" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#DatabaseBackup"/></svg>备份与恢复</button><button type="button" data-category="tools" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Wrench"/></svg>调试与依赖</button><button type="button" data-category="archive" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Archive"/></svg>旧版归档</button></div>
+        </div>
       </div>
       <div class="grid" id="grid">
-        <a class="card" data-item data-cat="tools" data-search="AltList com.opa334.altlist" href="./depictions/com.opa334.altlist.html">
-          <span class="tile blue" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#AltList"/></svg></span>
-          <div class="card-title">
-            <h3>AltList</h3>
-            <div class="version"><span>1.0.11</span><span>调试与依赖</span></div>
-          </div>
-          <p>为插件设置页提供应用列表和选择器。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="apps" data-search="AppData应用数据 com.cydiabc.appdata-rootless" href="./depictions/com.cydiabc.appdata-rootless.html">
-          <span class="tile violet" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#AppData"/></svg></span>
-          <div class="card-title">
-            <h3>AppData</h3>
-            <div class="version"><span>1.4.7</span><span>应用与数据</span></div>
-          </div>
-          <p>从主屏幕查看和管理应用数据。重置数据或卸载前请先备份。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="apps" data-search="AppSync Unified关闭签名 com.cydiabc.appsyncunified-rootless" href="./depictions/com.cydiabc.appsyncunified-rootless.html">
-          <span class="tile teal" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Sync"/></svg></span>
-          <div class="card-title">
-            <h3>AppSync Unified</h3>
-            <div class="version"><span>116.0</span><span>应用与数据</span></div>
-          </div>
-          <p>关闭应用签名校验以安装未签名应用；会替换现有 AppSync 同类版本，安装来源不明应用存在安全风险。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="display" data-search="BatteryPercentX电量百分比 byg.iosios.net.batterypercent.rootless" href="./depictions/byg.iosios.net.batterypercent.rootless.html">
-          <span class="tile green" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#BatteryCharging"/></svg></span>
-          <div class="card-title">
-            <h3>BatteryPercentX</h3>
-            <div class="version"><span>1.1-1</span><span>无根版</span><span>锁屏与状态栏</span></div>
-          </div>
-          <p>显示电池百分比，增强充电时的颜色对比。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="control" data-search="CC On &amp; Off关闭蓝牙_WiFi com.cydiabc.cconandoff-rootless" href="./depictions/com.cydiabc.cconandoff-rootless.html">
-          <span class="tile blue" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#OnOff"/></svg></span>
-          <div class="card-title">
-            <h3>CC On &amp; Off</h3>
-            <div class="version"><span>1.1.0</span><span>控制中心</span></div>
-          </div>
-          <p>在控制中心彻底关闭 Wi-Fi 和蓝牙。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="control" data-search="CCPower控制中心增强 com.cydiabc.ccpower-rootless" href="./depictions/com.cydiabc.ccpower-rootless.html">
-          <span class="tile coral" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Power"/></svg></span>
-          <div class="card-title">
-            <h3>CCPower</h3>
-            <div class="version"><span>1.9-4</span><span>无根版</span><span>控制中心</span></div>
-          </div>
-          <p>在控制中心添加关机、重启和注销等快捷操作。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="control" data-search="CCSupport com.opa334.ccsupport" href="./depictions/com.opa334.ccsupport.html">
-          <span class="tile indigo" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Squares"/></svg></span>
-          <div class="card-title">
-            <h3>CCSupport</h3>
-            <div class="version"><span>1.3.13.1</span><span>控制中心</span></div>
-          </div>
-          <p>控制中心扩展模块依赖。非官方测试版，会替换同名正式版。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="apps" data-search="Crane软件多开神器正版 byg.iosios.net.crane-rootless" href="./depictions/byg.iosios.net.crane-rootless.html">
-          <span class="tile orange" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Layers"/></svg></span>
-          <div class="card-title">
-            <h3>Crane</h3>
-            <div class="version"><span>1.3.14-6</span><span>应用与数据</span></div>
-          </div>
-          <p>为同一应用创建多个数据容器以实现多开；切换或删除容器会丢失容器内数据，请先备份。正版授权版。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="clean" data-search="DeletePhotosCompletely netskao.deletephotoscompletely-rootless" href="./depictions/netskao.deletephotoscompletely-rootless.html">
-          <span class="tile pink" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Trash2"/></svg></span>
-          <div class="card-title">
-            <h3>DeletePhotosCompletely</h3>
-            <div class="version"><span>1.2-2</span><span>相册与清理</span></div>
-          </div>
-          <p>为相册添加彻底删除选项，删除后无法从「最近删除」恢复。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="tools" data-search="Fishing Guest Client Controls (Personal) com.codex.fishingguest" href="./depictions/com.codex.fishingguest.html">
-          <span class="tile teal" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Fish"/></svg></span>
-          <div class="card-title">
-            <h3>Fishing Guest</h3>
-            <div class="version"><span>1.2.0</span><span>调试与依赖</span></div>
-          </div>
-          <p>为八方游戏 5.2.3 提供常驻访客菜单与客户端广告控制；仅本地界面控制，不修改服务器、库存、支付或抓牌结果。可能替换现有版本。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="tools" data-search="Frida re.frida.server" href="./depictions/re.frida.server.html">
-          <span class="tile coral" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Bug"/></svg></span>
-          <div class="card-title">
-            <h3>Frida</h3>
-            <div class="version"><span>17.31.1</span><span>调试与依赖</span></div>
-          </div>
-          <p>用于在自己的设备和应用上观察、调试与重新编排运行行为；可能替换现有 Frida 版本。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="network" data-search="GoodWiFi acreson.rootless.cj.goodwifi" href="./depictions/acreson.rootless.cj.goodwifi.html">
-          <span class="tile blue" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Wifi"/></svg></span>
-          <div class="card-title">
-            <h3>GoodWiFi</h3>
-            <div class="version"><span>1.2</span><span>网络与连接</span></div>
-          </div>
-          <p>显示已保存 Wi-Fi 密码并提供增强的 Wi-Fi 配置界面，已添加简体中文。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="display" data-search="LSTimeSeconds时间显秒 byg.iosios.net.lstimeseconds16" href="./depictions/byg.iosios.net.lstimeseconds16.html">
-          <span class="tile indigo" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Clock"/></svg></span>
-          <div class="card-title">
-            <h3>LSTimeSeconds</h3>
-            <div class="version"><span>0.3</span><span>锁屏与状态栏</span></div>
-          </div>
-          <p>在锁屏时钟上显示秒数。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="apps" data-search="NoRedirect禁止跳转 byg.iosios.net.noredirects" href="./depictions/byg.iosios.net.noredirects.html">
-          <span class="tile coral" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Ban"/></svg></span>
-          <div class="card-title">
-            <h3>NoRedirect</h3>
-            <div class="version"><span>2.1</span><span>应用与数据</span></div>
-          </div>
-          <p>阻止指定应用自动跳转到其他应用或浏览器。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="tools" data-search="PreferenceLoader preferenceloader" href="./depictions/preferenceloader.html">
-          <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Settings"/></svg></span>
-          <div class="card-title">
-            <h3>PreferenceLoader</h3>
-            <div class="version"><span>2.2.8</span><span>调试与依赖</span></div>
-          </div>
-          <p>在系统「设置」中加载插件设置页。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="apps" data-search="Satella 中文版(rootless) com.dao.satella" href="./depictions/com.dao.satella.html">
-          <span class="tile violet" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Orbit"/></svg></span>
-          <div class="card-title">
-            <h3>Satella</h3>
-            <div class="version"><span>1.9.0-1</span><span>应用与数据</span></div>
-          </div>
-          <p>应用内购买旁路工具，已包含简体中文包；会替换现有版本，且可能违反应用服务条款。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="backup" data-search="TweakTool插件备份 byg.iosios.net.tweaktool" href="./depictions/byg.iosios.net.tweaktool.html">
-          <span class="tile teal" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#DatabaseBackup"/></svg></span>
-          <div class="card-title">
-            <h3>TweakTool</h3>
-            <div class="version"><span>2.0.0-beta</span><span>备份与恢复</span></div>
-          </div>
-          <p>面向 Dopamine 等无根越狱环境的一键备份与恢复工具，用于备份插件及其配置；2.0.0-beta 为测试版，操作前请备份数据。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="clean" data-search="iCleaner Pro小扫把清理垃圾工具 byg.iosios.net.icleanerpro" href="./depictions/byg.iosios.net.icleanerpro.html">
-          <span class="tile blue" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Sparkles"/></svg></span>
-          <div class="card-title">
-            <h3>iCleaner Pro</h3>
-            <div class="version"><span>7.10.0</span><span>相册与清理</span></div>
-          </div>
-          <p>清理系统和应用缓存。此条目为第三方修改版，清理前请先备份。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="tools" data-search="libSandy com.opa334.libsandy" href="./depictions/com.opa334.libsandy.html">
-          <span class="tile orange" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Box"/></svg></span>
-          <div class="card-title">
-            <h3>libSandy</h3>
-            <div class="version"><span>1.1.6-4</span><span>调试与依赖</span></div>
-          </div>
-          <p>提供在越狱环境中安全管理沙盒扩展的依赖库。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="tools" data-search="libundirect com.opa334.libundirect" href="./depictions/com.opa334.libundirect.html">
-          <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#CodeXml"/></svg></span>
-          <div class="card-title">
-            <h3>libundirect</h3>
-            <div class="version"><span>1.1.6</span><span>调试与依赖</span></div>
-          </div>
-          <p>用于 objc_direct 方法的补丁查找与重绑定依赖库。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="network" data-search="3DNetworkFixer-Rootless netskao.3dnetworkfixer-rootless" href="./depictions/netskao.3dnetworkfixer-rootless.html">
-          <span class="tile blue" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Wifi"/></svg></span>
-          <div class="card-title">
-            <h3>3DNetworkFixer-Rootless</h3>
-            <div class="version"><span>1.1-8</span><span>网络与连接</span></div>
-          </div>
-          <p>从主屏幕图标的快捷菜单修复应用联网权限。原包仅标注适用 iOS 15 的无根环境。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="apps" data-search="ActionBar Reborn netskao.actionbarreborn" href="./depictions/netskao.actionbarreborn.html">
-          <span class="tile indigo" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Keyboard"/></svg></span>
-          <div class="card-title">
-            <h3>ActionBar Reborn</h3>
-            <div class="version"><span>1.1-2</span><span>应用与数据</span></div>
-          </div>
-          <p>在键盘底部添加撤销、重做、全选、复制、剪切和粘贴按钮。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="control" data-search="AlipayScan-Rootless netskao.alipayscan-rootless" href="./depictions/netskao.alipayscan-rootless.html">
-          <span class="tile blue" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ScanLine"/></svg></span>
-          <div class="card-title">
-            <h3>AlipayScan-Rootless</h3>
-            <div class="version"><span>1.2-2</span><span>控制中心</span></div>
-          </div>
-          <p>在「设置」的「控制中心」里添加此开关，即可从控制中心打开支付宝扫一扫。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="apps" data-search="AutoCloseFolder netskao.autoclosefolder" href="./depictions/netskao.autoclosefolder.html">
-          <span class="tile orange" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#FolderClosed"/></svg></span>
-          <div class="card-title">
-            <h3>AutoCloseFolder</h3>
-            <div class="version"><span>1.1-2</span><span>应用与数据</span></div>
-          </div>
-          <p>从主屏幕文件夹打开应用后，自动收起文件夹。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="display" data-search="AutoFaceUnlock-Rootless netskao.autofaceunlock-rootless" href="./depictions/netskao.autofaceunlock-rootless.html">
-          <span class="tile teal" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ScanFace"/></svg></span>
-          <div class="card-title">
-            <h3>AutoFaceUnlock-Rootless</h3>
-            <div class="version"><span>1.1-7</span><span>锁屏与状态栏</span></div>
-          </div>
-          <p>面容识别成功后无需上滑即可解锁。可延迟解锁，或在有通知、播放音乐、打开手电筒时暂停。请勿与同类插件共用。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="display" data-search="BarBatteryInfo netskao.barbatteryinfo" href="./depictions/netskao.barbatteryinfo.html">
-          <span class="tile teal" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Battery"/></svg></span>
-          <div class="card-title">
-            <h3>BarBatteryInfo</h3>
-            <div class="version"><span>1.2-3</span><span>锁屏与状态栏</span></div>
-          </div>
-          <p>轻点状态栏电池图标查看电池参数。轻点信息窗口刷新，长按复制。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="display" data-search="BatteryPercentX netskao.batterypercentx" href="./depictions/netskao.batterypercentx.html">
-          <span class="tile green" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#BatteryCharging"/></svg></span>
-          <div class="card-title">
-            <h3>BatteryPercentX</h3>
-            <div class="version"><span>1.1-1</span><span>有根版</span><span>锁屏与状态栏</span></div>
-          </div>
-          <p>显示原生电池百分比，并加深电池边框和充电时的颜色。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="control" data-search="CCBadgeClear-Rootless netskao.ccbadgeclear-rootless" href="./depictions/netskao.ccbadgeclear-rootless.html">
-          <span class="tile coral" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#BellOff"/></svg></span>
-          <div class="card-title">
-            <h3>CCBadgeClear-Rootless</h3>
-            <div class="version"><span>1.2-5</span><span>控制中心</span></div>
-          </div>
-          <p>在控制中心一次清除主屏幕应用的红色角标。原包仅标注适用 iOS 15 的无根环境。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="control" data-search="CCCellularRate-Rootless netskao.cccellularrate-rootless" href="./depictions/netskao.cccellularrate-rootless.html">
-          <span class="tile green" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Radio"/></svg></span>
-          <div class="card-title">
-            <h3>CCCellularRate-Rootless</h3>
-            <div class="version"><span>1.1-1</span><span>控制中心</span></div>
-          </div>
-          <p>在控制中心切换 2G、3G、4G 或 5G。仅显示设备设置中可用的网络制式。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="control" data-search="CCPower netskao.ccpower" href="./depictions/netskao.ccpower.html">
-          <span class="tile coral" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Power"/></svg></span>
-          <div class="card-title">
-            <h3>CCPower</h3>
-            <div class="version"><span>1.9-3</span><span>有根版</span><span>控制中心</span></div>
-          </div>
-          <p>在控制中心添加电源操作快捷入口。适用于 iOS 11 至 15。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="control" data-search="CCSIM-Rootless netskao.ccsim-rootless" href="./depictions/netskao.ccsim-rootless.html">
-          <span class="tile indigo" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Smartphone"/></svg></span>
-          <div class="card-title">
-            <h3>CCSIM-Rootless</h3>
-            <div class="version"><span>1.1-9</span><span>控制中心</span></div>
-          </div>
-          <p>在控制中心启用或停用双卡设备上的某一张 SIM 卡。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="control" data-search="CCSwitchData-Rootless netskao.ccswitchdata-rootless" href="./depictions/netskao.ccswitchdata-rootless.html">
-          <span class="tile green" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ArrowUpDown"/></svg></span>
-          <div class="card-title">
-            <h3>CCSwitchData-Rootless</h3>
-            <div class="version"><span>1.1-4</span><span>控制中心</span></div>
-          </div>
-          <p>在控制中心切换双卡设备用于蜂窝数据的号码。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="apps" data-search="ClassicKeyboardXS-Rootless netskao.classickeyboardxs-rootless" href="./depictions/netskao.classickeyboardxs-rootless.html">
-          <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Keyboard"/></svg></span>
-          <div class="card-title">
-            <h3>ClassicKeyboardXS-Rootless</h3>
-            <div class="version"><span>1.1-7</span><span>应用与数据</span></div>
-          </div>
-          <p>调整全面屏键盘底部留白及地球仪按键的位置。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="network" data-search="DisableCTNotifyUI-Rootless netskao.disablectnotifyui-rootless" href="./depictions/netskao.disablectnotifyui-rootless.html">
-          <span class="tile green" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Phone"/></svg></span>
-          <div class="card-title">
-            <h3>DisableCTNotifyUI-Rootless</h3>
-            <div class="version"><span>1.1-1</span><span>网络与连接</span></div>
-          </div>
-          <p>关闭运营商发来的欢迎提示。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="apps" data-search="DisablePasteTips-Rootless netskao.disablepastetips-rootless" href="./depictions/netskao.disablepastetips-rootless.html">
-          <span class="tile orange" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Clipboard"/></svg></span>
-          <div class="card-title">
-            <h3>DisablePasteTips-Rootless</h3>
-            <div class="version"><span>1.1-5</span><span>应用与数据</span></div>
-          </div>
-          <p>隐藏系统粘贴提示。原包仅标注适用 iOS 15 的无根环境。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="clean" data-search="DisableShutterSound netskao.disableshuttersound" href="./depictions/netskao.disableshuttersound.html">
-          <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#CameraOff"/></svg></span>
-          <div class="card-title">
-            <h3>DisableShutterSound</h3>
-            <div class="version"><span>1.1-2</span><span>相册与清理</span></div>
-          </div>
-          <p>关闭相机拍照时的快门声。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="display" data-search="DNDBannerBypass netskao.dndbannerpypass" href="./depictions/netskao.dndbannerpypass.html">
-          <span class="tile indigo" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Moon"/></svg></span>
-          <div class="card-title">
-            <h3>DNDBannerBypass</h3>
-            <div class="version"><span>1.1-1</span><span>锁屏与状态栏</span></div>
-          </div>
-          <p>在设置中选择应用，允许其在勿扰模式开启时显示通知横幅。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="tools" data-search="FLEXList-Rootless netskao.flexlist-rootless" href="./depictions/netskao.flexlist-rootless.html">
-          <span class="tile teal" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ListChecks"/></svg></span>
-          <div class="card-title">
-            <h3>FLEXList-Rootless</h3>
-            <div class="version"><span>1.4-1</span><span>调试与依赖</span></div>
-          </div>
-          <p>为 FLEX 调试工具提供统一入口。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="display" data-search="HideAllBar-Rootless netskao.hideallbar-rootless" href="./depictions/netskao.hideallbar-rootless.html">
-          <span class="tile blue" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Smartphone"/></svg></span>
-          <div class="card-title">
-            <h3>HideAllBar-Rootless</h3>
-            <div class="version"><span>2.1-1</span><span>锁屏与状态栏</span></div>
-          </div>
-          <p>隐藏屏幕底部的手势指示条，保留原有退出手势。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="display" data-search="HideScreenshotPreview-Rootless netskao.hidescreenshotpreview-rootless" href="./depictions/netskao.hidescreenshotpreview-rootless.html">
-          <span class="tile violet" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Images"/></svg></span>
-          <div class="card-title">
-            <h3>HideScreenshotPreview-Rootless</h3>
-            <div class="version"><span>1.2-1</span><span>锁屏与状态栏</span></div>
-          </div>
-          <p>截屏后隐藏左下角的预览缩略图，保留闪屏效果。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="apps" data-search="KillApps-Rootless netskao.killapps-rootless" href="./depictions/netskao.killapps-rootless.html">
-          <span class="tile coral" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#AppWindow"/></svg></span>
-          <div class="card-title">
-            <h3>KillApps-Rootless</h3>
-            <div class="version"><span>1.2-2</span><span>应用与数据</span></div>
-          </div>
-          <p>在应用切换器中一键清理后台应用，可设置保留名单和上滑清理名单。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="tools" data-search="LookinLoader-Rootless netskao.lookinloader-rootless" href="./depictions/netskao.lookinloader-rootless.html">
-          <span class="tile indigo" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Layers"/></svg></span>
-          <div class="card-title">
-            <h3>LookinLoader-Rootless</h3>
-            <div class="version"><span>1.2-0</span><span>调试与依赖</span></div>
-          </div>
-          <p>在主屏幕长按应用图标，可从菜单中加载 LookinServer 进行界面调试。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="tools" data-search="MTerminal-Rootless com.officialscheduler.mterminal-rootless" href="./depictions/com.officialscheduler.mterminal-rootless.html">
-          <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#SquareTerminal"/></svg></span>
-          <div class="card-title">
-            <h3>MTerminal-Rootless</h3>
-            <div class="version"><span>1.4-1</span><span>调试与依赖</span></div>
-          </div>
-          <p>基于 MobileTerminal 的终端应用，支持全屏显示。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="apps" data-search="NotesWordCount netskao.noteswordcount" href="./depictions/netskao.noteswordcount.html">
-          <span class="tile orange" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#NotebookText"/></svg></span>
-          <div class="card-title">
-            <h3>NotesWordCount</h3>
-            <div class="version"><span>1.1-1</span><span>应用与数据</span></div>
-          </div>
-          <p>在备忘录正文上方显示当前笔记的总字数。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="tools" data-search="openssh openssh" href="./depictions/openssh.html">
-          <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#SquareTerminal"/></svg></span>
-          <div class="card-title">
-            <h3>openssh</h3>
-            <div class="version"><span>1:0</span><span>调试与依赖</span></div>
-          </div>
-          <p>OpenSSH 元包，用来选择安装 SSH 客户端、服务端和 SFTP 组件。本包不包含服务端程序；各组件由 Procursus 源提供，不固定版本。安装服务端组件后，设备可能接受远程 SSH 登录。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="display" data-search="PerfectGrabber-Rootless netskao.perfectgrabber-rootless" href="./depictions/netskao.perfectgrabber-rootless.html">
-          <span class="tile blue" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Clock"/></svg></span>
-          <div class="card-title">
-            <h3>PerfectGrabber-Rootless</h3>
-            <div class="version"><span>1.1-7</span><span>锁屏与状态栏</span></div>
-          </div>
-          <p>在横屏游戏中下拉查看时间和电量，可自定义字体、配色与振动反馈。部分游戏可能无法唤出。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="display" data-search="PerfectStatusBar netskao.perfectstatusbar" href="./depictions/netskao.perfectstatusbar.html">
-          <span class="tile teal" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Ellipsis"/></svg></span>
-          <div class="card-title">
-            <h3>PerfectStatusBar</h3>
-            <div class="version"><span>1.1-1</span><span>锁屏与状态栏</span></div>
-          </div>
-          <p>缩小状态栏提示区域，以红点、绿点和蓝点分别表示录屏、通话和定位。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="display" data-search="PerfectXTime-Rootless netskao.perfectxtime-rootless" href="./depictions/netskao.perfectxtime-rootless.html">
-          <span class="tile indigo" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Clock"/></svg></span>
-          <div class="card-title">
-            <h3>PerfectXTime-Rootless</h3>
-            <div class="version"><span>1.1-3</span><span>锁屏与状态栏</span></div>
-          </div>
-          <p>在状态栏同时显示时间与星期，录屏时恢复默认时间格式以免错位。无需设置。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="display" data-search="PullClearNC-Rootless netskao.pullclearnc-rootless" href="./depictions/netskao.pullclearnc-rootless.html">
-          <span class="tile blue" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#BellOff"/></svg></span>
-          <div class="card-title">
-            <h3>PullClearNC-Rootless</h3>
-            <div class="version"><span>1.1-8</span><span>锁屏与状态栏</span></div>
-          </div>
-          <p>在通知中心下拉即可清除全部通知。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="apps" data-search="PullOver Pro netskao.pulloverpro" href="./depictions/netskao.pulloverpro.html">
-          <span class="tile violet" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#PictureInPicture"/></svg></span>
-          <div class="card-title">
-            <h3>PullOver Pro</h3>
-            <div class="version"><span>2.1.4-1</span><span>应用与数据</span></div>
-          </div>
-          <p>改善多任务操作，修复了在 iOS 15 及以上系统的兼容性问题。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="display" data-search="QQNotiAvatar netskao.qqnotiavatar" href="./depictions/netskao.qqnotiavatar.html">
-          <span class="tile blue" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#MessageCircle"/></svg></span>
-          <div class="card-title">
-            <h3>QQNotiAvatar</h3>
-            <div class="version"><span>1.1-7</span><span>锁屏与状态栏</span></div>
-          </div>
-          <p>在 QQ 通知中显示头像，仅适用于 iOS 15 系列。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="control" data-search="QuantumultXLauncher-Rootless netskao.quantumultxlauncher-rootless" href="./depictions/netskao.quantumultxlauncher-rootless.html">
-          <span class="tile indigo" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Network"/></svg></span>
-          <div class="card-title">
-            <h3>QuantumultXLauncher-Rootless</h3>
-            <div class="version"><span>1.1-2</span><span>控制中心</span></div>
-          </div>
-          <p>从控制中心快速打开 Quantumult X。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="tools" data-search="ShowTouch-Rootless netskao.showtouch-rootless" href="./depictions/netskao.showtouch-rootless.html">
-          <span class="tile violet" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#MousePointerClick"/></svg></span>
-          <div class="card-title">
-            <h3>ShowTouch-Rootless</h3>
-            <div class="version"><span>1.0.4-2</span><span>调试与依赖</span></div>
-          </div>
-          <p>在屏幕上标出手指触碰的位置。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="display" data-search="SmallBanners-Rootless netskao.smallbanners-rootless" href="./depictions/netskao.smallbanners-rootless.html">
-          <span class="tile orange" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Bell"/></svg></span>
-          <div class="card-title">
-            <h3>SmallBanners-Rootless</h3>
-            <div class="version"><span>1.2-6</span><span>锁屏与状态栏</span></div>
-          </div>
-          <p>缩小通知横幅，减少对屏幕内容的遮挡。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="apps" data-search="StoreSwitchAccounts-Rootless netskao.storeswitchaccounts-rootless" href="./depictions/netskao.storeswitchaccounts-rootless.html">
-          <span class="tile blue" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#CircleUserRound"/></svg></span>
-          <div class="card-title">
-            <h3>StoreSwitchAccounts-Rootless</h3>
-            <div class="version"><span>1.1-2</span><span>应用与数据</span></div>
-          </div>
-          <p>长按主屏幕上的 App Store 图标，在已登录的账号之间切换。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="control" data-search="TinyCCModules-Rootless netskao.tinyccmodules-rootless" href="./depictions/netskao.tinyccmodules-rootless.html">
-          <span class="tile coral" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#SlidersHorizontal"/></svg></span>
-          <div class="card-title">
-            <h3>TinyCCModules-Rootless</h3>
-            <div class="version"><span>1.1-1</span><span>控制中心</span></div>
-          </div>
-          <p>为控制中心提供小尺寸的亮度和媒体音量模块。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="display" data-search="WeChatNotiAvatar netskao.wechatnotiavatar" href="./depictions/netskao.wechatnotiavatar.html">
-          <span class="tile teal" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#MessageCircle"/></svg></span>
-          <div class="card-title">
-            <h3>WeChatNotiAvatar</h3>
-            <div class="version"><span>1.1-7</span><span>锁屏与状态栏</span></div>
-          </div>
-          <p>在微信通知中显示头像，仅适用于 iOS 15 系列。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="control" data-search="WeChatScan-Rootless netskao.wechatscan-rootless" href="./depictions/netskao.wechatscan-rootless.html">
-          <span class="tile green" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ScanLine"/></svg></span>
-          <div class="card-title">
-            <h3>WeChatScan-Rootless</h3>
-            <div class="version"><span>1.2-2</span><span>控制中心</span></div>
-          </div>
-          <p>在系统设置的控制中心添加此模块，即可从控制中心打开微信扫一扫。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="apps" data-search="哔哩哔哩 NoAds-Rootless netskao.blblnoads-rootless" href="./depictions/netskao.blblnoads-rootless.html">
-          <span class="tile pink" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Play"/></svg></span>
-          <div class="card-title">
-            <h3>哔哩哔哩 NoAds-Rootless</h3>
-            <div class="version"><span>1.1-2</span><span>应用与数据</span></div>
-          </div>
-          <p>隐藏启动广告、信息流推广和部分底栏入口。仅支持哔哩哔哩 7.48.0 及以上版本。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="apps" data-search="微信净化-Rootless netskao.wcpureextension-rootless" href="./depictions/netskao.wcpureextension-rootless.html">
-          <span class="tile green" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Sparkles"/></svg></span>
-          <div class="card-title">
-            <h3>微信净化-Rootless</h3>
-            <div class="version"><span>4.2-6</span><span>应用与数据</span></div>
-          </div>
-          <p>精简微信界面，可在微信设置中调整。仅支持微信 8.0.29 及以上版本。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="apps" data-search="微博 NoAds-Rootless netskao.weibonoads-rootless" href="./depictions/netskao.weibonoads-rootless.html">
-          <span class="tile coral" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Radio"/></svg></span>
-          <div class="card-title">
-            <h3>微博 NoAds-Rootless</h3>
-            <div class="version"><span>1.9-8</span><span>应用与数据</span></div>
-          </div>
-          <p>隐藏微博开屏和信息流广告。仅支持微博 13.9.0 及以上版本。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="apps" data-search="抖音净化-Rootless netskao.awemepurification-rootless" href="./depictions/netskao.awemepurification-rootless.html">
-          <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Sparkles"/></svg></span>
-          <div class="card-title">
-            <h3>抖音净化-Rootless</h3>
-            <div class="version"><span>2.9-6</span><span>应用与数据</span></div>
-          </div>
-          <p>在抖音的设置中调整界面精简选项。仅支持抖音 25.8.0 及以上版本。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="apps" data-search="百度网盘 Hooks netskao.bdwphooks" href="./depictions/netskao.bdwphooks.html">
-          <span class="tile blue" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#CloudDownload"/></svg></span>
-          <div class="card-title">
-            <h3>百度网盘 Hooks</h3>
-            <div class="version"><span>1.1-7</span><span>应用与数据</span></div>
-          </div>
-          <p>长按已下载的文件即可分享或在 Filza 中查看，并可隐藏广告。仅支持百度网盘 11.20.0 及以上版本。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="apps" data-search="芒果TV NoAds-Rootless netskao.mgtvnoads-rootless" href="./depictions/netskao.mgtvnoads-rootless.html">
-          <span class="tile orange" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Play"/></svg></span>
-          <div class="card-title">
-            <h3>芒果TV NoAds-Rootless</h3>
-            <div class="version"><span>1.1-2</span><span>应用与数据</span></div>
-          </div>
-          <p>隐藏芒果 TV 的开屏、暂停和悬浮广告。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="archive" data-search="AltStorePatch netskao.altstorepatch" href="./depictions/netskao.altstorepatch.html">
-          <span class="tile blue" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Package"/></svg></span>
-          <div class="card-title">
-            <h3>AltStorePatch</h3>
-            <div class="version"><span>1.1-1</span><span>旧版归档</span></div>
-          </div>
-          <p>AltStorePatch，无需连接一次电脑和无需手动修改ALTDeviceID即可正常使用AltStore签名 1.点击更多信息安装AltStore主程序，或者自己随便哪里安装AltStore主程序 2.安装本AltStorePatch，</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="archive" data-search="DisableTestFlightBlock-Rootless netskao.disabletestflightblock-rootless" href="./depictions/netskao.disabletestflightblock-rootless.html">
-          <span class="tile orange" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Ban"/></svg></span>
-          <div class="card-title">
-            <h3>DisableTestFlightBlock</h3>
-            <div class="version"><span>1.1-4</span><span>旧版归档</span></div>
-          </div>
-          <p>解除国区账号无法下载国区AppSrore内已下架或者未上架国区的对应TestFlight应用</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="archive" data-search="Filza Crack-Rootless netskao.filzacrack-rootless" href="./depictions/netskao.filzacrack-rootless.html">
-          <span class="tile violet" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#FolderClosed"/></svg></span>
-          <div class="card-title">
-            <h3>Filza Crack</h3>
-            <div class="version"><span>1.1-8</span><span>旧版归档</span></div>
-          </div>
-          <p>Filza 解锁全部功能，主程序请从官方源安装。</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="archive" data-search="ImgPlay Crack-Rootless netskao.imgplaycrack-rootless" href="./depictions/netskao.imgplaycrack-rootless.html">
-          <span class="tile coral" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Images"/></svg></span>
-          <div class="card-title">
-            <h3>ImgPlay Crack</h3>
-            <div class="version"><span>1.1-5</span><span>旧版归档</span></div>
-          </div>
-          <p>ImgPlay解锁全功能，仅支持6.3.2及以上版本</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="archive" data-search="injectipa-Rootless netskao.injectipa-rootless" href="./depictions/netskao.injectipa-rootless.html">
-          <span class="tile teal" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#SquareTerminal"/></svg></span>
-          <div class="card-title">
-            <h3>injectipa</h3>
-            <div class="version"><span>1.4-4</span><span>旧版归档</span></div>
-          </div>
-          <p>injectipa是一款命令行一键注入dylib到ipa工具. 用法: injectipa ipa路径 dylib路径 (如有多个dylib依次填写在末尾即可), 其它参数执行injectipa查看即可, 注入完成后的IPA需要签名使用</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="archive" data-search="Limneos Crack-Rootless netskao.limneoscrack-rootless" href="./depictions/netskao.limneoscrack-rootless.html">
-          <span class="tile indigo" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#LockKeyhole"/></svg></span>
-          <div class="card-title">
-            <h3>Limneos Crack</h3>
-            <div class="version"><span>1.1-3</span><span>旧版归档</span></div>
-          </div>
-          <p>解锁Limneos所有插件全功能</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="archive" data-search="PicsArt Crack-Rootless netskao.picsartcrack-rootless" href="./depictions/netskao.picsartcrack-rootless.html">
-          <span class="tile pink" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Sparkles"/></svg></span>
-          <div class="card-title">
-            <h3>PicsArt Crack</h3>
-            <div class="version"><span>1.1-5</span><span>旧版归档</span></div>
-          </div>
-          <p>PicsArt美易解锁全功能，仅支持中国区20.7.9及以上版本</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="archive" data-search="Twitter NoAds-Rootless netskao.twitternoads-rootless" href="./depictions/netskao.twitternoads-rootless.html">
-          <span class="tile blue" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#MessageCircle"/></svg></span>
-          <div class="card-title">
-            <h3>Twitter NoAds</h3>
-            <div class="version"><span>1.4-5</span><span>旧版归档</span></div>
-          </div>
-          <p>Twitter去除信息流中广告，去除搜索页面趋势信息流中广告，去除左侧中的广告选项和专业版选项，去除首页顶部视频和空间，禁用推特自定义字体，禁用链接跳转检查，修改搜索历史记录仅显示5条为显示所有，增加喜欢或撤销喜欢推文二次确定，增加瀑布流按</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="archive" data-search="VSCO Crack-Rootless netskao.vscocrack-rootless" href="./depictions/netskao.vscocrack-rootless.html">
-          <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#CameraOff"/></svg></span>
-          <div class="card-title">
-            <h3>VSCO Crack</h3>
-            <div class="version"><span>1.1-3</span><span>旧版归档</span></div>
-          </div>
-          <p>VSCO解锁全功能，仅支持316.0.0及以上版本</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="archive" data-search="小红书 NoAds-Rootless netskao.xhsnoads-rootless" href="./depictions/netskao.xhsnoads-rootless.html">
-          <span class="tile coral" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#NotebookText"/></svg></span>
-          <div class="card-title">
-            <h3>小红书 NoAds</h3>
-            <div class="version"><span>1.3-7</span><span>旧版归档</span></div>
-          </div>
-          <p>小红书去除启动广告, 去除信息流视频流广告, 修改原始按钮保存无水印视频和图片和live图和评论区图片, 解除部分视频无法下载, 添加长按文案快捷复制作者名或文案, 仅支持8.5及以上版本</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="archive" data-search="很皮语音包 Hooks-Rootless netskao.hpyybhooks-rootless" href="./depictions/netskao.hpyybhooks-rootless.html">
-          <span class="tile violet" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#NotebookText"/></svg></span>
-          <div class="card-title">
-            <h3>很皮语音包 Hooks</h3>
-            <div class="version"><span>1.1-2</span><span>旧版归档</span></div>
-          </div>
-          <p>很皮语音包Hooks, 解锁VIP语音包, 去除所有广告, 增加长按语音下载</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="archive" data-search="支付宝 Hooks-Rootless netskao.alipayhooks-rootless" href="./depictions/netskao.alipayhooks-rootless.html">
-          <span class="tile blue" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Wifi"/></svg></span>
-          <div class="card-title">
-            <h3>支付宝 Hooks</h3>
-            <div class="version"><span>1.1-3</span><span>旧版归档</span></div>
-          </div>
-          <p>支付宝去除底部理财选项(理财是不可能理财的, 只有收收钱勉强维持生活), 固定每天10w步</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="archive" data-search="无染二次元 NoAds-Rootless netskao.wrecycrack-rootless" href="./depictions/netskao.wrecycrack-rootless.html">
-          <span class="tile pink" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Sparkles"/></svg></span>
-          <div class="card-title">
-            <h3>无染二次元 NoAds</h3>
-            <div class="version"><span>1.1-1</span><span>旧版归档</span></div>
-          </div>
-          <p>无染二次元去除所有广告</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
-        <a class="card" data-item data-cat="archive" data-search="皮皮虾 NoAds-Rootless netskao.ppxnoads-rootless" href="./depictions/netskao.ppxnoads-rootless.html">
-          <span class="tile teal" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Fish"/></svg></span>
-          <div class="card-title">
-            <h3>皮皮虾 NoAds</h3>
-            <div class="version"><span>1.5-5</span><span>旧版归档</span></div>
-          </div>
-          <p>皮皮虾去除启动广告，去除评论广告，去除视频流广告，去除推荐信息流中直播，去除长视频播放完后结尾广告，去除视频流中皮皮虾官方活动横幅，去除随机弹出评分提示和版本内测更新提示，去除部分视频左下角商品广告，去除测试版更新提示，去除AppStore</p>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ChevronRight"/></svg>
-        </a>
+        <div class="entry">
+          <a class="card" data-item data-cat="tools" data-id="com.opa334.altlist" data-arch="iphoneos-arm64" data-time="1797087744" data-search="AltList AltList com.opa334.altlist" data-terms="为插件设置页提供应用列表和选择器。 " href="./depictions/com.opa334.altlist.html">
+            <span class="tile blue" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#AltList"/></svg></span>
+            <div class="card-title">
+              <h3>AltList</h3>
+              <div class="version"><span>1.0.11</span><span>无根版</span><span>调试与依赖</span></div>
+              <time class="when" datetime="2026-12-12">2026-12-12 收录</time>
+            </div>
+            <p>为插件设置页提供应用列表和选择器。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="com.opa334.altlist" data-name="AltList 无根版" aria-pressed="false" aria-label="收藏 AltList 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="apps" data-id="com.cydiabc.appdata-rootless" data-arch="iphoneos-arm64" data-time="1797146675" data-search="AppData应用数据 AppData com.cydiabc.appdata-rootless" data-terms="从主屏幕查看和管理应用数据。重置数据或卸载前请先备份。 清缓存 应用占用 清理缓存 重置数据" href="./depictions/com.cydiabc.appdata-rootless.html">
+            <span class="tile violet" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#AppData"/></svg></span>
+            <div class="card-title">
+              <h3>AppData</h3>
+              <div class="version"><span>1.4.7</span><span>无根版</span><span>应用与数据</span></div>
+              <time class="when" datetime="2026-12-13">2026-12-13 收录</time>
+            </div>
+            <p>从主屏幕查看和管理应用数据。重置数据或卸载前请先备份。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="com.cydiabc.appdata-rootless" data-name="AppData 无根版" aria-pressed="false" aria-label="收藏 AppData 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="apps" data-id="com.cydiabc.appsyncunified-rootless" data-arch="iphoneos-arm64" data-time="1797146675" data-search="AppSync Unified关闭签名 AppSync Unified com.cydiabc.appsyncunified-rootless" data-terms="关闭应用签名校验以安装未签名应用；会替换现有 AppSync 同类版本，安装来源不明应用存在安全风险。 " href="./depictions/com.cydiabc.appsyncunified-rootless.html">
+            <span class="tile teal" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Sync"/></svg></span>
+            <div class="card-title">
+              <h3>AppSync Unified</h3>
+              <div class="version"><span>116.0</span><span>无根版</span><span>应用与数据</span></div>
+              <time class="when" datetime="2026-12-13">2026-12-13 收录</time>
+            </div>
+            <p>关闭应用签名校验以安装未签名应用；会替换现有 AppSync 同类版本，安装来源不明应用存在安全风险。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="com.cydiabc.appsyncunified-rootless" data-name="AppSync Unified 无根版" aria-pressed="false" aria-label="收藏 AppSync Unified 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="display" data-id="byg.iosios.net.batterypercent.rootless" data-arch="iphoneos-arm64" data-time="1797146675" data-search="BatteryPercentX电量百分比 BatteryPercentX byg.iosios.net.batterypercent.rootless" data-terms="显示电池百分比，增强充电时的颜色对比。 电量 电池百分比 充电颜色" href="./depictions/byg.iosios.net.batterypercent.rootless.html">
+            <span class="tile green" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#BatteryCharging"/></svg></span>
+            <div class="card-title">
+              <h3>BatteryPercentX</h3>
+              <div class="version"><span>1.1-1</span><span>无根版</span><span>锁屏与状态栏</span></div>
+              <time class="when" datetime="2026-12-13">2026-12-13 收录</time>
+            </div>
+            <p>显示电池百分比，增强充电时的颜色对比。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="byg.iosios.net.batterypercent.rootless" data-name="BatteryPercentX 无根版" aria-pressed="false" aria-label="收藏 BatteryPercentX 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="control" data-id="com.cydiabc.cconandoff-rootless" data-arch="iphoneos-arm64" data-time="1797146675" data-search="CC On &amp; Off关闭蓝牙_WiFi CC On &amp; Off com.cydiabc.cconandoff-rootless" data-terms="在控制中心彻底关闭 Wi-Fi 和蓝牙。 控制中心关闭蓝牙 关闭无线 关闭WiFi" href="./depictions/com.cydiabc.cconandoff-rootless.html">
+            <span class="tile blue" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#OnOff"/></svg></span>
+            <div class="card-title">
+              <h3>CC On &amp; Off</h3>
+              <div class="version"><span>1.1.0</span><span>无根版</span><span>控制中心</span></div>
+              <time class="when" datetime="2026-12-13">2026-12-13 收录</time>
+            </div>
+            <p>在控制中心彻底关闭 Wi-Fi 和蓝牙。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="com.cydiabc.cconandoff-rootless" data-name="CC On &amp; Off 无根版" aria-pressed="false" aria-label="收藏 CC On &amp; Off 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="control" data-id="com.cydiabc.ccpower-rootless" data-arch="iphoneos-arm64" data-time="1797146675" data-search="CCPower控制中心增强 CCPower com.cydiabc.ccpower-rootless" data-terms="在控制中心添加关机、重启和注销等快捷操作。 重启 关机 注销" href="./depictions/com.cydiabc.ccpower-rootless.html">
+            <span class="tile coral" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Power"/></svg></span>
+            <div class="card-title">
+              <h3>CCPower</h3>
+              <div class="version"><span>1.9-4</span><span>无根版</span><span>控制中心</span></div>
+              <time class="when" datetime="2026-12-13">2026-12-13 收录</time>
+            </div>
+            <p>在控制中心添加关机、重启和注销等快捷操作。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="com.cydiabc.ccpower-rootless" data-name="CCPower 无根版" aria-pressed="false" aria-label="收藏 CCPower 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="control" data-id="com.opa334.ccsupport" data-arch="iphoneos-arm64" data-time="1797088182" data-search="CCSupport CCSupport com.opa334.ccsupport" data-terms="控制中心扩展模块依赖。非官方测试版，会替换同名正式版。 控制中心模块" href="./depictions/com.opa334.ccsupport.html">
+            <span class="tile indigo" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Squares"/></svg></span>
+            <div class="card-title">
+              <h3>CCSupport</h3>
+              <div class="version"><span>1.3.13.1</span><span>无根版</span><span>控制中心</span></div>
+              <time class="when" datetime="2026-12-12">2026-12-12 收录</time>
+            </div>
+            <p>控制中心扩展模块依赖。非官方测试版，会替换同名正式版。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="com.opa334.ccsupport" data-name="CCSupport 无根版" aria-pressed="false" aria-label="收藏 CCSupport 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="apps" data-id="byg.iosios.net.crane-rootless" data-arch="iphoneos-arm64" data-time="1797146675" data-search="Crane软件多开神器正版 Crane byg.iosios.net.crane-rootless" data-terms="为同一应用创建多个数据容器以实现多开；切换或删除容器会丢失容器内数据，请先备份。正版授权版。 应用分身 双开" href="./depictions/byg.iosios.net.crane-rootless.html">
+            <span class="tile orange" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Layers"/></svg></span>
+            <div class="card-title">
+              <h3>Crane</h3>
+              <div class="version"><span>1.3.14-6</span><span>无根版</span><span>应用与数据</span></div>
+              <time class="when" datetime="2026-12-13">2026-12-13 收录</time>
+            </div>
+            <p>为同一应用创建多个数据容器以实现多开；切换或删除容器会丢失容器内数据，请先备份。正版授权版。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="byg.iosios.net.crane-rootless" data-name="Crane 无根版" aria-pressed="false" aria-label="收藏 Crane 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="clean" data-id="netskao.deletephotoscompletely-rootless" data-arch="iphoneos-arm64" data-time="1697782961" data-search="DeletePhotosCompletely DeletePhotosCompletely netskao.deletephotoscompletely-rootless" data-terms="为相册添加彻底删除选项，删除后无法从「最近删除」恢复。 删除照片 照片彻底删除" href="./depictions/netskao.deletephotoscompletely-rootless.html">
+            <span class="tile pink" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Trash2"/></svg></span>
+            <div class="card-title">
+              <h3>DeletePhotosCompletely</h3>
+              <div class="version"><span>1.2-2</span><span>无根版</span><span>相册与清理</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>为相册添加彻底删除选项，删除后无法从「最近删除」恢复。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.deletephotoscompletely-rootless" data-name="DeletePhotosCompletely 无根版" aria-pressed="false" aria-label="收藏 DeletePhotosCompletely 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="tools" data-id="com.codex.fishingguest" data-arch="iphoneos-arm64" data-time="1797146675" data-search="Fishing Guest Client Controls (Personal) Fishing Guest com.codex.fishingguest" data-terms="为八方游戏 5.2.3 提供常驻访客菜单与客户端广告控制；仅本地界面控制，不修改服务器、库存、支付或抓牌结果。可能替换现有版本。 " href="./depictions/com.codex.fishingguest.html">
+            <span class="tile teal" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Fish"/></svg></span>
+            <div class="card-title">
+              <h3>Fishing Guest</h3>
+              <div class="version"><span>1.2.0</span><span>无根版</span><span>调试与依赖</span></div>
+              <time class="when" datetime="2026-12-13">2026-12-13 收录</time>
+            </div>
+            <p>为八方游戏 5.2.3 提供常驻访客菜单与客户端广告控制；仅本地界面控制，不修改服务器、库存、支付或抓牌结果。可能替换现有版本。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="com.codex.fishingguest" data-name="Fishing Guest 无根版" aria-pressed="false" aria-label="收藏 Fishing Guest 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="tools" data-id="re.frida.server" data-arch="iphoneos-arm64" data-time="1797146675" data-search="Frida Frida re.frida.server" data-terms="用于在自己的设备和应用上观察、调试与重新编排运行行为；可能替换现有 Frida 版本。 " href="./depictions/re.frida.server.html">
+            <span class="tile coral" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bug"/></svg></span>
+            <div class="card-title">
+              <h3>Frida</h3>
+              <div class="version"><span>17.31.1</span><span>无根版</span><span>调试与依赖</span></div>
+              <time class="when" datetime="2026-12-13">2026-12-13 收录</time>
+            </div>
+            <p>用于在自己的设备和应用上观察、调试与重新编排运行行为；可能替换现有 Frida 版本。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="re.frida.server" data-name="Frida 无根版" aria-pressed="false" aria-label="收藏 Frida 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="network" data-id="acreson.rootless.cj.goodwifi" data-arch="iphoneos-arm64" data-time="1797146675" data-search="GoodWiFi GoodWiFi acreson.rootless.cj.goodwifi" data-terms="显示已保存 Wi-Fi 密码并提供增强的 Wi-Fi 配置界面，已添加简体中文。 无线网络 无线密码" href="./depictions/acreson.rootless.cj.goodwifi.html">
+            <span class="tile blue" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Wifi"/></svg></span>
+            <div class="card-title">
+              <h3>GoodWiFi</h3>
+              <div class="version"><span>1.2</span><span>无根版</span><span>网络与连接</span></div>
+              <time class="when" datetime="2026-12-13">2026-12-13 收录</time>
+            </div>
+            <p>显示已保存 Wi-Fi 密码并提供增强的 Wi-Fi 配置界面，已添加简体中文。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="acreson.rootless.cj.goodwifi" data-name="GoodWiFi 无根版" aria-pressed="false" aria-label="收藏 GoodWiFi 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="display" data-id="byg.iosios.net.lstimeseconds16" data-arch="iphoneos-arm64" data-time="1797146675" data-search="LSTimeSeconds时间显秒 LSTimeSeconds byg.iosios.net.lstimeseconds16" data-terms="在锁屏时钟上显示秒数。 锁屏时间 锁屏秒钟 锁屏时钟 显秒 锁屏显秒" href="./depictions/byg.iosios.net.lstimeseconds16.html">
+            <span class="tile indigo" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Clock"/></svg></span>
+            <div class="card-title">
+              <h3>LSTimeSeconds</h3>
+              <div class="version"><span>0.3</span><span>无根版</span><span>锁屏与状态栏</span></div>
+              <time class="when" datetime="2026-12-13">2026-12-13 收录</time>
+            </div>
+            <p>在锁屏时钟上显示秒数。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="byg.iosios.net.lstimeseconds16" data-name="LSTimeSeconds 无根版" aria-pressed="false" aria-label="收藏 LSTimeSeconds 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="apps" data-id="byg.iosios.net.noredirects" data-arch="iphoneos-arm64" data-time="1797146675" data-search="NoRedirect禁止跳转 NoRedirect byg.iosios.net.noredirects" data-terms="阻止指定应用自动跳转到其他应用或浏览器。 禁止跳转 拦截跳转" href="./depictions/byg.iosios.net.noredirects.html">
+            <span class="tile coral" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Ban"/></svg></span>
+            <div class="card-title">
+              <h3>NoRedirect</h3>
+              <div class="version"><span>2.1</span><span>无根版</span><span>应用与数据</span></div>
+              <time class="when" datetime="2026-12-13">2026-12-13 收录</time>
+            </div>
+            <p>阻止指定应用自动跳转到其他应用或浏览器。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="byg.iosios.net.noredirects" data-name="NoRedirect 无根版" aria-pressed="false" aria-label="收藏 NoRedirect 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="tools" data-id="preferenceloader" data-arch="iphoneos-arm64" data-time="1797146675" data-search="PreferenceLoader PreferenceLoader preferenceloader" data-terms="在系统「设置」中加载插件设置页。 偏好设置 设置项" href="./depictions/preferenceloader.html">
+            <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Settings"/></svg></span>
+            <div class="card-title">
+              <h3>PreferenceLoader</h3>
+              <div class="version"><span>2.2.8</span><span>无根版</span><span>调试与依赖</span></div>
+              <time class="when" datetime="2026-12-13">2026-12-13 收录</time>
+            </div>
+            <p>在系统「设置」中加载插件设置页。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="preferenceloader" data-name="PreferenceLoader 无根版" aria-pressed="false" aria-label="收藏 PreferenceLoader 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="apps" data-id="com.dao.satella" data-arch="iphoneos-arm64" data-time="1797146675" data-search="Satella 中文版(rootless) Satella com.dao.satella" data-terms="应用内购买旁路工具，已包含简体中文包；会替换现有版本，且可能违反应用服务条款。 " href="./depictions/com.dao.satella.html">
+            <span class="tile violet" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Orbit"/></svg></span>
+            <div class="card-title">
+              <h3>Satella</h3>
+              <div class="version"><span>1.9.0-1</span><span>无根版</span><span>应用与数据</span></div>
+              <time class="when" datetime="2026-12-13">2026-12-13 收录</time>
+            </div>
+            <p>应用内购买旁路工具，已包含简体中文包；会替换现有版本，且可能违反应用服务条款。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="com.dao.satella" data-name="Satella 无根版" aria-pressed="false" aria-label="收藏 Satella 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="backup" data-id="byg.iosios.net.tweaktool" data-arch="iphoneos-arm64" data-time="1797146675" data-search="TweakTool插件备份 TweakTool byg.iosios.net.tweaktool" data-terms="面向 Dopamine 等无根越狱环境的一键备份与恢复工具，用于备份插件及其配置；2.0.0-beta 为测试版，操作前请备份数据。 备份插件 插件恢复" href="./depictions/byg.iosios.net.tweaktool.html">
+            <span class="tile teal" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#DatabaseBackup"/></svg></span>
+            <div class="card-title">
+              <h3>TweakTool</h3>
+              <div class="version"><span>2.0.0-beta</span><span>无根版</span><span>备份与恢复</span></div>
+              <time class="when" datetime="2026-12-13">2026-12-13 收录</time>
+            </div>
+            <p>面向 Dopamine 等无根越狱环境的一键备份与恢复工具，用于备份插件及其配置；2.0.0-beta 为测试版，操作前请备份数据。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="byg.iosios.net.tweaktool" data-name="TweakTool 无根版" aria-pressed="false" aria-label="收藏 TweakTool 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="clean" data-id="byg.iosios.net.icleanerpro" data-arch="iphoneos-arm64" data-time="1797146675" data-search="iCleaner Pro小扫把清理垃圾工具 iCleaner Pro byg.iosios.net.icleanerpro" data-terms="清理系统和应用缓存。此条目为第三方修改版，清理前请先备份。 清理缓存 清理垃圾" href="./depictions/byg.iosios.net.icleanerpro.html">
+            <span class="tile blue" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Sparkles"/></svg></span>
+            <div class="card-title">
+              <h3>iCleaner Pro</h3>
+              <div class="version"><span>7.10.0</span><span>无根版</span><span>相册与清理</span></div>
+              <time class="when" datetime="2026-12-13">2026-12-13 收录</time>
+            </div>
+            <p>清理系统和应用缓存。此条目为第三方修改版，清理前请先备份。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="byg.iosios.net.icleanerpro" data-name="iCleaner Pro 无根版" aria-pressed="false" aria-label="收藏 iCleaner Pro 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="tools" data-id="com.opa334.libsandy" data-arch="iphoneos-arm64" data-time="1797140363" data-search="libSandy libSandy com.opa334.libsandy" data-terms="提供在越狱环境中安全管理沙盒扩展的依赖库。 " href="./depictions/com.opa334.libsandy.html">
+            <span class="tile orange" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Box"/></svg></span>
+            <div class="card-title">
+              <h3>libSandy</h3>
+              <div class="version"><span>1.1.6-4</span><span>无根版</span><span>调试与依赖</span></div>
+              <time class="when" datetime="2026-12-13">2026-12-13 收录</time>
+            </div>
+            <p>提供在越狱环境中安全管理沙盒扩展的依赖库。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="com.opa334.libsandy" data-name="libSandy 无根版" aria-pressed="false" aria-label="收藏 libSandy 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="tools" data-id="com.opa334.libundirect" data-arch="iphoneos-arm64" data-time="1797140363" data-search="libundirect libundirect com.opa334.libundirect" data-terms="用于 objc_direct 方法的补丁查找与重绑定依赖库。 " href="./depictions/com.opa334.libundirect.html">
+            <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#CodeXml"/></svg></span>
+            <div class="card-title">
+              <h3>libundirect</h3>
+              <div class="version"><span>1.1.6</span><span>无根版</span><span>调试与依赖</span></div>
+              <time class="when" datetime="2026-12-13">2026-12-13 收录</time>
+            </div>
+            <p>用于 objc_direct 方法的补丁查找与重绑定依赖库。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="com.opa334.libundirect" data-name="libundirect 无根版" aria-pressed="false" aria-label="收藏 libundirect 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="network" data-id="netskao.3dnetworkfixer-rootless" data-arch="iphoneos-arm64" data-time="1697782961" data-search="3DNetworkFixer-Rootless 3DNetworkFixer netskao.3dnetworkfixer-rootless" data-terms="从主屏幕图标的快捷菜单修复应用联网权限。原包仅标注适用 iOS 15 的无根环境。 " href="./depictions/netskao.3dnetworkfixer-rootless.html">
+            <span class="tile blue" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Wifi"/></svg></span>
+            <div class="card-title">
+              <h3>3DNetworkFixer</h3>
+              <div class="version"><span>1.1-8</span><span>无根版</span><span>网络与连接</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>从主屏幕图标的快捷菜单修复应用联网权限。原包仅标注适用 iOS 15 的无根环境。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.3dnetworkfixer-rootless" data-name="3DNetworkFixer 无根版" aria-pressed="false" aria-label="收藏 3DNetworkFixer 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="apps" data-id="netskao.actionbarreborn" data-arch="iphoneos-arm64" data-time="1697782961" data-search="ActionBar Reborn ActionBar Reborn netskao.actionbarreborn" data-terms="在键盘底部添加撤销、重做、全选、复制、剪切和粘贴按钮。 " href="./depictions/netskao.actionbarreborn.html">
+            <span class="tile indigo" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Keyboard"/></svg></span>
+            <div class="card-title">
+              <h3>ActionBar Reborn</h3>
+              <div class="version"><span>1.1-2</span><span>无根版</span><span>应用与数据</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>在键盘底部添加撤销、重做、全选、复制、剪切和粘贴按钮。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.actionbarreborn" data-name="ActionBar Reborn 无根版" aria-pressed="false" aria-label="收藏 ActionBar Reborn 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="control" data-id="netskao.alipayscan-rootless" data-arch="iphoneos-arm64" data-time="1697782961" data-search="AlipayScan-Rootless AlipayScan netskao.alipayscan-rootless" data-terms="在「设置」的「控制中心」里添加此开关，即可从控制中心打开支付宝扫一扫。 支付宝扫码 支付宝扫一扫" href="./depictions/netskao.alipayscan-rootless.html">
+            <span class="tile blue" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#ScanLine"/></svg></span>
+            <div class="card-title">
+              <h3>AlipayScan</h3>
+              <div class="version"><span>1.2-2</span><span>无根版</span><span>控制中心</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>在「设置」的「控制中心」里添加此开关，即可从控制中心打开支付宝扫一扫。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.alipayscan-rootless" data-name="AlipayScan 无根版" aria-pressed="false" aria-label="收藏 AlipayScan 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="apps" data-id="netskao.autoclosefolder" data-arch="iphoneos-arm" data-time="1697782961" data-search="AutoCloseFolder AutoCloseFolder netskao.autoclosefolder" data-terms="从主屏幕文件夹打开应用后，自动收起文件夹。 自动关闭文件夹 收起文件夹" href="./depictions/netskao.autoclosefolder.html">
+            <span class="tile orange" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#FolderClosed"/></svg></span>
+            <div class="card-title">
+              <h3>AutoCloseFolder</h3>
+              <div class="version"><span>1.1-2</span><span>有根版</span><span>应用与数据</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>从主屏幕文件夹打开应用后，自动收起文件夹。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.autoclosefolder" data-name="AutoCloseFolder 有根版" aria-pressed="false" aria-label="收藏 AutoCloseFolder 有根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="display" data-id="netskao.autofaceunlock-rootless" data-arch="iphoneos-arm64" data-time="1697782961" data-search="AutoFaceUnlock-Rootless AutoFaceUnlock netskao.autofaceunlock-rootless" data-terms="面容识别成功后无需上滑即可解锁。可延迟解锁，或在有通知、播放音乐、打开手电筒时暂停。请勿与同类插件共用。 人脸解锁 自动解锁" href="./depictions/netskao.autofaceunlock-rootless.html">
+            <span class="tile teal" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#ScanFace"/></svg></span>
+            <div class="card-title">
+              <h3>AutoFaceUnlock</h3>
+              <div class="version"><span>1.1-7</span><span>无根版</span><span>锁屏与状态栏</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>面容识别成功后无需上滑即可解锁。可延迟解锁，或在有通知、播放音乐、打开手电筒时暂停。请勿与同类插件共用。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.autofaceunlock-rootless" data-name="AutoFaceUnlock 无根版" aria-pressed="false" aria-label="收藏 AutoFaceUnlock 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="display" data-id="netskao.barbatteryinfo" data-arch="iphoneos-arm" data-time="1697782961" data-search="BarBatteryInfo BarBatteryInfo netskao.barbatteryinfo" data-terms="轻点状态栏电池图标查看电池参数。轻点信息窗口刷新，长按复制。 电池参数 电池信息 查看电量" href="./depictions/netskao.barbatteryinfo.html">
+            <span class="tile teal" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Battery"/></svg></span>
+            <div class="card-title">
+              <h3>BarBatteryInfo</h3>
+              <div class="version"><span>1.2-3</span><span>有根版</span><span>锁屏与状态栏</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>轻点状态栏电池图标查看电池参数。轻点信息窗口刷新，长按复制。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.barbatteryinfo" data-name="BarBatteryInfo 有根版" aria-pressed="false" aria-label="收藏 BarBatteryInfo 有根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="display" data-id="netskao.batterypercentx" data-arch="iphoneos-arm" data-time="1697782961" data-search="BatteryPercentX BatteryPercentX netskao.batterypercentx" data-terms="显示原生电池百分比，并加深电池边框和充电时的颜色。 电量 电池百分比 充电颜色" href="./depictions/netskao.batterypercentx.html">
+            <span class="tile green" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#BatteryCharging"/></svg></span>
+            <div class="card-title">
+              <h3>BatteryPercentX</h3>
+              <div class="version"><span>1.1-1</span><span>有根版</span><span>锁屏与状态栏</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>显示原生电池百分比，并加深电池边框和充电时的颜色。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.batterypercentx" data-name="BatteryPercentX 有根版" aria-pressed="false" aria-label="收藏 BatteryPercentX 有根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="control" data-id="netskao.ccbadgeclear-rootless" data-arch="iphoneos-arm64" data-time="1697782961" data-search="CCBadgeClear-Rootless CCBadgeClear netskao.ccbadgeclear-rootless" data-terms="在控制中心一次清除主屏幕应用的红色角标。原包仅标注适用 iOS 15 的无根环境。 清除角标 去红点" href="./depictions/netskao.ccbadgeclear-rootless.html">
+            <span class="tile coral" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#BellOff"/></svg></span>
+            <div class="card-title">
+              <h3>CCBadgeClear</h3>
+              <div class="version"><span>1.2-5</span><span>无根版</span><span>控制中心</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>在控制中心一次清除主屏幕应用的红色角标。原包仅标注适用 iOS 15 的无根环境。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.ccbadgeclear-rootless" data-name="CCBadgeClear 无根版" aria-pressed="false" aria-label="收藏 CCBadgeClear 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="control" data-id="netskao.cccellularrate-rootless" data-arch="iphoneos-arm64" data-time="1697782961" data-search="CCCellularRate-Rootless CCCellularRate netskao.cccellularrate-rootless" data-terms="在控制中心切换 2G、3G、4G 或 5G。仅显示设备设置中可用的网络制式。 网络制式 切换5G 蜂窝网络" href="./depictions/netskao.cccellularrate-rootless.html">
+            <span class="tile green" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Radio"/></svg></span>
+            <div class="card-title">
+              <h3>CCCellularRate</h3>
+              <div class="version"><span>1.1-1</span><span>无根版</span><span>控制中心</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>在控制中心切换 2G、3G、4G 或 5G。仅显示设备设置中可用的网络制式。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.cccellularrate-rootless" data-name="CCCellularRate 无根版" aria-pressed="false" aria-label="收藏 CCCellularRate 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="control" data-id="netskao.ccpower" data-arch="iphoneos-arm" data-time="1697782961" data-search="CCPower CCPower netskao.ccpower" data-terms="在控制中心添加电源操作快捷入口。适用于 iOS 11 至 15。 重启 关机 注销" href="./depictions/netskao.ccpower.html">
+            <span class="tile coral" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Power"/></svg></span>
+            <div class="card-title">
+              <h3>CCPower</h3>
+              <div class="version"><span>1.9-3</span><span>有根版</span><span>控制中心</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>在控制中心添加电源操作快捷入口。适用于 iOS 11 至 15。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.ccpower" data-name="CCPower 有根版" aria-pressed="false" aria-label="收藏 CCPower 有根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="control" data-id="netskao.ccsim-rootless" data-arch="iphoneos-arm64" data-time="1697782961" data-search="CCSIM-Rootless CCSIM netskao.ccsim-rootless" data-terms="在控制中心启用或停用双卡设备上的某一张 SIM 卡。 双卡开关 副卡 手机卡" href="./depictions/netskao.ccsim-rootless.html">
+            <span class="tile indigo" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Smartphone"/></svg></span>
+            <div class="card-title">
+              <h3>CCSIM</h3>
+              <div class="version"><span>1.1-9</span><span>无根版</span><span>控制中心</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>在控制中心启用或停用双卡设备上的某一张 SIM 卡。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.ccsim-rootless" data-name="CCSIM 无根版" aria-pressed="false" aria-label="收藏 CCSIM 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="control" data-id="netskao.ccswitchdata-rootless" data-arch="iphoneos-arm64" data-time="1697782961" data-search="CCSwitchData-Rootless CCSwitchData netskao.ccswitchdata-rootless" data-terms="在控制中心切换双卡设备用于蜂窝数据的号码。 切换数据卡 主副卡 切换流量卡 双卡切换" href="./depictions/netskao.ccswitchdata-rootless.html">
+            <span class="tile green" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#ArrowUpDown"/></svg></span>
+            <div class="card-title">
+              <h3>CCSwitchData</h3>
+              <div class="version"><span>1.1-4</span><span>无根版</span><span>控制中心</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>在控制中心切换双卡设备用于蜂窝数据的号码。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.ccswitchdata-rootless" data-name="CCSwitchData 无根版" aria-pressed="false" aria-label="收藏 CCSwitchData 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="apps" data-id="netskao.classickeyboardxs-rootless" data-arch="iphoneos-arm64" data-time="1697782961" data-search="ClassicKeyboardXS-Rootless ClassicKeyboardXS netskao.classickeyboardxs-rootless" data-terms="调整全面屏键盘底部留白及地球仪按键的位置。 " href="./depictions/netskao.classickeyboardxs-rootless.html">
+            <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Keyboard"/></svg></span>
+            <div class="card-title">
+              <h3>ClassicKeyboardXS</h3>
+              <div class="version"><span>1.1-7</span><span>无根版</span><span>应用与数据</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>调整全面屏键盘底部留白及地球仪按键的位置。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.classickeyboardxs-rootless" data-name="ClassicKeyboardXS 无根版" aria-pressed="false" aria-label="收藏 ClassicKeyboardXS 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="network" data-id="netskao.disablectnotifyui-rootless" data-arch="iphoneos-arm64" data-time="1697782961" data-search="DisableCTNotifyUI-Rootless DisableCTNotifyUI netskao.disablectnotifyui-rootless" data-terms="关闭运营商发来的欢迎提示。 " href="./depictions/netskao.disablectnotifyui-rootless.html">
+            <span class="tile green" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Phone"/></svg></span>
+            <div class="card-title">
+              <h3>DisableCTNotifyUI</h3>
+              <div class="version"><span>1.1-1</span><span>无根版</span><span>网络与连接</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>关闭运营商发来的欢迎提示。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.disablectnotifyui-rootless" data-name="DisableCTNotifyUI 无根版" aria-pressed="false" aria-label="收藏 DisableCTNotifyUI 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="apps" data-id="netskao.disablepastetips-rootless" data-arch="iphoneos-arm64" data-time="1697782961" data-search="DisablePasteTips-Rootless DisablePasteTips netskao.disablepastetips-rootless" data-terms="隐藏系统粘贴提示。原包仅标注适用 iOS 15 的无根环境。 粘贴板 剪贴板提示" href="./depictions/netskao.disablepastetips-rootless.html">
+            <span class="tile orange" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Clipboard"/></svg></span>
+            <div class="card-title">
+              <h3>DisablePasteTips</h3>
+              <div class="version"><span>1.1-5</span><span>无根版</span><span>应用与数据</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>隐藏系统粘贴提示。原包仅标注适用 iOS 15 的无根环境。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.disablepastetips-rootless" data-name="DisablePasteTips 无根版" aria-pressed="false" aria-label="收藏 DisablePasteTips 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="clean" data-id="netskao.disableshuttersound" data-arch="iphoneos-arm" data-time="1697782961" data-search="DisableShutterSound DisableShutterSound netskao.disableshuttersound" data-terms="关闭相机拍照时的快门声。 相机静音 快门静音 拍照静音" href="./depictions/netskao.disableshuttersound.html">
+            <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#CameraOff"/></svg></span>
+            <div class="card-title">
+              <h3>DisableShutterSound</h3>
+              <div class="version"><span>1.1-2</span><span>有根版</span><span>相册与清理</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>关闭相机拍照时的快门声。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.disableshuttersound" data-name="DisableShutterSound 有根版" aria-pressed="false" aria-label="收藏 DisableShutterSound 有根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="display" data-id="netskao.dndbannerpypass" data-arch="iphoneos-arm" data-time="1697782961" data-search="DNDBannerBypass DNDBannerBypass netskao.dndbannerpypass" data-terms="在设置中选择应用，允许其在勿扰模式开启时显示通知横幅。 " href="./depictions/netskao.dndbannerpypass.html">
+            <span class="tile indigo" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Moon"/></svg></span>
+            <div class="card-title">
+              <h3>DNDBannerBypass</h3>
+              <div class="version"><span>1.1-1</span><span>有根版</span><span>锁屏与状态栏</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>在设置中选择应用，允许其在勿扰模式开启时显示通知横幅。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.dndbannerpypass" data-name="DNDBannerBypass 有根版" aria-pressed="false" aria-label="收藏 DNDBannerBypass 有根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="tools" data-id="netskao.flexlist-rootless" data-arch="iphoneos-arm64" data-time="1697782961" data-search="FLEXList-Rootless FLEXList netskao.flexlist-rootless" data-terms="为 FLEX 调试工具提供统一入口。 " href="./depictions/netskao.flexlist-rootless.html">
+            <span class="tile teal" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#ListChecks"/></svg></span>
+            <div class="card-title">
+              <h3>FLEXList</h3>
+              <div class="version"><span>1.4-1</span><span>无根版</span><span>调试与依赖</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>为 FLEX 调试工具提供统一入口。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.flexlist-rootless" data-name="FLEXList 无根版" aria-pressed="false" aria-label="收藏 FLEXList 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="display" data-id="netskao.hideallbar-rootless" data-arch="iphoneos-arm64" data-time="1697782961" data-search="HideAllBar-Rootless HideAllBar netskao.hideallbar-rootless" data-terms="隐藏屏幕底部的手势指示条，保留原有退出手势。 隐藏小白条 隐藏横条" href="./depictions/netskao.hideallbar-rootless.html">
+            <span class="tile blue" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Smartphone"/></svg></span>
+            <div class="card-title">
+              <h3>HideAllBar</h3>
+              <div class="version"><span>2.1-1</span><span>无根版</span><span>锁屏与状态栏</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>隐藏屏幕底部的手势指示条，保留原有退出手势。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.hideallbar-rootless" data-name="HideAllBar 无根版" aria-pressed="false" aria-label="收藏 HideAllBar 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="display" data-id="netskao.hidescreenshotpreview-rootless" data-arch="iphoneos-arm64" data-time="1697782961" data-search="HideScreenshotPreview-Rootless HideScreenshotPreview netskao.hidescreenshotpreview-rootless" data-terms="截屏后隐藏左下角的预览缩略图，保留闪屏效果。 隐藏截图预览 截图缩略图" href="./depictions/netskao.hidescreenshotpreview-rootless.html">
+            <span class="tile violet" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Images"/></svg></span>
+            <div class="card-title">
+              <h3>HideScreenshotPreview</h3>
+              <div class="version"><span>1.2-1</span><span>无根版</span><span>锁屏与状态栏</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>截屏后隐藏左下角的预览缩略图，保留闪屏效果。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.hidescreenshotpreview-rootless" data-name="HideScreenshotPreview 无根版" aria-pressed="false" aria-label="收藏 HideScreenshotPreview 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="apps" data-id="netskao.killapps-rootless" data-arch="iphoneos-arm64" data-time="1697782961" data-search="KillApps-Rootless KillApps netskao.killapps-rootless" data-terms="在应用切换器中一键清理后台应用，可设置保留名单和上滑清理名单。 清后台 杀后台" href="./depictions/netskao.killapps-rootless.html">
+            <span class="tile coral" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#AppWindow"/></svg></span>
+            <div class="card-title">
+              <h3>KillApps</h3>
+              <div class="version"><span>1.2-2</span><span>无根版</span><span>应用与数据</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>在应用切换器中一键清理后台应用，可设置保留名单和上滑清理名单。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.killapps-rootless" data-name="KillApps 无根版" aria-pressed="false" aria-label="收藏 KillApps 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="tools" data-id="netskao.lookinloader-rootless" data-arch="iphoneos-arm64" data-time="1697782961" data-search="LookinLoader-Rootless LookinLoader netskao.lookinloader-rootless" data-terms="在主屏幕长按应用图标，可从菜单中加载 LookinServer 进行界面调试。 " href="./depictions/netskao.lookinloader-rootless.html">
+            <span class="tile indigo" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Layers"/></svg></span>
+            <div class="card-title">
+              <h3>LookinLoader</h3>
+              <div class="version"><span>1.2-0</span><span>无根版</span><span>调试与依赖</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>在主屏幕长按应用图标，可从菜单中加载 LookinServer 进行界面调试。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.lookinloader-rootless" data-name="LookinLoader 无根版" aria-pressed="false" aria-label="收藏 LookinLoader 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="tools" data-id="com.officialscheduler.mterminal-rootless" data-arch="iphoneos-arm64" data-time="1697782961" data-search="MTerminal-Rootless MTerminal com.officialscheduler.mterminal-rootless" data-terms="基于 MobileTerminal 的终端应用，支持全屏显示。 " href="./depictions/com.officialscheduler.mterminal-rootless.html">
+            <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#SquareTerminal"/></svg></span>
+            <div class="card-title">
+              <h3>MTerminal</h3>
+              <div class="version"><span>1.4-1</span><span>无根版</span><span>调试与依赖</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>基于 MobileTerminal 的终端应用，支持全屏显示。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="com.officialscheduler.mterminal-rootless" data-name="MTerminal 无根版" aria-pressed="false" aria-label="收藏 MTerminal 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="apps" data-id="netskao.noteswordcount" data-arch="iphoneos-arm" data-time="1697782961" data-search="NotesWordCount NotesWordCount netskao.noteswordcount" data-terms="在备忘录正文上方显示当前笔记的总字数。 备忘录字数 统计字数" href="./depictions/netskao.noteswordcount.html">
+            <span class="tile orange" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#NotebookText"/></svg></span>
+            <div class="card-title">
+              <h3>NotesWordCount</h3>
+              <div class="version"><span>1.1-1</span><span>有根版</span><span>应用与数据</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>在备忘录正文上方显示当前笔记的总字数。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.noteswordcount" data-name="NotesWordCount 有根版" aria-pressed="false" aria-label="收藏 NotesWordCount 有根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="tools" data-id="openssh" data-arch="iphoneos-arm64" data-time="1797089370" data-search="openssh openssh openssh" data-terms="OpenSSH 元包，用来选择安装 SSH 客户端、服务端和 SFTP 组件。本包不包含服务端程序；各组件由 Procursus 源提供，不固定版本。安装服务端组件后，设备可能接受远程 SSH 登录。 " href="./depictions/openssh.html">
+            <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#SquareTerminal"/></svg></span>
+            <div class="card-title">
+              <h3>openssh</h3>
+              <div class="version"><span>1:0</span><span>无根版</span><span>调试与依赖</span></div>
+              <time class="when" datetime="2026-12-12">2026-12-12 收录</time>
+            </div>
+            <p>OpenSSH 元包，用来选择安装 SSH 客户端、服务端和 SFTP 组件。本包不包含服务端程序；各组件由 Procursus 源提供，不固定版本。安装服务端组件后，设备可能接受远程 SSH 登录。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="openssh" data-name="openssh 无根版" aria-pressed="false" aria-label="收藏 openssh 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="display" data-id="netskao.perfectgrabber-rootless" data-arch="iphoneos-arm64" data-time="1697782961" data-search="PerfectGrabber-Rootless PerfectGrabber netskao.perfectgrabber-rootless" data-terms="在横屏游戏中下拉查看时间和电量，可自定义字体、配色与振动反馈。部分游戏可能无法唤出。 游戏时间 横屏电量" href="./depictions/netskao.perfectgrabber-rootless.html">
+            <span class="tile blue" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Clock"/></svg></span>
+            <div class="card-title">
+              <h3>PerfectGrabber</h3>
+              <div class="version"><span>1.1-7</span><span>无根版</span><span>锁屏与状态栏</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>在横屏游戏中下拉查看时间和电量，可自定义字体、配色与振动反馈。部分游戏可能无法唤出。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.perfectgrabber-rootless" data-name="PerfectGrabber 无根版" aria-pressed="false" aria-label="收藏 PerfectGrabber 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="display" data-id="netskao.perfectstatusbar" data-arch="iphoneos-arm" data-time="1697782961" data-search="PerfectStatusBar PerfectStatusBar netskao.perfectstatusbar" data-terms="缩小状态栏提示区域，以红点、绿点和蓝点分别表示录屏、通话和定位。 " href="./depictions/netskao.perfectstatusbar.html">
+            <span class="tile teal" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Ellipsis"/></svg></span>
+            <div class="card-title">
+              <h3>PerfectStatusBar</h3>
+              <div class="version"><span>1.1-1</span><span>有根版</span><span>锁屏与状态栏</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>缩小状态栏提示区域，以红点、绿点和蓝点分别表示录屏、通话和定位。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.perfectstatusbar" data-name="PerfectStatusBar 有根版" aria-pressed="false" aria-label="收藏 PerfectStatusBar 有根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="display" data-id="netskao.perfectxtime-rootless" data-arch="iphoneos-arm64" data-time="1697782961" data-search="PerfectXTime-Rootless PerfectXTime netskao.perfectxtime-rootless" data-terms="在状态栏同时显示时间与星期，录屏时恢复默认时间格式以免错位。无需设置。 时间星期 状态栏时间" href="./depictions/netskao.perfectxtime-rootless.html">
+            <span class="tile indigo" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Clock"/></svg></span>
+            <div class="card-title">
+              <h3>PerfectXTime</h3>
+              <div class="version"><span>1.1-3</span><span>无根版</span><span>锁屏与状态栏</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>在状态栏同时显示时间与星期，录屏时恢复默认时间格式以免错位。无需设置。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.perfectxtime-rootless" data-name="PerfectXTime 无根版" aria-pressed="false" aria-label="收藏 PerfectXTime 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="display" data-id="netskao.pullclearnc-rootless" data-arch="iphoneos-arm64" data-time="1697782961" data-search="PullClearNC-Rootless PullClearNC netskao.pullclearnc-rootless" data-terms="在通知中心下拉即可清除全部通知。 清空通知 一键清理通知" href="./depictions/netskao.pullclearnc-rootless.html">
+            <span class="tile blue" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#BellOff"/></svg></span>
+            <div class="card-title">
+              <h3>PullClearNC</h3>
+              <div class="version"><span>1.1-8</span><span>无根版</span><span>锁屏与状态栏</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>在通知中心下拉即可清除全部通知。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.pullclearnc-rootless" data-name="PullClearNC 无根版" aria-pressed="false" aria-label="收藏 PullClearNC 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="apps" data-id="netskao.pulloverpro" data-arch="iphoneos-arm64" data-time="1697782961" data-search="PullOver Pro PullOver Pro netskao.pulloverpro" data-terms="改善多任务操作，修复了在 iOS 15 及以上系统的兼容性问题。 " href="./depictions/netskao.pulloverpro.html">
+            <span class="tile violet" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#PictureInPicture"/></svg></span>
+            <div class="card-title">
+              <h3>PullOver Pro</h3>
+              <div class="version"><span>2.1.4-1</span><span>无根版</span><span>应用与数据</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>改善多任务操作，修复了在 iOS 15 及以上系统的兼容性问题。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.pulloverpro" data-name="PullOver Pro 无根版" aria-pressed="false" aria-label="收藏 PullOver Pro 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="display" data-id="netskao.qqnotiavatar" data-arch="iphoneos-arm64" data-time="1697782961" data-search="QQNotiAvatar QQNotiAvatar netskao.qqnotiavatar" data-terms="在 QQ 通知中显示头像，仅适用于 iOS 15 系列。 QQ头像 通知头像 QQ通知头像" href="./depictions/netskao.qqnotiavatar.html">
+            <span class="tile blue" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#MessageCircle"/></svg></span>
+            <div class="card-title">
+              <h3>QQNotiAvatar</h3>
+              <div class="version"><span>1.1-7</span><span>无根版</span><span>锁屏与状态栏</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>在 QQ 通知中显示头像，仅适用于 iOS 15 系列。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.qqnotiavatar" data-name="QQNotiAvatar 无根版" aria-pressed="false" aria-label="收藏 QQNotiAvatar 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="control" data-id="netskao.quantumultxlauncher-rootless" data-arch="iphoneos-arm64" data-time="1697782961" data-search="QuantumultXLauncher-Rootless QuantumultXLauncher netskao.quantumultxlauncher-rootless" data-terms="从控制中心快速打开 Quantumult X。 " href="./depictions/netskao.quantumultxlauncher-rootless.html">
+            <span class="tile indigo" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Network"/></svg></span>
+            <div class="card-title">
+              <h3>QuantumultXLauncher</h3>
+              <div class="version"><span>1.1-2</span><span>无根版</span><span>控制中心</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>从控制中心快速打开 Quantumult X。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.quantumultxlauncher-rootless" data-name="QuantumultXLauncher 无根版" aria-pressed="false" aria-label="收藏 QuantumultXLauncher 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="tools" data-id="netskao.showtouch-rootless" data-arch="iphoneos-arm64" data-time="1697782961" data-search="ShowTouch-Rootless ShowTouch netskao.showtouch-rootless" data-terms="在屏幕上标出手指触碰的位置。 触摸显示 触控 显示触点" href="./depictions/netskao.showtouch-rootless.html">
+            <span class="tile violet" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#MousePointerClick"/></svg></span>
+            <div class="card-title">
+              <h3>ShowTouch</h3>
+              <div class="version"><span>1.0.4-2</span><span>无根版</span><span>调试与依赖</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>在屏幕上标出手指触碰的位置。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.showtouch-rootless" data-name="ShowTouch 无根版" aria-pressed="false" aria-label="收藏 ShowTouch 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="display" data-id="netskao.smallbanners-rootless" data-arch="iphoneos-arm64" data-time="1697782961" data-search="SmallBanners-Rootless SmallBanners netskao.smallbanners-rootless" data-terms="缩小通知横幅，减少对屏幕内容的遮挡。 小横幅 通知横幅" href="./depictions/netskao.smallbanners-rootless.html">
+            <span class="tile orange" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bell"/></svg></span>
+            <div class="card-title">
+              <h3>SmallBanners</h3>
+              <div class="version"><span>1.2-6</span><span>无根版</span><span>锁屏与状态栏</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>缩小通知横幅，减少对屏幕内容的遮挡。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.smallbanners-rootless" data-name="SmallBanners 无根版" aria-pressed="false" aria-label="收藏 SmallBanners 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="apps" data-id="netskao.storeswitchaccounts-rootless" data-arch="iphoneos-arm64" data-time="1697782961" data-search="StoreSwitchAccounts-Rootless StoreSwitchAccounts netskao.storeswitchaccounts-rootless" data-terms="长按主屏幕上的 App Store 图标，在已登录的账号之间切换。 切换账号 切换账户 商店换号" href="./depictions/netskao.storeswitchaccounts-rootless.html">
+            <span class="tile blue" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#CircleUserRound"/></svg></span>
+            <div class="card-title">
+              <h3>StoreSwitchAccounts</h3>
+              <div class="version"><span>1.1-2</span><span>无根版</span><span>应用与数据</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>长按主屏幕上的 App Store 图标，在已登录的账号之间切换。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.storeswitchaccounts-rootless" data-name="StoreSwitchAccounts 无根版" aria-pressed="false" aria-label="收藏 StoreSwitchAccounts 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="control" data-id="netskao.tinyccmodules-rootless" data-arch="iphoneos-arm64" data-time="1697782961" data-search="TinyCCModules-Rootless TinyCCModules netskao.tinyccmodules-rootless" data-terms="为控制中心提供小尺寸的亮度和媒体音量模块。 " href="./depictions/netskao.tinyccmodules-rootless.html">
+            <span class="tile coral" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#SlidersHorizontal"/></svg></span>
+            <div class="card-title">
+              <h3>TinyCCModules</h3>
+              <div class="version"><span>1.1-1</span><span>无根版</span><span>控制中心</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>为控制中心提供小尺寸的亮度和媒体音量模块。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.tinyccmodules-rootless" data-name="TinyCCModules 无根版" aria-pressed="false" aria-label="收藏 TinyCCModules 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="display" data-id="netskao.wechatnotiavatar" data-arch="iphoneos-arm64" data-time="1697782961" data-search="WeChatNotiAvatar WeChatNotiAvatar netskao.wechatnotiavatar" data-terms="在微信通知中显示头像，仅适用于 iOS 15 系列。 微信头像 通知头像 微信通知头像" href="./depictions/netskao.wechatnotiavatar.html">
+            <span class="tile teal" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#MessageCircle"/></svg></span>
+            <div class="card-title">
+              <h3>WeChatNotiAvatar</h3>
+              <div class="version"><span>1.1-7</span><span>无根版</span><span>锁屏与状态栏</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>在微信通知中显示头像，仅适用于 iOS 15 系列。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.wechatnotiavatar" data-name="WeChatNotiAvatar 无根版" aria-pressed="false" aria-label="收藏 WeChatNotiAvatar 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="control" data-id="netskao.wechatscan-rootless" data-arch="iphoneos-arm64" data-time="1697782961" data-search="WeChatScan-Rootless WeChatScan netskao.wechatscan-rootless" data-terms="在系统设置的控制中心添加此模块，即可从控制中心打开微信扫一扫。 微信扫码 微信扫一扫" href="./depictions/netskao.wechatscan-rootless.html">
+            <span class="tile green" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#ScanLine"/></svg></span>
+            <div class="card-title">
+              <h3>WeChatScan</h3>
+              <div class="version"><span>1.2-2</span><span>无根版</span><span>控制中心</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>在系统设置的控制中心添加此模块，即可从控制中心打开微信扫一扫。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.wechatscan-rootless" data-name="WeChatScan 无根版" aria-pressed="false" aria-label="收藏 WeChatScan 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="apps" data-id="netskao.blblnoads-rootless" data-arch="iphoneos-arm64" data-time="1697782961" data-search="哔哩哔哩 NoAds-Rootless 哔哩哔哩 NoAds netskao.blblnoads-rootless" data-terms="隐藏启动广告、信息流推广和部分底栏入口。仅支持哔哩哔哩 7.48.0 及以上版本。 " href="./depictions/netskao.blblnoads-rootless.html">
+            <span class="tile pink" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Play"/></svg></span>
+            <div class="card-title">
+              <h3>哔哩哔哩 NoAds</h3>
+              <div class="version"><span>1.1-2</span><span>无根版</span><span>应用与数据</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>隐藏启动广告、信息流推广和部分底栏入口。仅支持哔哩哔哩 7.48.0 及以上版本。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.blblnoads-rootless" data-name="哔哩哔哩 NoAds 无根版" aria-pressed="false" aria-label="收藏 哔哩哔哩 NoAds 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="apps" data-id="netskao.wcpureextension-rootless" data-arch="iphoneos-arm64" data-time="1697782961" data-search="微信净化-Rootless 微信净化 netskao.wcpureextension-rootless" data-terms="精简微信界面，可在微信设置中调整。仅支持微信 8.0.29 及以上版本。 " href="./depictions/netskao.wcpureextension-rootless.html">
+            <span class="tile green" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Sparkles"/></svg></span>
+            <div class="card-title">
+              <h3>微信净化</h3>
+              <div class="version"><span>4.2-6</span><span>无根版</span><span>应用与数据</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>精简微信界面，可在微信设置中调整。仅支持微信 8.0.29 及以上版本。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.wcpureextension-rootless" data-name="微信净化 无根版" aria-pressed="false" aria-label="收藏 微信净化 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="apps" data-id="netskao.weibonoads-rootless" data-arch="iphoneos-arm64" data-time="1697782961" data-search="微博 NoAds-Rootless 微博 NoAds netskao.weibonoads-rootless" data-terms="隐藏微博开屏和信息流广告。仅支持微博 13.9.0 及以上版本。 " href="./depictions/netskao.weibonoads-rootless.html">
+            <span class="tile coral" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Radio"/></svg></span>
+            <div class="card-title">
+              <h3>微博 NoAds</h3>
+              <div class="version"><span>1.9-8</span><span>无根版</span><span>应用与数据</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>隐藏微博开屏和信息流广告。仅支持微博 13.9.0 及以上版本。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.weibonoads-rootless" data-name="微博 NoAds 无根版" aria-pressed="false" aria-label="收藏 微博 NoAds 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="apps" data-id="netskao.awemepurification-rootless" data-arch="iphoneos-arm64" data-time="1697782961" data-search="抖音净化-Rootless 抖音净化 netskao.awemepurification-rootless" data-terms="在抖音的设置中调整界面精简选项。仅支持抖音 25.8.0 及以上版本。 " href="./depictions/netskao.awemepurification-rootless.html">
+            <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Sparkles"/></svg></span>
+            <div class="card-title">
+              <h3>抖音净化</h3>
+              <div class="version"><span>2.9-6</span><span>无根版</span><span>应用与数据</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>在抖音的设置中调整界面精简选项。仅支持抖音 25.8.0 及以上版本。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.awemepurification-rootless" data-name="抖音净化 无根版" aria-pressed="false" aria-label="收藏 抖音净化 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="apps" data-id="netskao.bdwphooks" data-arch="iphoneos-arm" data-time="1697782961" data-search="百度网盘 Hooks 百度网盘 Hooks netskao.bdwphooks" data-terms="长按已下载的文件即可分享或在 Filza 中查看，并可隐藏广告。仅支持百度网盘 11.20.0 及以上版本。 " href="./depictions/netskao.bdwphooks.html">
+            <span class="tile blue" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#CloudDownload"/></svg></span>
+            <div class="card-title">
+              <h3>百度网盘 Hooks</h3>
+              <div class="version"><span>1.1-7</span><span>有根版</span><span>应用与数据</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>长按已下载的文件即可分享或在 Filza 中查看，并可隐藏广告。仅支持百度网盘 11.20.0 及以上版本。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.bdwphooks" data-name="百度网盘 Hooks 有根版" aria-pressed="false" aria-label="收藏 百度网盘 Hooks 有根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="apps" data-id="netskao.mgtvnoads-rootless" data-arch="iphoneos-arm64" data-time="1697782961" data-search="芒果TV NoAds-Rootless 芒果TV NoAds netskao.mgtvnoads-rootless" data-terms="隐藏芒果 TV 的开屏、暂停和悬浮广告。 " href="./depictions/netskao.mgtvnoads-rootless.html">
+            <span class="tile orange" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Play"/></svg></span>
+            <div class="card-title">
+              <h3>芒果TV NoAds</h3>
+              <div class="version"><span>1.1-2</span><span>无根版</span><span>应用与数据</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>隐藏芒果 TV 的开屏、暂停和悬浮广告。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.mgtvnoads-rootless" data-name="芒果TV NoAds 无根版" aria-pressed="false" aria-label="收藏 芒果TV NoAds 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="archive" data-id="netskao.altstorepatch" data-arch="iphoneos-arm" data-time="1697782961" data-search="AltStorePatch AltStorePatch netskao.altstorepatch" data-terms="AltStorePatch，无需连接一次电脑和无需手动修改ALTDeviceID即可正常使用AltStore签名 1.点击更多信息安装AltStore主程序，或者自己随便哪里安装AltStore主程序 2.安装本AltStorePatch， " href="./depictions/netskao.altstorepatch.html">
+            <span class="tile blue" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Package"/></svg></span>
+            <div class="card-title">
+              <h3>AltStorePatch</h3>
+              <div class="version"><span>1.1-1</span><span>有根版</span><span>旧版归档</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>AltStorePatch，无需连接一次电脑和无需手动修改ALTDeviceID即可正常使用AltStore签名 1.点击更多信息安装AltStore主程序，或者自己随便哪里安装AltStore主程序 2.安装本AltStorePatch，</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.altstorepatch" data-name="AltStorePatch 有根版" aria-pressed="false" aria-label="收藏 AltStorePatch 有根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="archive" data-id="netskao.disabletestflightblock-rootless" data-arch="iphoneos-arm64" data-time="1697782961" data-search="DisableTestFlightBlock-Rootless DisableTestFlightBlock netskao.disabletestflightblock-rootless" data-terms="解除国区账号无法下载国区AppSrore内已下架或者未上架国区的对应TestFlight应用 " href="./depictions/netskao.disabletestflightblock-rootless.html">
+            <span class="tile orange" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Ban"/></svg></span>
+            <div class="card-title">
+              <h3>DisableTestFlightBlock</h3>
+              <div class="version"><span>1.1-4</span><span>无根版</span><span>旧版归档</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>解除国区账号无法下载国区AppSrore内已下架或者未上架国区的对应TestFlight应用</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.disabletestflightblock-rootless" data-name="DisableTestFlightBlock 无根版" aria-pressed="false" aria-label="收藏 DisableTestFlightBlock 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="archive" data-id="netskao.filzacrack-rootless" data-arch="iphoneos-arm64" data-time="1697782961" data-search="Filza Crack-Rootless Filza Crack netskao.filzacrack-rootless" data-terms="Filza 解锁全部功能，主程序请从官方源安装。 " href="./depictions/netskao.filzacrack-rootless.html">
+            <span class="tile violet" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#FolderClosed"/></svg></span>
+            <div class="card-title">
+              <h3>Filza Crack</h3>
+              <div class="version"><span>1.1-8</span><span>无根版</span><span>旧版归档</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>Filza 解锁全部功能，主程序请从官方源安装。</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.filzacrack-rootless" data-name="Filza Crack 无根版" aria-pressed="false" aria-label="收藏 Filza Crack 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="archive" data-id="netskao.imgplaycrack-rootless" data-arch="iphoneos-arm64" data-time="1697782961" data-search="ImgPlay Crack-Rootless ImgPlay Crack netskao.imgplaycrack-rootless" data-terms="ImgPlay解锁全功能，仅支持6.3.2及以上版本 " href="./depictions/netskao.imgplaycrack-rootless.html">
+            <span class="tile coral" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Images"/></svg></span>
+            <div class="card-title">
+              <h3>ImgPlay Crack</h3>
+              <div class="version"><span>1.1-5</span><span>无根版</span><span>旧版归档</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>ImgPlay解锁全功能，仅支持6.3.2及以上版本</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.imgplaycrack-rootless" data-name="ImgPlay Crack 无根版" aria-pressed="false" aria-label="收藏 ImgPlay Crack 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="archive" data-id="netskao.injectipa-rootless" data-arch="iphoneos-arm64" data-time="1697782961" data-search="injectipa-Rootless injectipa netskao.injectipa-rootless" data-terms="injectipa是一款命令行一键注入dylib到ipa工具. 用法: injectipa ipa路径 dylib路径 (如有多个dylib依次填写在末尾即可), 其它参数执行injectipa查看即可, 注入完成后的IPA需要签名使用 " href="./depictions/netskao.injectipa-rootless.html">
+            <span class="tile teal" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#SquareTerminal"/></svg></span>
+            <div class="card-title">
+              <h3>injectipa</h3>
+              <div class="version"><span>1.4-4</span><span>无根版</span><span>旧版归档</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>injectipa是一款命令行一键注入dylib到ipa工具. 用法: injectipa ipa路径 dylib路径 (如有多个dylib依次填写在末尾即可), 其它参数执行injectipa查看即可, 注入完成后的IPA需要签名使用</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.injectipa-rootless" data-name="injectipa 无根版" aria-pressed="false" aria-label="收藏 injectipa 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="archive" data-id="netskao.limneoscrack-rootless" data-arch="iphoneos-arm64" data-time="1697782961" data-search="Limneos Crack-Rootless Limneos Crack netskao.limneoscrack-rootless" data-terms="解锁Limneos所有插件全功能 " href="./depictions/netskao.limneoscrack-rootless.html">
+            <span class="tile indigo" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#LockKeyhole"/></svg></span>
+            <div class="card-title">
+              <h3>Limneos Crack</h3>
+              <div class="version"><span>1.1-3</span><span>无根版</span><span>旧版归档</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>解锁Limneos所有插件全功能</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.limneoscrack-rootless" data-name="Limneos Crack 无根版" aria-pressed="false" aria-label="收藏 Limneos Crack 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="archive" data-id="netskao.picsartcrack-rootless" data-arch="iphoneos-arm64" data-time="1697782961" data-search="PicsArt Crack-Rootless PicsArt Crack netskao.picsartcrack-rootless" data-terms="PicsArt美易解锁全功能，仅支持中国区20.7.9及以上版本 " href="./depictions/netskao.picsartcrack-rootless.html">
+            <span class="tile pink" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Sparkles"/></svg></span>
+            <div class="card-title">
+              <h3>PicsArt Crack</h3>
+              <div class="version"><span>1.1-5</span><span>无根版</span><span>旧版归档</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>PicsArt美易解锁全功能，仅支持中国区20.7.9及以上版本</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.picsartcrack-rootless" data-name="PicsArt Crack 无根版" aria-pressed="false" aria-label="收藏 PicsArt Crack 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="archive" data-id="netskao.twitternoads-rootless" data-arch="iphoneos-arm64" data-time="1697782961" data-search="Twitter NoAds-Rootless Twitter NoAds netskao.twitternoads-rootless" data-terms="Twitter去除信息流中广告，去除搜索页面趋势信息流中广告，去除左侧中的广告选项和专业版选项，去除首页顶部视频和空间，禁用推特自定义字体，禁用链接跳转检查，修改搜索历史记录仅显示5条为显示所有，增加喜欢或撤销喜欢推文二次确定，增加瀑布流按 " href="./depictions/netskao.twitternoads-rootless.html">
+            <span class="tile blue" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#MessageCircle"/></svg></span>
+            <div class="card-title">
+              <h3>Twitter NoAds</h3>
+              <div class="version"><span>1.4-5</span><span>无根版</span><span>旧版归档</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>Twitter去除信息流中广告，去除搜索页面趋势信息流中广告，去除左侧中的广告选项和专业版选项，去除首页顶部视频和空间，禁用推特自定义字体，禁用链接跳转检查，修改搜索历史记录仅显示5条为显示所有，增加喜欢或撤销喜欢推文二次确定，增加瀑布流按</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.twitternoads-rootless" data-name="Twitter NoAds 无根版" aria-pressed="false" aria-label="收藏 Twitter NoAds 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="archive" data-id="netskao.vscocrack-rootless" data-arch="iphoneos-arm64" data-time="1697782961" data-search="VSCO Crack-Rootless VSCO Crack netskao.vscocrack-rootless" data-terms="VSCO解锁全功能，仅支持316.0.0及以上版本 " href="./depictions/netskao.vscocrack-rootless.html">
+            <span class="tile slate" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#CameraOff"/></svg></span>
+            <div class="card-title">
+              <h3>VSCO Crack</h3>
+              <div class="version"><span>1.1-3</span><span>无根版</span><span>旧版归档</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>VSCO解锁全功能，仅支持316.0.0及以上版本</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.vscocrack-rootless" data-name="VSCO Crack 无根版" aria-pressed="false" aria-label="收藏 VSCO Crack 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="archive" data-id="netskao.xhsnoads-rootless" data-arch="iphoneos-arm64" data-time="1697782961" data-search="小红书 NoAds-Rootless 小红书 NoAds netskao.xhsnoads-rootless" data-terms="小红书去除启动广告, 去除信息流视频流广告, 修改原始按钮保存无水印视频和图片和live图和评论区图片, 解除部分视频无法下载, 添加长按文案快捷复制作者名或文案, 仅支持8.5及以上版本 " href="./depictions/netskao.xhsnoads-rootless.html">
+            <span class="tile coral" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#NotebookText"/></svg></span>
+            <div class="card-title">
+              <h3>小红书 NoAds</h3>
+              <div class="version"><span>1.3-7</span><span>无根版</span><span>旧版归档</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>小红书去除启动广告, 去除信息流视频流广告, 修改原始按钮保存无水印视频和图片和live图和评论区图片, 解除部分视频无法下载, 添加长按文案快捷复制作者名或文案, 仅支持8.5及以上版本</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.xhsnoads-rootless" data-name="小红书 NoAds 无根版" aria-pressed="false" aria-label="收藏 小红书 NoAds 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="archive" data-id="netskao.hpyybhooks-rootless" data-arch="iphoneos-arm64" data-time="1697782961" data-search="很皮语音包 Hooks-Rootless 很皮语音包 Hooks netskao.hpyybhooks-rootless" data-terms="很皮语音包Hooks, 解锁VIP语音包, 去除所有广告, 增加长按语音下载 " href="./depictions/netskao.hpyybhooks-rootless.html">
+            <span class="tile violet" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#NotebookText"/></svg></span>
+            <div class="card-title">
+              <h3>很皮语音包 Hooks</h3>
+              <div class="version"><span>1.1-2</span><span>无根版</span><span>旧版归档</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>很皮语音包Hooks, 解锁VIP语音包, 去除所有广告, 增加长按语音下载</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.hpyybhooks-rootless" data-name="很皮语音包 Hooks 无根版" aria-pressed="false" aria-label="收藏 很皮语音包 Hooks 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="archive" data-id="netskao.alipayhooks-rootless" data-arch="iphoneos-arm64" data-time="1697782961" data-search="支付宝 Hooks-Rootless 支付宝 Hooks netskao.alipayhooks-rootless" data-terms="支付宝去除底部理财选项(理财是不可能理财的, 只有收收钱勉强维持生活), 固定每天10w步 " href="./depictions/netskao.alipayhooks-rootless.html">
+            <span class="tile blue" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Wifi"/></svg></span>
+            <div class="card-title">
+              <h3>支付宝 Hooks</h3>
+              <div class="version"><span>1.1-3</span><span>无根版</span><span>旧版归档</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>支付宝去除底部理财选项(理财是不可能理财的, 只有收收钱勉强维持生活), 固定每天10w步</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.alipayhooks-rootless" data-name="支付宝 Hooks 无根版" aria-pressed="false" aria-label="收藏 支付宝 Hooks 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="archive" data-id="netskao.wrecycrack-rootless" data-arch="iphoneos-arm64" data-time="1697782961" data-search="无染二次元 NoAds-Rootless 无染二次元 NoAds netskao.wrecycrack-rootless" data-terms="无染二次元去除所有广告 " href="./depictions/netskao.wrecycrack-rootless.html">
+            <span class="tile pink" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Sparkles"/></svg></span>
+            <div class="card-title">
+              <h3>无染二次元 NoAds</h3>
+              <div class="version"><span>1.1-1</span><span>无根版</span><span>旧版归档</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>无染二次元去除所有广告</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.wrecycrack-rootless" data-name="无染二次元 NoAds 无根版" aria-pressed="false" aria-label="收藏 无染二次元 NoAds 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
+        <div class="entry">
+          <a class="card" data-item data-cat="archive" data-id="netskao.ppxnoads-rootless" data-arch="iphoneos-arm64" data-time="1697782961" data-search="皮皮虾 NoAds-Rootless 皮皮虾 NoAds netskao.ppxnoads-rootless" data-terms="皮皮虾去除启动广告，去除评论广告，去除视频流广告，去除推荐信息流中直播，去除长视频播放完后结尾广告，去除视频流中皮皮虾官方活动横幅，去除随机弹出评分提示和版本内测更新提示，去除部分视频左下角商品广告，去除测试版更新提示，去除AppStore " href="./depictions/netskao.ppxnoads-rootless.html">
+            <span class="tile teal" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Fish"/></svg></span>
+            <div class="card-title">
+              <h3>皮皮虾 NoAds</h3>
+              <div class="version"><span>1.5-5</span><span>无根版</span><span>旧版归档</span></div>
+              <time class="when" datetime="2023-10-20">2023-10-20 收录</time>
+            </div>
+            <p>皮皮虾去除启动广告，去除评论广告，去除视频流广告，去除推荐信息流中直播，去除长视频播放完后结尾广告，去除视频流中皮皮虾官方活动横幅，去除随机弹出评分提示和版本内测更新提示，去除部分视频左下角商品广告，去除测试版更新提示，去除AppStore</p>
+          </a>
+          <button class="bookmark" type="button" data-save="netskao.ppxnoads-rootless" data-name="皮皮虾 NoAds 无根版" aria-pressed="false" aria-label="收藏 皮皮虾 NoAds 无根版" title="收藏"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Bookmark"/></svg></button>
+        </div>
       </div>
       <div id="empty" hidden>
-        <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#SearchX"/></svg><h3>没有找到匹配的插件</h3>
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#SearchX"/></svg><h3>没有找到匹配的插件</h3>
+        <p></p>
         <button class="button secondary" id="reset">清除搜索和筛选</button>
       </div>
     </section>
@@ -768,17 +1008,17 @@
   </footer>
   <dialog id="guide" aria-labelledby="guide-title">
     <div class="guide-body">
-      <button class="round close" aria-label="关闭加源指南" data-close><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#X"/></svg></button>
+      <button class="round close" aria-label="关闭加源指南" data-close><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#X"/></svg></button>
       <img src="./assets/fruit.svg" alt="" width="50" height="50">
       <h2 id="guide-title">添加果果源</h2>
       <figure class="qr"><img src="./assets/source.png" width="164" height="164" alt="果果源首页二维码"><figcaption>用 iPhone 扫码打开果果源首页</figcaption></figure>
       <p>在 iPhone 上轻点「添加到 Sileo」，然后在 Sileo 中确认。</p>
       <p>手动添加时，先复制下方地址。打开 Sileo 的「软件源」，轻点右上角的「＋」，粘贴地址并确认。</p>
       <div class="address"><code>https://mango6i.github.io/mango6i/</code></div>
-      <div class="actions"><a class="button primary" href="sileo://source/https://mango6i.github.io/mango6i/"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Plus"/></svg>添加到 Sileo</a><button type="button" class="button secondary" data-copy="https://mango6i.github.io/mango6i/" aria-label="复制源地址" title="复制源地址"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#Copy"/></svg>复制源地址</button></div>
+      <div class="actions"><a class="button primary" href="sileo://source/https://mango6i.github.io/mango6i/"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Plus"/></svg>添加到 Sileo</a><button type="button" class="button secondary" data-copy="https://mango6i.github.io/mango6i/" aria-label="复制源地址" title="复制源地址"><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#Copy"/></svg>复制源地址</button></div>
     </div>
   </dialog>
-  <button class="round to-top" aria-label="回到顶部" title="回到顶部" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#ArrowUp"/></svg></button>
+  <button class="round to-top" aria-label="回到顶部" title="回到顶部" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=20261215#ArrowUp"/></svg></button>
   <div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

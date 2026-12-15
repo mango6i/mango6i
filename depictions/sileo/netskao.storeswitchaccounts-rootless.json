@@ -16,8 +16,9 @@
           "itemCornerRadius": 12,
           "screenshots": [
             {
-              "url": "https://mango6i.github.io/mango6i/depictions/sileo/img/storeswitchaccounts-1.jpg",
-              "accessibilityText": "StoreSwitchAccounts-Rootless 截图 1"
+              "url": "https://mango6i.github.io/mango6i/depictions/thumbs/026e034ad831448f.jpg",
+              "fullSizeURL": "https://mango6i.github.io/mango6i/depictions/sileo/img/storeswitchaccounts-1.jpg",
+              "accessibilityText": "StoreSwitchAccounts 截图 1"
             }
           ]
         },
@@ -27,7 +28,16 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "长按主屏幕上的 App Store 图标，在已登录的账号之间切换。原名：StoreSwitchAccounts。",
+          "markdown": "长按主屏幕上的 App Store 图标，在已登录的账号之间切换。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "兼容性"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "无根版 · iOS ≥ 15.0\n\n系统要求来自包内依赖，安装前请核对设备环境。",
           "useSpacing": true
         },
         {
