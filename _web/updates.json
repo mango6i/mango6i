@@ -463,8 +463,8 @@
   },
   "re.frida.server": {
     "architecture": "iphoneos-arm64",
-    "kind": "收录",
-    "time": 1797146675,
-    "version": "17.31.1"
+    "kind": "更新",
+    "time": 1797383335,
+    "version": "17.32.0"
   }
 }

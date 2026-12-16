@@ -1529,16 +1529,16 @@ Depiction: https://mango6i.github.io/mango6i/depictions/preferenceloader.html
 SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/preferenceloader.json
 
 Package: re.frida.server
-Version: 17.31.1
+Version: 17.32.0
 Architecture: iphoneos-arm64
 Maintainer: Ole André Vadla Ravnås <oleavr@nowsecure.com>
-Installed-Size: 78564
+Installed-Size: 79516
 Conflicts: re.frida.server64
-Filename: debs/rootless/Frida_17.31.1_iphoneos-arm64.deb
-Size: 23569488
-MD5sum: 415b008ab6562d3dae35da821ff70f97
-SHA1: 5446a7169d0e8109e949997176370b6abaf59ae3
-SHA256: 5725b93269be5613d855745854b3b8c16bb188040722c98563ba9b4eaf939afa
+Filename: debs/rootless/Frida_17.32.0_iphoneos-arm64.deb
+Size: 23976700
+MD5sum: 02946c21c05f1e02f9b1f847268bc643
+SHA1: 3eedbd05226c12dcb7719ff340b1af0e7f3c5ba8
+SHA256: 0c3ad96ccdc55684eb3989181fc17ca7bd635b206a8feb301c979d538554c682
 Section: 常用
 Homepage: https://mango6i.github.io/mango6i/depictions/re.frida.server.html
 Author: Frida Developers <oleavr@nowsecure.com>
