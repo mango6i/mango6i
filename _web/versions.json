@@ -1,0 +1,39 @@
+{
+  "re.frida.server": [
+    {
+      "version": "17.32.3",
+      "published": "2026-12-24",
+      "filename": "debs/rootless/Frida_17.32.3_iphoneos-arm64.deb",
+      "size": 24076980,
+      "sha256": "adc9d85275e581cffba6b301c7a74a14577d28b69b17cb2c4c54bacf63762d25"
+    },
+    {
+      "version": "17.32.2",
+      "published": "2026-12-23",
+      "filename": "archives/re.frida.server/Frida_17.32.2_iphoneos-arm64.deb",
+      "size": 24076684,
+      "sha256": "ac2622efafee61e6e353cca098be6b03ad2659ea013374949caa2a693a0b72b9"
+    },
+    {
+      "version": "17.32.1",
+      "published": "2026-12-17",
+      "filename": "archives/re.frida.server/Frida_17.32.1_iphoneos-arm64.deb",
+      "size": 24141932,
+      "sha256": "fbc57c2af9a1b452cc8207c0a7da9e22a7a1f07a69a980ed6e4e8375f3ee3015"
+    },
+    {
+      "version": "17.32.0",
+      "published": "2026-12-15",
+      "filename": "archives/re.frida.server/Frida_17.32.0_iphoneos-arm64.deb",
+      "size": 23976700,
+      "sha256": "0c3ad96ccdc55684eb3989181fc17ca7bd635b206a8feb301c979d538554c682"
+    },
+    {
+      "version": "17.31.1",
+      "published": "2026-12-08",
+      "filename": "archives/re.frida.server/Frida_17.31.1_iphoneos-arm64.deb",
+      "size": 23569572,
+      "sha256": "bcab65e29229eaea046d8dade716e661b196174c5e00497522ca57d40624cceb"
+    }
+  ]
+}

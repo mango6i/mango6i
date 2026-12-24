@@ -56,6 +56,35 @@ def check_overviews(page):
         expect(linked.first).to_have_attribute('href', __import__('re').compile(r'\.\/depictions/'))
 
 
+def check_downloads(page):
+    for slug, files in json.loads((ROOT / '_web/versions.json').read_text('utf8')).items():
+        page.goto(HOME)
+        previous = files[1]['version']
+        page.locator('#q').fill(previous)
+        result = page.locator(f'a[data-id="{slug}"]:visible')
+        result.click()
+        picker = page.locator('#versions select')
+        link = page.locator('#versions a[download]:visible')
+        expect(picker).to_have_value(previous)
+        page.locator('.checksum summary').click()
+        for file in files:
+            picker.select_option(file['version'])
+            expect(link).to_have_attribute('href', '../' + file['filename'])
+            expect(page.locator('.copy-url')).to_have_attribute('data-copy', HOME + file['filename'])
+            expect(page.locator('.checksum code')).to_have_text(file['sha256'])
+            expect(page.locator('[data-file-version]')).to_have_text(file['version'])
+            expect(page.locator('.release-date time')).to_have_text(file['published'])
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.reload()
+        expect(picker).to_have_value(files[-1]['version'])
+        page.locator('#back').click()
+        expect(page.locator('#q')).to_have_value(previous)
+        expect(result).to_be_visible()
+        page.goto(HOME + f'depictions/{slug}.html?version=unknown')
+        expect(picker).to_have_value(files[0]['version'])
+        expect(link).to_have_attribute('href', '../' + files[0]['filename'])
+
+
 def audit(browser, width, height):
     ctx = browser.new_context(viewport={'width': width, 'height': height},
                               reduced_motion='reduce', service_workers='block')
@@ -150,6 +179,7 @@ def audit(browser, width, height):
     page.locator('[data-category="archive"]').click()
     expect(page.locator('.record:visible')).to_have_count(len(archives))
     check_overviews(page)
+    check_downloads(page)
     for source in ('', 'catalog.html'):
         page.goto(HOME + source)
         query.fill('双卡')

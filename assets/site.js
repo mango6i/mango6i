@@ -156,7 +156,7 @@ async function copy(text) {
 $$('[data-copy]').forEach(button => {
   button.addEventListener('click', async () => {
     if (await copy(button.dataset.copy)) {
-      feedback(button.closest('dd') ? '包名已复制' : '源地址已复制');
+      feedback(button.dataset.success || (button.closest('dd') ? '包名已复制' : '源地址已复制'));
     } else {
       window.prompt('请手动复制', button.dataset.copy);
     }
@@ -233,6 +233,7 @@ function initLibrary() {
   const groups = $$('#grid, .records').map(group => {
     const entries = $$('[data-item]', group).map((item, order) => ({
       item, row: item.closest('.entry'), order,
+      path: item.getAttribute('href'), versions: item.dataset.versions?.split(' '),
       names: normalize(item.dataset.search), terms: normalize(item.dataset.terms),
       time: Number(item.dataset.time), id: item.dataset.id
     }));
@@ -251,6 +252,11 @@ function initLibrary() {
           (!arch.value || arch.value === item.dataset.arch) &&
           (!savedOnly || bookmarks.has(id)) && (nameMatch || terms.includes(search));
         item.hidden = row.hidden = !match;
+        if (match && entry.versions) {
+          const selected = entry.versions.find(v => search.endsWith(normalize(v)));
+          const suffix = selected ? '?version=' + encodeURIComponent(selected) : '';
+          item.setAttribute('href', entry.path + suffix);
+        }
         entry.rank = nameMatch ? 0 : 1;
         if (match) matches.push(entry);
       }
@@ -509,7 +515,46 @@ function initGallery() {
   }, {passive: true});
 }
 
+function initDownloads(panel) {
+  const files = $$('.release-files a', panel);
+  const picker = $('select', panel);
+  const date = $('time', panel);
+  const link = $('.copy-url', panel);
+  const checksum = $('.checksum', panel);
+  const latest = files[0].dataset.version;
+  const param = new URL(location.href).searchParams.get('version');
+  files.forEach((file, index) => {
+    const version = file.dataset.version;
+    picker.add(new Option(version + (index ? ' · 历史版' : ' · 最新版'), version));
+  });
+
+  function selectFile(file) {
+    const {version, published, sha256} = file.dataset;
+    picker.value = version;
+    files.forEach(item => { item.hidden = item !== file; });
+    link.dataset.copy = file.href;
+    date.dateTime = date.textContent = published;
+    $('code', checksum).textContent = $('button', checksum).dataset.copy = sha256;
+    $('[data-file-version]').textContent = version;
+    $('[data-file-size]').textContent = $('small', file).textContent;
+  }
+  const requested = files.find(file => file.dataset.version === param);
+  selectFile(requested || files[0]);
+  if (param && !requested) feedback('未收录此版本，已显示 ' + latest);
+  picker.addEventListener('change', () => {
+    selectFile(files[picker.selectedIndex]);
+    // Choosing a file shouldn't add extra steps to the user's way back to the list.
+    const url = new URL(location.href);
+    if (picker.value === latest) url.searchParams.delete('version');
+    else url.searchParams.set('version', picker.value);
+    history.replaceState(history.state, '', url.href);
+  });
+  link.hidden = $('.version-picker', panel).hidden = $('.release-meta', panel).hidden = false;
+  panel.classList.add('enhanced');
+}
+
 if ($('#plugins')) initLibrary();
 initNavigation();
+if ($('#versions')) initDownloads($('#versions'));
 if (viewer) initGallery();
 syncDialog();

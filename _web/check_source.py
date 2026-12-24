@@ -1,5 +1,6 @@
 """Offline publication checks. No extraction or execution of package contents."""
 from pathlib import Path, PurePosixPath
+from datetime import date
 from hashlib import sha256, sha1, md5
 import bz2
 import io
@@ -9,7 +10,7 @@ import re
 import subprocess
 import tarfile
 import sys
-from build import PACKAGES, ROOT, SOURCE, SCREENSHOTS, metadata
+from build import PACKAGES, ROOT, SOURCE, SCREENSHOTS, VERSIONS, metadata
 from publication import ARCHES, WARNING, addresses, read, update_events
 
 
@@ -56,6 +57,40 @@ def read_control(data):
             return {k.lower(): v.strip() for k, v in re.findall(r'^([\w-]+): *(.*)$', text, re.M)}
         offset += size + size % 2
     raise ValueError('Missing control archive')
+
+
+def check_downloads():
+    # History is for direct downloads only. Never register extra APT candidates.
+    archives = set()
+    for slug, files in VERSIONS.items():
+        p = PACKAGES[slug]
+        require(len(files) > 1 and 'overview' not in metadata(slug), slug)
+        newest = files[0]
+        for key in ('Version', 'Filename', 'Size', 'SHA256'):
+            require(str(newest[key.lower()]) == p[key], f'Current download: {slug} {key}')
+        versions = [file['version'] for file in files]
+        require(len(set(versions)) == len(versions), f'Duplicate version: {slug}')
+        days = [date.fromisoformat(file['published']) for file in files]
+        require(days == sorted(days, reverse=True), f'Unexpected release order: {slug}')
+        html = local(p['Depiction'].removeprefix(SOURCE)).read_text('utf8')
+        links = re.findall(r'href="\.\./([^"]+)" download\s+data-version="([^"]+)"', html)
+        require(links == [(r['filename'], r['version']) for r in files], f'Download links: {slug}')
+        native = json.loads(local(p['SileoDepiction'].removeprefix(SOURCE)).read_text('utf8'))
+        require(any(v.get('action') == p['Depiction'] + '#versions'
+                    for v in native['tabs'][0]['views']), f'Sileo download link: {slug}')
+        for file in files[1:]:
+            path = file['filename']
+            require(PurePosixPath(path).parent == PurePosixPath('archives', slug)
+                    and path.endswith('.deb') and path not in archives, path)
+            archives.add(path)
+            data = local(path).read_bytes()
+            require(len(data) == file['size'] and sha256(data).hexdigest() == file['sha256'], path)
+            control = read_control(data)
+            require(control['version'] == file['version'] and control['package'] == slug
+                    and control['architecture'] == p['Architecture'], path)
+    tracked = set(git('ls-files', '--', 'archives').decode().splitlines())
+    require(archives == tracked, f'Archive mismatch: {archives ^ tracked}')
+    print(f'OK: {len(archives)} historical downloads')
 
 
 def check():
@@ -128,6 +163,7 @@ def check():
             require(shot.get('accessibilityText') and shot['url'] == SOURCE + meta['preview']
                     and shot['fullSizeURL'] == SOURCE + meta['native'], f)
             require('href="img/' + f + '"' in html and meta['web'].removeprefix('depictions/') in html, f)
+    check_downloads()
     for page in ('index.html', 'catalog.html'):
         ids = re.findall('data-id="([^"]+)"', local(page).read_text('utf8'))
         require(sorted(ids) == sorted(PACKAGES), page)

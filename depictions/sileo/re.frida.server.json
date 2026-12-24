@@ -31,8 +31,8 @@
         },
         {
           "class": "DepictionTableButtonView",
-          "title": "查看网页版",
-          "action": "https://mango6i.github.io/mango6i/depictions/re.frida.server.html"
+          "title": "下载当前或历史版本",
+          "action": "https://mango6i.github.io/mango6i/depictions/re.frida.server.html#versions"
         }
       ]
     }

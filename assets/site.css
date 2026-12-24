@@ -809,3 +809,61 @@ body:not(.apple-device) .guide-body .secondary { color: var(--on-solid); backgro
 @media (max-height: 500px) {
   .filterbar,.library-controls { position: static }
 }
+
+/* Versioned downloads stay separate from the version offered by Sileo. */
+.version-count {
+  display: inline-block; margin-left: 8px; padding: 2px 7px; vertical-align: 2px;
+  background: var(--honey); color: var(--brown); border-radius: 7px;
+  font-size: 12px; font-weight: 600; line-height: 1.45; letter-spacing: 0; white-space: nowrap;
+}
+[data-theme=dark] .versioned .product-header .primary { background: var(--faint); color: var(--ink); border: 1px solid var(--line) }
+.download-heading,.copy-url,.release-date,.checksum summary,.checksum>div {
+  display: flex; align-items: center;
+}
+.download-heading { justify-content: space-between; gap: 6px; margin-bottom: 16px }
+.download-heading h2 { margin: 0 }
+.copy-url { color: var(--text); gap: 5px; font-size: 14px; min-height: 44px; margin: -10px 0 }
+.copy-url .icon,.checksum summary .icon { width: 16px; height: 16px }
+.download-actions,.release-files { display: grid; gap: 10px }
+#versions.enhanced .download-actions { grid-template-columns: minmax(0,1fr) minmax(0,1fr) }
+.version-picker { position: relative }
+.version-picker select {
+  appearance: none; -webkit-appearance: none; width: 100%; height: 100%; min-height: 50px;
+  background: var(--faint); color: var(--ink); border: 1px solid var(--line); border-radius: 14px;
+  padding: 0 40px 0 16px; font: inherit; font-weight: 600; font-size: 16px; cursor: pointer;
+}
+.version-picker .icon { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); pointer-events: none }
+.download { min-height: 50px; color: #302511; background: var(--sun); padding: 0 10px; gap: 7px }
+.download small { font-size: 13px; font-weight: 500; color: #5a410a }
+.enhanced .download span { display: none }
+.release-meta { position: relative; margin-top: 3px; color: var(--sub); font-size: 13px }
+.release-date { position: absolute; left: 0; top: 0; height: 44px; gap: 5px; pointer-events: none }
+.checksum summary {
+  width: max-content; margin-left: auto; min-height: 44px; gap: 4px; cursor: pointer; list-style: none;
+}
+.checksum summary::-webkit-details-marker { display: none }
+.checksum[open] summary .icon { transform: rotate(180deg) }
+.checksum>div { gap: 6px; background: var(--faint); border-radius: 12px; color: var(--text); padding: 10px 4px 10px 14px; margin-bottom: 12px }
+.checksum code { user-select: all; -webkit-user-select: all; word-break: break-all }
+.checksum .round { width: 44px; height: 44px; flex: none }
+.reading .version-hint { color: var(--text); font-size: 14px; line-height: 1.65 }
+#versions+.compat { margin-top: 20px; padding-top: 20px }
+@media (hover:hover) {
+  .copy-url:hover,.checksum summary:hover { color: var(--brown) }
+  .version-picker select:hover { border-color: var(--sun) }
+  .download:hover { background: var(--active) }
+}
+@media (max-width: 500px) {
+  .versioned .product-header .version span:last-child { display: none }
+  #versions.enhanced .download-actions { grid-template-columns: minmax(0,1fr) }
+  .download { font-size: 16px }
+  .reading .version-hint { font-size: 13px }
+  .download-heading { margin-bottom: 14px }
+  #versions+.compat { margin-top: 17px; padding-top: 17px }
+}
+@media (max-width: 365px) {
+  .version-count { margin-left: 5px; padding: 2px 5px; font-size: 11px }
+  .copy-url { font-size: 13px }
+  .release-meta { font-size: 12px }
+  #versions:not(.enhanced) .download { font-size: 14px; gap: 5px }
+}

@@ -11,6 +11,7 @@ import re
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = PREFIX
 KEYWORDS = read('keywords.json')
+VERSIONS = read('versions.json')
 REPO = 'https://github.com/mango6i/mango6i'
 FEATURES = json.loads((ROOT / '_web/details.json').read_text('utf-8'))
 # Keep gallery additions independent of the featured cards and their order.
@@ -121,8 +122,9 @@ def add_button(root, direct=False):
     return f'<a class="button primary" href="sileo://source/{SOURCE}"{action}>{icon("Plus", root)}添加到 Sileo</a>'
 
 
-def page(path, section, title, description, body):
+def page(path, section, title, description, body, *, downloads=False):
     root = '../' if '/' in path else './'
+    revision = '20261224' if downloads or section != 'detail' else '20261215'
     i = lambda name: icon(name, root)
     def nav_link(href, name, key):
         current = ' aria-current="page"' if section == key else ''
@@ -141,8 +143,8 @@ def page(path, section, title, description, body):
   <meta name="description" content="{esc(description)}">
   <link rel="icon" href="{root}assets/fruit.svg" type="image/svg+xml">
   <script>try{{document.documentElement.dataset.theme=localStorage.getItem('guoguo-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}}catch{{}}</script>
-  <link rel="stylesheet" href="{root}assets/site.css?v=20261215">
-  <script src="{root}assets/site.js?v=20261215" defer></script>
+  <link rel="stylesheet" href="{root}assets/site.css?v={revision}">
+  <script src="{root}assets/site.js?v={revision}" defer></script>
 </head>
 <body class="{section}">
   <a class="skip" href="#main">跳到正文</a>
@@ -245,6 +247,9 @@ def search_fields(slug, item, category):
     fields = {'cat': category, 'id': slug, 'arch': p['Architecture'], 'time': str(stamp),
               'search': f'{p["Name"]} {item["title"]} {slug}',
               'terms': ' '.join([item['summary'], KEYWORDS.get(item['title'], '')])}
+    if slug in VERSIONS:
+        fields['versions'] = ' '.join(r['version'] for r in VERSIONS[slug])
+        fields['terms'] += ' 历史版本 ' + ' '.join(item['title'] + ' ' + r['version'] for r in VERSIONS[slug])
     return 'data-item ' + ' '.join(f'data-{k}="{esc(v)}"' for k, v in fields.items())
 
 
@@ -252,6 +257,12 @@ def event_label(slug):
     event = UPDATES[slug]
     day = datetime.fromtimestamp(event['time'], timezone(timedelta(hours=8))).date()
     return f'<time class="when" datetime="{day}">{day} {event["kind"]}</time>'
+
+
+def versions_badge(slug):
+    if slug not in VERSIONS:
+        return ''
+    return f'<small class="version-count">{len(VERSIONS[slug])} 个版本</small>'
 
 
 def card(slug):
@@ -262,7 +273,7 @@ def card(slug):
           <a class="card" {search_fields(slug, item, category)} href="./depictions/{slug}.html">
             {tile(item)}
             <div class="card-title">
-              <h3>{esc(item['title'])}</h3>
+              <h3>{esc(item['title'])}{versions_badge(slug)}</h3>
               <div class="version"><span>{esc(p['Version'])}</span><span>{arch}</span><span>{CATEGORIES[category][0]}</span></div>
               {event_label(slug)}
             </div>
@@ -294,15 +305,22 @@ def home():
          '以 iOS 15+ 无根插件为主，也收录有根版本。浏览全部插件，查看中文说明、版本、依赖和截图，或添加到 Sileo。', body)
 
 
+def file_size(size):
+    return f'{size / 1048576:.2f} MB' if size >= 1048576 else f'{size / 1024:.1f} KB'
+
+
 def info(p, root, *, overview=False):
-    size = int(p['Size'])
-    size = f'{size / 1048576:.2f} MB' if size >= 1048576 else f'{size / 1024:.1f} KB'
+    size = file_size(int(p['Size']))
+    version = esc(p['Version'])
+    if p['Package'] in VERSIONS:
+        version = f'<span data-file-version>{version}</span>'
+        size = f'<span data-file-size>{size}</span>'
     by = p.get('Author', '').split('<')[0].strip()
     copy = '' if overview else copy_button(root, p["Package"], "复制包名", True)
     rows = [('包名', f'<code>{p["Package"]}</code>{copy}')]
     if by and not overview:
         rows.append(('作者', esc(by)))
-    rows.extend([('版本号', esc(p['Version'])), ('架构', esc(p['Architecture'])), ('文件大小', size), ('分类', esc(p['Section']))])
+    rows.extend([('版本号', version), ('架构', esc(p['Architecture'])), ('文件大小', size), ('分类', esc(p['Section']))])
     deps = []
     for part in p.get('Depends', '').split(','):
         part = part.strip()
@@ -357,7 +375,7 @@ def catalog_entry(p):
     arch = ARCHES[p['Architecture']]
     return f'''        <div class="entry">
           <a class="record" {search_fields(slug, item, key)} href="./depictions/{slug}.html">
-            {tile(item)}<span class="record-name"><strong>{name}</strong><code>{slug}</code>{event_label(slug)}</span>
+            {tile(item)}<span class="record-name"><strong>{name}{versions_badge(slug)}</strong><code>{slug}</code>{event_label(slug)}</span>
             <span class="section-name">{section}</span><span class="record-version">{esc(p["Version"])} · {arch}</span>
           </a>
           {bookmark(slug, item)}
@@ -458,7 +476,11 @@ def native_gallery(slug):
     block(ARCHES[p['Architecture']] + ' · ' + firmware(p) + '\n\n系统要求来自包内依赖，安装前请核对设备环境。')
     if p.get('Conflicts'):
         block('**声明冲突**\n\n' + '、'.join(k.strip() for k in p['Conflicts'].split(',')))
-    views.append({'class': 'DepictionTableButtonView', 'title': '查看网页版', 'action': urls['Depiction']})
+    if slug in VERSIONS:
+        views.append({'class': 'DepictionTableButtonView', 'title': '下载当前或历史版本',
+                      'action': urls['Depiction'] + '#versions'})
+    else:
+        views.append({'class': 'DepictionTableButtonView', 'title': '查看网页版', 'action': urls['Depiction']})
     native = {'class': 'DepictionTabView', 'minVersion': '0.1',
               'tabs': [{'class': 'DepictionStackView', 'tabname': '详情', 'views': views}]}
     target.parent.mkdir(exist_ok=True)
@@ -486,10 +508,55 @@ def compatibility(p):
           </section>'''
 
 
+def downloads(slug):
+    """Direct links also work in web views with JavaScript disabled."""
+    p = PACKAGES[slug]
+    files = VERSIONS[slug]
+    current = files[0]
+    if (current['version'], current['filename'], current['size'], current['sha256']) != (
+            p['Version'], p['Filename'], int(p['Size']), p['SHA256']):
+        raise ValueError(f'Archive the previous build and update versions.json for {slug}')
+    i = lambda name: icon(name, '../')
+    links = []
+    for record in files:
+        version, filename = esc(record['version']), esc(record['filename'])
+        size = file_size(record['size'])
+        links.append(f'''                <a class="button download" href="../{filename}" download
+                   data-version="{version}" data-published="{esc(record['published'])}" data-sha256="{esc(record['sha256'])}"
+                   aria-label="下载 {esc(p['Name'])} {version}，{size}">
+                  {i('CloudDownload')}<span>{version}</span>下载 .deb<small>{size}</small>
+                </a>''')
+    files_html = '\n'.join(links)
+    return f'''<section id="versions" aria-labelledby="downloads-title">
+            <div class="download-heading">
+              <h2 id="downloads-title">版本下载{versions_badge(slug)}</h2>
+              <button type="button" class="copy-url" data-copy="" data-success="下载链接已复制" hidden>{i('Copy')}复制链接</button>
+            </div>
+            <div class="download-actions">
+              <label class="version-picker" hidden>
+                <select aria-label="选择下载版本"></select>{i('ChevronDown')}
+              </label>
+              <div class="release-files">
+{files_html}
+              </div>
+            </div>
+            <div class="release-meta" hidden>
+              <div class="release-date" aria-live="polite"><time></time> 发布</div>
+              <details class="checksum">
+                <summary>SHA-256{i('ChevronDown')}</summary>
+                <div><code></code><button type="button" class="round" aria-label="复制 SHA-256" data-copy="" data-success="校验值已复制">{i('Copy')}</button></div>
+              </details>
+            </div>
+            <p class="version-hint">Sileo 提供 {esc(p['Version'])}，历史版本可在此下载。</p>
+          </section>
+          '''
+
+
 def detail(slug, path=None):
     item, p = metadata(slug), PACKAGES[slug]
     # An editorial overview describes the indexed record without a package CTA.
     overview = 'overview' in item
+    has_versions = slug in VERSIONS and not overview
     description = description_for(item, p)
     desc, name, version = map(esc, (description, p['Name'], p['Version']))
     title = esc(item['title'])
@@ -497,7 +564,9 @@ def detail(slug, path=None):
     i = lambda name: icon(name, '../')
     note = f'<p>{esc(item["note"])}</p>' if item.get('note') else ''
     full_name = f'<p class="full-name">{name}</p>' if title != name else ''
-    body = f'''    <article class="product">
+    if has_versions:
+        version = '源内 ' + version
+    body = f'''    <article class="product{' versioned' if has_versions else ''}">
       <div class="product-header">
         {tile(item, '../')}
         <div>
@@ -509,7 +578,7 @@ def detail(slug, path=None):
       </div>
       <div class="product-content">
         <div class="reading">
-          {compatibility(p)}
+          {downloads(slug) if has_versions else ''}{compatibility(p)}
           <section>
             <h2>插件说明</h2>
             <p>{desc}</p>
@@ -524,7 +593,8 @@ def detail(slug, path=None):
         </aside>
       </div>
     </article>'''
-    page('depictions/' + (path or slug + '.html'), 'detail', item['title'] + ' · 果果源', description, body)
+    page('depictions/' + (path or slug + '.html'), 'detail', item['title'] + ' · 果果源', description, body,
+         downloads=has_versions)
 
 
 if __name__ == '__main__':
