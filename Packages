@@ -1556,10 +1556,10 @@ Maintainer: Local
 Installed-Size: 557
 Depends: firmware (>= 15.0), ellekit, uikittools, coreutils, preferenceloader
 Filename: debs/rootless/JingQi_1.0.20_iphoneos-arm64.deb
-Size: 98932
-MD5sum: e3166f0a265d8c85719c23bb7b8f7793
-SHA1: 043208b6dfd08b7f4e20a9239d3fdc772e2b952e
-SHA256: 8104c50d9083c94be27d44219484afbf196b985ae0d8a7406fe9c2cdff9d39f4
+Size: 98952
+MD5sum: 502d1070e3546483966222c417d73715
+SHA1: 94a1323106383f0b257829baac5f31ce2eb5f5d2
+SHA256: b6745ed30d1f5b9ba99edcf87e89520bde55aa2ea46e818c499ab88bc61ec227
 Section: 常用
 Homepage: https://mango6i.github.io/mango6i/depictions/com.mango6i.jingqi.addon.html
 Author: Local
@@ -1574,16 +1574,20 @@ Description: 净启 1.0.20 · 去广告与会员增强插件
  - 关闭全屏推广。
  - 关闭青少年模式、跳过版本过低弹窗、免登录会员。
  ### 爱思全能版
+ - 适配版本：2.2.0 (build 3)
  - 隐藏开屏遮罩。
  - 拦截开屏广告配置接口。
  ### 网易云音乐
+ - 适配版本：9.4.80 (build 6736)
  - 跳过启动广告和返回广告。
  - 激励视频流程自动完成。
  ### 百度输入法
+ - 适配版本：13.3.24 (build 13.3.24.28)、13.4.2 (build 13.4.2.45)
  - 跳过启动广告和返回广告。
  - 输入法会员、灵感值、任务积分增强。
  - 拦截应用商店跳转。
  ### ES 文件浏览器
+ - 适配版本：2.9.4 (build 3)
  - 跳过启动广告和返回广告。
  - 解锁高级版。
  ### iPlayer
