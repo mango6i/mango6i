@@ -1600,6 +1600,6 @@ Description: 净启 1.0.20 · 去广告与会员增强插件
  ### 说明
  - 会员与领奖类功能只改变本机判断或跳过观看过程，是否到账以应用服务端为准，不修改账户、服务器或积分数据。
 Name: 净启
-Icon: https://mango6i.github.io/mango6i/assets/packages/blue-Package.png
+Icon: https://mango6i.github.io/mango6i/assets/packages/jingqi.png
 Depiction: https://mango6i.github.io/mango6i/depictions/com.mango6i.jingqi.addon.html
 SileoDepiction: https://mango6i.github.io/mango6i/depictions/sileo/com.mango6i.jingqi.addon.json

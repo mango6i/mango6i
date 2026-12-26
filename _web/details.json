@@ -265,6 +265,7 @@
     "summary": "按应用提供去广告、功能增强和本机会员状态辅助开关，覆盖 WiFi 万能钥匙、爱思全能版、网易云音乐、百度输入法、ES 文件浏览器和 iPlayer。",
     "icon": "Package",
     "color": "blue",
+    "image": "jingqi.png",
     "category": "apps",
     "note": "会员与领奖类功能只改变本机判断或跳过观看过程；是否到账以应用服务端为准，不修改账户、服务器或积分数据。"
   }

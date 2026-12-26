@@ -21,11 +21,14 @@ def read(name):
 
 
 def image_name(item):
-    return 'assets/packages/' + item['color'] + '-' + item['icon'] + '.png'
+    return 'assets/packages/' + item.get('image', item['color'] + '-' + item['icon'] + '.png')
 
 
 def make_media(items, galleries):
-    icons = {image_name(item): [item['color'], item['icon']] for item in items.values()}
+    # Editorial entries may supply an original package icon. Keep it intact;
+    # generated Lucide tiles are only for entries without a custom image.
+    icons = {image_name(item): [item['color'], item['icon']]
+             for item in items.values() if 'image' not in item}
     images = sorted({image for slug, item in items.items()
                      for image in galleries.get(slug, item).get('images', [])})
     for image in images:
