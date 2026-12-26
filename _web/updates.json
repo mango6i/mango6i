@@ -77,6 +77,12 @@
     "time": 1797146675,
     "version": "1.9.0-1"
   },
+  "com.mango6i.jingqi.addon": {
+    "architecture": "iphoneos-arm64",
+    "kind": "收录",
+    "time": 1798277336,
+    "version": "1.0.20"
+  },
   "com.officialscheduler.mterminal-rootless": {
     "architecture": "iphoneos-arm64",
     "kind": "收录",
