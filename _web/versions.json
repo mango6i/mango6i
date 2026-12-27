@@ -35,5 +35,21 @@
       "size": 23569572,
       "sha256": "bcab65e29229eaea046d8dade716e661b196174c5e00497522ca57d40624cceb"
     }
+  ],
+  "com.mango6i.jingqi.addon": [
+    {
+      "version": "1.0.21",
+      "published": "2026-12-27",
+      "filename": "debs/rootless/JingQi_1.0.21_iphoneos-arm64.deb",
+      "size": 101948,
+      "sha256": "a026b90ec9f2cdeb2909e70874cb3f76dd315e925c3c7cff65661703ce3eaa58"
+    },
+    {
+      "version": "1.0.20",
+      "published": "2026-12-26",
+      "filename": "archives/com.mango6i.jingqi.addon/JingQi_1.0.20_iphoneos-arm64.deb",
+      "size": 98952,
+      "sha256": "b6745ed30d1f5b9ba99edcf87e89520bde55aa2ea46e818c499ab88bc61ec227"
+    }
   ]
 }
