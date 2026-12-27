@@ -1556,10 +1556,10 @@ Maintainer: Local
 Installed-Size: 596
 Depends: firmware (>= 15.0), ellekit, uikittools, coreutils, preferenceloader
 Filename: debs/rootless/JingQi_1.0.21_iphoneos-arm64.deb
-Size: 101948
-MD5sum: b86745d8b7bf40eec4d67014e46fe448
-SHA1: 1f3d0439eb2220a1961c30ce4095fac4a088691e
-SHA256: a026b90ec9f2cdeb2909e70874cb3f76dd315e925c3c7cff65661703ce3eaa58
+Size: 100846
+MD5sum: 1b415432cd973803477085cf3666d0f5
+SHA1: 96d8c2693325bb73bcb3e29babc00af92bf22240
+SHA256: 3ff1b385786e2de9fe0fb8ff3640c05f0f2eb687065515bddc34feb9676e97af
 Section: 常用
 Homepage: https://mango6i.github.io/mango6i/depictions/com.mango6i.jingqi.addon.html
 Author: Local
@@ -1592,8 +1592,7 @@ Description: 净启 1.0.21 · 去广告与会员增强插件
  - 跳过启动广告和返回广告。
  - 解锁高级版。
  ### iPlayer
- - 适配版本：2.1.8 (build 61)
- - 历史适配版本：2.1.7 (build 58)，对应净启 1.0.20，可通过历史版本下载入口获取。
+ - 适配版本：2.1.7 (build 58)、2.1.8 (build 61)，同一安装包自动识别版本。
  - 设置页提供 6 个功能独立开关：文件导出、后台录播、多任务播放、画中画、解锁全功能、JavaScript 引擎。
  - 文件导出
  - 后台录播

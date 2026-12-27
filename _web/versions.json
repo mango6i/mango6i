@@ -41,8 +41,8 @@
       "version": "1.0.21",
       "published": "2026-12-27",
       "filename": "debs/rootless/JingQi_1.0.21_iphoneos-arm64.deb",
-      "size": 101948,
-      "sha256": "a026b90ec9f2cdeb2909e70874cb3f76dd315e925c3c7cff65661703ce3eaa58"
+      "size": 100846,
+      "sha256": "3ff1b385786e2de9fe0fb8ff3640c05f0f2eb687065515bddc34feb9676e97af"
     },
     {
       "version": "1.0.20",
