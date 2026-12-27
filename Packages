@@ -1556,10 +1556,10 @@ Maintainer: Local
 Installed-Size: 596
 Depends: firmware (>= 15.0), ellekit, uikittools, coreutils, preferenceloader
 Filename: debs/rootless/JingQi_1.0.21_iphoneos-arm64.deb
-Size: 101364
-MD5sum: f31e1b84986f547f3630343b58e7bee1
-SHA1: dd34c7ccbe0c1dabef8e4e75dcd07dca3da101ff
-SHA256: 10f2fda28d8f7bdc7bf3f0701b8d947630aa35ae14e65c14c29dc051ce4ebc97
+Size: 102292
+MD5sum: 8126aa23cf8fcf61672dc0b04d4c3fdc
+SHA1: 68c61acb37523687fe76f6dd779593f95d32375e
+SHA256: 38f3a07afeeede74f8c56983cad1cc6cfb4f728b139fc7fbb42b4c843afbebe4
 Section: 常用
 Homepage: https://mango6i.github.io/mango6i/depictions/com.mango6i.jingqi.addon.html
 Author: Local
